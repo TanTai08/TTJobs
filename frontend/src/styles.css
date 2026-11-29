@@ -11134,7 +11134,7 @@ button.recruiter-table-row {
 }
 
 .highlight-grid.is-balanced {
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) 360px;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(280px, 320px);
 }
 
 .highlight-grid.is-balanced .highlight-list {
@@ -11214,8 +11214,11 @@ button.recruiter-table-row {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
-  .highlight-banner {
+  .highlight-grid .highlight-banner {
+    grid-column: 1 / -1;
+    grid-row: auto;
     max-width: none;
+    min-width: 0;
   }
 }
 
@@ -11234,6 +11237,17 @@ button.recruiter-table-row {
   .highlight-grid.is-balanced .highlight-list,
   .highlight-grid.is-compact .highlight-list {
     grid-template-columns: 1fr;
+  }
+
+  .highlight-header {
+    flex-wrap: wrap;
+    align-items: flex-start;
+    gap: 12px;
+  }
+
+  .highlight-actions {
+    max-width: 100%;
+    flex-wrap: wrap;
   }
 
   .highlight-job-card {
@@ -11372,10 +11386,6 @@ button.recruiter-table-row {
 
 .highlight-grid {
   gap: 18px;
-}
-
-.highlight-grid.is-balanced {
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(280px, 320px);
 }
 
 .featured-promo {
