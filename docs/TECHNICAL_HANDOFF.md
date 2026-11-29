@@ -11,14 +11,14 @@ flowchart LR
     S -. Cấu hình riêng .-> A[Dịch vụ AI]
 ```
 
-Frontend là Git submodule trỏ đến `meomeohuhu/frontend-ttjobs`. Commit của repo chính ghim một phiên bản frontend cụ thể. Khi có thay đổi frontend, review ở repo frontend mà nhóm có quyền ghi, rồi cập nhật tham chiếu submodule bằng PR trong repo chính.
+Mã nguồn frontend được quản lý trong thư mục `frontend/` của TTJobs, nhập từ phiên bản `0a5834a` của `meomeohuhu/frontend-ttjobs`. Mở PR trong repo TTJobs khi sửa frontend.
 
 ## Chạy trên máy phát triển
 
 Cần Git, Docker Compose, JDK 17 và Node.js 22.
 
 ```bash
-git clone --recurse-submodules https://github.com/TanTai08/TTJobs.git
+git clone https://github.com/TanTai08/TTJobs.git
 cd TTJobs
 docker compose up -d --wait postgres
 ```
@@ -29,7 +29,7 @@ docker compose up -d --wait postgres
 
 ## Triển khai luồng cốt lõi lên HTTPS
 
-Repo hiện gồm frontend và backend. Dùng Docker Compose v2.24.4 trở lên và một máy chủ Linux có Docker, reverse proxy TLS và tên miền đã trỏ DNS. Lấy mã với submodule, sao chép `.env.example` thành `.env` và đặt `POSTGRES_DB`, `POSTGRES_USER`, `POSTGRES_PASSWORD`, `JWT_SECRET`, `HTTP_PORT=8088`, `TTJOBS_APP_BASE_URL` và `TTJOBS_CORS_ALLOWED_ORIGINS`. Hai URL cuối dùng origin HTTPS của tên miền. Tạo JWT secret ngẫu nhiên bằng `openssl rand -hex 32`. Giữ email ở chế độ tắt nếu chưa cấu hình SMTP.
+Repo hiện gồm frontend và backend. Dùng Docker Compose v2.24.4 trở lên và một máy chủ Linux có Docker, reverse proxy TLS và tên miền đã trỏ DNS. Clone repo TTJobs, sao chép `.env.example` thành `.env` và đặt `POSTGRES_DB`, `POSTGRES_USER`, `POSTGRES_PASSWORD`, `JWT_SECRET`, `HTTP_PORT=8088`, `TTJOBS_APP_BASE_URL` và `TTJOBS_CORS_ALLOWED_ORIGINS`. Hai URL cuối dùng origin HTTPS của tên miền. Tạo JWT secret ngẫu nhiên bằng `openssl rand -hex 32`. Giữ email ở chế độ tắt nếu chưa cấu hình SMTP.
 
 ```bash
 docker compose -f docker-compose.prod.yml -f docker-compose.core.yml config --quiet
