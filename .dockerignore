@@ -76,3 +76,4 @@ docker-compose*.yml
 .cache/
 .coverage
 htmlcov/
+frontend/.chrome-ui-*
