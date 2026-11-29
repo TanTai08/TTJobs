@@ -12045,19 +12045,39 @@ button.recruiter-table-row {
     width: 100%;
     max-width: 100%;
     min-width: 0;
-    justify-content: flex-start;
-    gap: 8px;
-    overflow-x: auto;
-    padding: 2px 0 8px;
-    scrollbar-width: none;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 6px;
+    overflow: visible;
+    padding: 0;
   }
 
-  .topcv-nav::-webkit-scrollbar {
-    display: none;
-  }
-
-  .nav-item {
+  .topcv-header .nav-item {
     flex: 0 0 auto;
+    padding-inline: 10px;
+    white-space: nowrap;
+  }
+
+  .topcv-header .nav-mega-wrap {
+    position: static;
+  }
+
+  .topcv-header .tools-mega-menu {
+    inset: 100% 12px auto;
+    width: auto;
+    grid-template-columns: 1fr;
+    transform: none;
+  }
+
+  .topcv-header .header-auth-group,
+  .topcv-header .topcv-actions {
+    min-width: 0;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .topcv-header .header-auth-group {
+    justify-content: center;
   }
 
   .topcv-actions,
@@ -12069,6 +12089,21 @@ button.recruiter-table-row {
 
   .recruiter-link {
     align-items: center;
+  }
+
+  .topcv-header .account-menu {
+    position: static;
+  }
+
+  .topcv-header .account-trigger {
+    position: relative;
+  }
+
+  .topcv-header .account-dropdown {
+    inset: calc(100% + 8px) 12px auto;
+    width: auto;
+    max-width: 420px;
+    margin-inline: auto;
   }
 
   .announcement-bar {
