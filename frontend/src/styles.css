@@ -12091,6 +12091,21 @@ button.recruiter-table-row {
     align-items: center;
   }
 
+  .topcv-header .account-menu {
+    position: static;
+  }
+
+  .topcv-header .account-trigger {
+    position: relative;
+  }
+
+  .topcv-header .account-dropdown {
+    inset: calc(100% + 8px) 12px auto;
+    width: auto;
+    max-width: 420px;
+    margin-inline: auto;
+  }
+
   .announcement-bar {
     width: 100%;
     max-width: 100vw;
