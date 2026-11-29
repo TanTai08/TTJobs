@@ -109,6 +109,20 @@ class SecurityAuthorizationIntegrationTest {
     }
 
     @Test
+    void recruiterWorkspace_shouldReturnUnauthorized_whenMissingToken() throws Exception {
+        mockMvc.perform(get("/api/recruiter/dashboard"))
+                .andExpect(status().isUnauthorized());
+        mockMvc.perform(get("/api/recruiter/applications"))
+                .andExpect(status().isUnauthorized());
+        mockMvc.perform(get("/api/recruiter/applications/999999"))
+                .andExpect(status().isUnauthorized());
+        mockMvc.perform(put("/api/recruiter/applications/status")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("{\"applicationIds\":[999999],\"status\":\"APPROVED\"}"))
+                .andExpect(status().isUnauthorized());
+    }
+
+    @Test
     void recruiterWorkspaceStatusUpdate_shouldReturnForbidden_forCandidateToken() throws Exception {
         User candidate = createUser(User.Role.CANDIDATE);
         String token = bearerToken(candidate);
