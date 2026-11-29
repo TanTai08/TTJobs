@@ -17,6 +17,7 @@ import org.springframework.test.web.servlet.MockMvc;
 
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.put;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
@@ -91,6 +92,32 @@ class SecurityAuthorizationIntegrationTest {
 
         mockMvc.perform(get("/api/applications/recruiter/my-jobs")
                         .header("Authorization", token))
+                .andExpect(status().isForbidden());
+    }
+
+    @Test
+    void recruiterWorkspace_shouldReturnForbidden_forCandidateToken() throws Exception {
+        User candidate = createUser(User.Role.CANDIDATE);
+        String token = bearerToken(candidate);
+
+        mockMvc.perform(get("/api/recruiter/dashboard").header("Authorization", token))
+                .andExpect(status().isForbidden());
+        mockMvc.perform(get("/api/recruiter/applications").header("Authorization", token))
+                .andExpect(status().isForbidden());
+        mockMvc.perform(get("/api/recruiter/applications/999999").header("Authorization", token))
+                .andExpect(status().isForbidden());
+    }
+
+    @Test
+    void recruiterWorkspaceStatusUpdate_shouldReturnForbidden_forCandidateToken() throws Exception {
+        User candidate = createUser(User.Role.CANDIDATE);
+        String token = bearerToken(candidate);
+        String requestBody = "{\"applicationIds\":[999999],\"status\":\"APPROVED\"}";
+
+        mockMvc.perform(put("/api/recruiter/applications/status")
+                        .header("Authorization", token)
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(requestBody))
                 .andExpect(status().isForbidden());
     }
 
