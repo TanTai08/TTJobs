@@ -122,3 +122,53 @@ Nếu không phát hiện lỗi, chỉ ghi nhận điều đó đối với các
 - [ ] Cập nhật URL, SHA, người thử và kết quả vào Issue #7; phối hợp QA/PM trước khi đóng.
 
 **Hiện trạng:** Tác vụ này chỉ chuẩn bị kịch bản và biểu mẫu. Chưa có tài khoản demo, phiên chạy thực tế hoặc ảnh/log được xác minh; toàn bộ ca vẫn là `NOT RUN`, Issue #7 chưa đủ điều kiện đóng.
+
+## 9. Kết quả xác minh kỹ thuật — 2026-11-29
+
+### 9.1. CI tự động trên GitHub Actions
+
+**Kết quả: PASS cho các job CI của PR #21.** Workflow run: https://github.com/TanTai08/TTJobs/actions/runs/46212927446
+
+| Job | Nội dung đã chạy | Kết quả |
+|---|---|---|
+| `test` | Backend: `./mvnw -q test`, JDK 17, PostgreSQL 16 | PASS |
+| `frontend-build` | `npm ci` và `npm run build` | PASS |
+| `core-smoke` | Khởi động Docker Compose; gọi trang chủ và `GET /api/jobs` | PASS |
+
+Run #13 hoàn tất với conclusion `success`. Đây là kiểm tra CI/build/smoke của repository, **không phải** bằng chứng đã đăng nhập và thao tác trên giao diện Recruiter.
+
+### 9.2. Đối chiếu source và test hiện có
+
+| Phạm vi | Bằng chứng trong repository | Nhận xét |
+|---|---|---|
+| Recruiter API | `SecurityConfig` yêu cầu xác thực cho `/api/recruiter/**`; `RecruiterWorkspaceService` gọi `requireRecruiterOrAdmin()` ở các luồng quản lý | Đã kiểm tra tĩnh; chưa thay thế kiểm thử HTTP với token thực |
+| Dashboard/danh sách/chi tiết | `RecruiterDashboardControllerApiTest` có test payload dashboard, companies, jobs có filter, application detail và activity | Có test controller; test dùng `addFilters = false`, nên không kiểm tra Spring Security |
+| Quyền theo công ty | `getManagedApplicationDetail` gọi `requireApplicationAccess`; luồng cập nhật trạng thái đi qua `updateApplicationStatusForRecruiter` | Đã rà source; chưa có test trực tiếp đầy đủ cho các nhánh của RecruiterWorkspaceService |
+| Candidate bị chặn | `SecurityAuthorizationIntegrationTest` có test Candidate bị 403 ở `/api/applications/recruiter/my-jobs` | Chưa có test tương ứng cho `/api/recruiter/dashboard`, `/api/recruiter/applications` và endpoint detail/status |
+| Cập nhật trạng thái | `JobApplicationServiceTest` kiểm tra chuyển trạng thái không hợp lệ và Recruiter không quản lý job ở service cũ | Chưa đủ để xác nhận endpoint bulk status của Recruiter Workspace |
+| ID không tồn tại | Service detail ném `404 Application not found` khi không tìm thấy application | Đã rà source; chưa có test case tự động riêng trong bộ test được kiểm tra |
+
+### 9.3. Khoảng trống kiểm thử được phát hiện
+
+Các test bổ sung nên có trước khi tuyên bố luồng Recruiter đã được xác minh đầy đủ:
+
+1. Gọi `GET /api/recruiter/dashboard`, `GET /api/recruiter/applications` và `GET /api/recruiter/applications/{id}` bằng Candidate token; xác nhận server trả 403.
+2. Gọi `PUT /api/recruiter/applications/status` bằng Candidate token; xác nhận server trả 403 và dữ liệu không đổi.
+3. Test `RecruiterWorkspaceService.getManagedApplicationDetail`: application không tồn tại trả 404; application thuộc công ty khác trả 403.
+4. Test `bulkUpdateApplicationStatus`: cập nhật hợp lệ, status không hợp lệ, ID không tồn tại và application thuộc công ty khác; xác nhận không cập nhật nhầm dữ liệu.
+5. Test quyền xem/tải CV của hồ sơ thuộc công ty khác, nếu ứng dụng có endpoint CV riêng cho Recruiter.
+
+Đây là **test gap/đề xuất**, không phải lỗi runtime đã tái hiện. Chưa tạo bug FAIL chỉ từ việc thiếu test.
+
+### 9.4. Trạng thái UAT trên website
+
+**BLOCKED — chưa thực hiện được UAT thủ công.** Đã thử truy cập URL Quick Tunnel được cung cấp trước đó (`https://decorating-simply-approved-complexity.trycloudflare.com/`), nhưng môi trường truy cập hiện tại trả về `Cache miss`. Không có phiên trình duyệt tương tác hoặc tài khoản demo Recruiter/Candidate để đăng nhập và thao tác.
+
+Vì vậy:
+- REC-01 đến REC-11 vẫn giữ `NOT RUN`; không chuyển thành PASS/FAIL.
+- Không có ảnh/video/log giao diện được tạo hoặc xác minh.
+- CI PASS chỉ xác nhận các job tự động nêu ở mục 9.1.
+- Cần có URL demo đang hoạt động và tài khoản demo gửi qua kênh riêng (không commit mật khẩu/token vào Git) để tiếp tục REC-01 đến REC-11.
+
+**Kết luận:** Đã xác minh CI thành công và rà soát tĩnh các luồng Recruiter; Issue #7 **chưa hoàn tất UAT thủ công**. Không đóng Issue #7 cho đến khi các ca manual được chạy và có bằng chứng.
+
