@@ -144,7 +144,7 @@ Run #13 hoàn tất với conclusion `success`. Đây là kiểm tra CI/build/sm
 | Recruiter API | `SecurityConfig` yêu cầu xác thực cho `/api/recruiter/**`; `RecruiterWorkspaceService` gọi `requireRecruiterOrAdmin()` ở các luồng quản lý | Đã kiểm tra tĩnh; chưa thay thế kiểm thử HTTP với token thực |
 | Dashboard/danh sách/chi tiết | `RecruiterDashboardControllerApiTest` có test payload dashboard, companies, jobs có filter, application detail và activity | Có test controller; test dùng `addFilters = false`, nên không kiểm tra Spring Security |
 | Quyền theo công ty | `getManagedApplicationDetail` gọi `requireApplicationAccess`; luồng cập nhật trạng thái đi qua `updateApplicationStatusForRecruiter` | Đã rà source; chưa có test trực tiếp đầy đủ cho các nhánh của RecruiterWorkspaceService |
-| Candidate bị chặn | `SecurityAuthorizationIntegrationTest` có test Candidate bị 403 ở `/api/applications/recruiter/my-jobs` | Chưa có test tương ứng cho `/api/recruiter/dashboard`, `/api/recruiter/applications` và endpoint detail/status |
+| Candidate bị chặn | `SecurityAuthorizationIntegrationTest` kiểm tra Candidate bị 403 ở `/api/applications/recruiter/my-jobs`; commit `b65bc62` bổ sung kiểm tra dashboard, danh sách, detail và bulk status của `/api/recruiter/**` | Đã bổ sung integration tests; kết quả CI của commit mới đang được xác minh tại run #15 |
 | Cập nhật trạng thái | `JobApplicationServiceTest` kiểm tra chuyển trạng thái không hợp lệ và Recruiter không quản lý job ở service cũ | Chưa đủ để xác nhận endpoint bulk status của Recruiter Workspace |
 | ID không tồn tại | Service detail ném `404 Application not found` khi không tìm thấy application | Đã rà source; chưa có test case tự động riêng trong bộ test được kiểm tra |
 
@@ -152,11 +152,10 @@ Run #13 hoàn tất với conclusion `success`. Đây là kiểm tra CI/build/sm
 
 Các test bổ sung nên có trước khi tuyên bố luồng Recruiter đã được xác minh đầy đủ:
 
-1. Gọi `GET /api/recruiter/dashboard`, `GET /api/recruiter/applications` và `GET /api/recruiter/applications/{id}` bằng Candidate token; xác nhận server trả 403.
-2. Gọi `PUT /api/recruiter/applications/status` bằng Candidate token; xác nhận server trả 403 và dữ liệu không đổi.
-3. Test `RecruiterWorkspaceService.getManagedApplicationDetail`: application không tồn tại trả 404; application thuộc công ty khác trả 403.
-4. Test `bulkUpdateApplicationStatus`: cập nhật hợp lệ, status không hợp lệ, ID không tồn tại và application thuộc công ty khác; xác nhận không cập nhật nhầm dữ liệu.
-5. Test quyền xem/tải CV của hồ sơ thuộc công ty khác, nếu ứng dụng có endpoint CV riêng cho Recruiter.
+1. Đã bổ sung integration tests cho Candidate token tại `GET /api/recruiter/dashboard`, `GET /api/recruiter/applications`, `GET /api/recruiter/applications/{id}` và `PUT /api/recruiter/applications/status`; chờ CI run #15 hoàn tất để xác nhận.
+2. Test `RecruiterWorkspaceService.getManagedApplicationDetail`: application không tồn tại trả 404; application thuộc công ty khác trả 403.
+3. Test `bulkUpdateApplicationStatus`: cập nhật hợp lệ, status không hợp lệ, ID không tồn tại và application thuộc công ty khác; xác nhận không cập nhật nhầm dữ liệu.
+4. Test quyền xem/tải CV của hồ sơ thuộc công ty khác, nếu ứng dụng có endpoint CV riêng cho Recruiter.
 
 Đây là **test gap/đề xuất**, không phải lỗi runtime đã tái hiện. Chưa tạo bug FAIL chỉ từ việc thiếu test.
 
@@ -172,3 +171,10 @@ Vì vậy:
 
 **Kết luận:** Đã xác minh CI thành công và rà soát tĩnh các luồng Recruiter; Issue #7 **chưa hoàn tất UAT thủ công**. Không đóng Issue #7 cho đến khi các ca manual được chạy và có bằng chứng.
 
+
+
+### 9.5. Integration tests bổ sung — commit `b65bc62`
+
+Đã bổ sung test trong `SecurityAuthorizationIntegrationTest` để Candidate token nhận HTTP 403 khi gọi dashboard, danh sách ứng tuyển, chi tiết hồ sơ và bulk status update của Recruiter Workspace. Đây là kiểm thử HTTP qua MockMvc với Spring Security được bật, khác với controller test dùng `addFilters = false`.
+
+CI run #15: https://github.com/TanTai08/TTJobs/actions/runs/46259117250. Backend `test` và `frontend-build` đã PASS; `core-smoke` đang chạy tại thời điểm cập nhật tài liệu. Chỉ kết luận toàn bộ CI PASS sau khi cả ba job hoàn tất.
