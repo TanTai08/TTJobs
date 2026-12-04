@@ -35,7 +35,7 @@ Các gói dưới đây bao phủ toàn bộ phạm vi cốt lõi tại mục 4 
 | G | Rủi ro, thay đổi và hồi cứu · Ngô Nhật | Risk Register, hồ sơ thay đổi thực tế và Retro được liên kết | A | 5 | #11 |
 | H | Tổng hợp hồ sơ nộp · Ngô Nhật | Báo cáo, slide, rubric và đường dẫn minh chứng truy cập được | F, G | 5 | #8 |
 
-Gói E có thể chuẩn bị kịch bản sớm. Mốc bắt đầu trong CPM là lúc có bản tích hợp để thực hiện hồi quy. Gói G biểu diễn thời lượng tổng hợp hồ sơ, còn theo dõi rủi ro diễn ra trong suốt dự án. Dần chốt mốc Sprint 1 khi hoàn tất phạm vi ổn định bản chạy liên quan A/B/C, sau đó dùng kết quả làm đầu vào nghiệm thu và bàn giao. Milestone GitHub là nơi đối chiếu việc thuộc từng mốc.
+Gói E có thể chuẩn bị kịch bản sớm. Mốc bắt đầu trong CPM là lúc có bản tích hợp để thực hiện hồi quy. Gói G biểu diễn thời lượng tổng hợp hồ sơ, còn theo dõi rủi ro diễn ra trong suốt dự án. Mốc kiểm soát Sprint 1 được đề xuất khi hoàn tất phạm vi ổn định bản chạy liên quan A/B/C, sau đó dùng kết quả làm đầu vào nghiệm thu và bàn giao. Milestone GitHub là nơi đối chiếu việc thuộc từng mốc.
 
 ## Lịch CPM đề xuất
 
@@ -54,4 +54,38 @@ Mốc 0 là lúc bắt đầu kế hoạch. ES/EF là thời điểm bắt đầ
 
 Hai đường găng **A → B → D → F → H** và **A → B → E → F → H**, tổng **27 ngày làm việc ước lượng**. Vì Ngô Nhật phụ trách cả A, G và H, lịch sớm đặt ba gói này nối tiếp theo các khoảng 0–5, 5–10 và 22–27. Các mốc kiểm soát dự kiến gồm chốt kế hoạch (ngày 5), sẵn sàng tích hợp (ngày 12), sẵn sàng UAT (ngày 17), kết quả nghiệm thu (ngày 22) và khóa hồ sơ (ngày 27).
 
-Nguồn đối chiếu: [Charter #4](https://github.com/TanTai08/TTJobs/issues/4), [WBS #9](https://github.com/TanTai08/TTJobs/issues/9), [bảng phân công](https://docs.google.com/spreadsheets/d/1LLgVDMrBhsA6G6C0bVWVMa891NLdicib/edit), [Kanban](https://github.com/users/TanTai08/projects/11/views/1). Cần đối chiếu tiếp từng dòng của bảng 55 đầu việc và ghi nhận lượt rà của Technical Lead.
+Nguồn đối chiếu: [Charter #4](https://github.com/TanTai08/TTJobs/issues/4), [WBS #9](https://github.com/TanTai08/TTJobs/issues/9), [bảng phân công](https://docs.google.com/spreadsheets/d/1LLgVDMrBhsA6G6C0bVWVMa891NLdicib/edit), [Kanban](https://github.com/users/TanTai08/projects/11/views/1). Cần ghi nhận lượt rà của Technical Lead.
+
+## Đối chiếu danh sách chức năng với WBS
+
+Nguồn là CSV `Phan-cong-TTJobs-55-cong-viec.csv` do nhóm cung cấp. Bảng đi theo 25 dòng ngày của CSV. Các ngày là nhãn trong nguồn phân công. Issue dẫn chiếu chỉ bao phủ phần nêu rõ trong cột đối chiếu. Phần mở rộng để nhóm quyết định trong Charter hoặc Change Request. Bảng không dùng để xác nhận ngày thực hiện hay trạng thái hoàn thành.
+
+| Dòng CSV | Đối chiếu phần cốt lõi | Phần mở rộng hoặc cần xác nhận riêng |
+| --- | --- | --- |
+| 28/09 | B/E/F · #14, #15, #16 cho đăng nhập, phân quyền và điều hướng | Đăng ký, đổi mật khẩu. Đăng xuất chỉ đối chiếu ở ca đổi phiên UAT |
+| 30/09 | B/C · #5, #10 cho trang việc làm, tìm/lọc, sắp xếp và chi tiết | — |
+| 02/10 | B/C · #6, #10 cho hồ sơ/CV dùng trong ứng tuyển | Quản lý hồ sơ đầy đủ và nháp thư xin việc |
+| 05/10 | — | Dashboard, quyền tài khoản, nhật ký và báo cáo Admin |
+| 06/10 | — | Điều hướng Admin sau đăng nhập |
+| 07/10 | C/E · #12, #7 cho workspace Recruiter | Quản lý thành viên, hồ sơ công ty và yêu cầu xác minh |
+| 10/10 | — | Đổi email và quên mật khẩu |
+| 13/10 | — | Xét duyệt doanh nghiệp và quản lý tin qua Admin |
+| 16/10 | — | Vòng đời tin do Recruiter đăng và chiến dịch |
+| 19/10 | — | Trang công ty, tin theo công ty, theo dõi và đánh giá |
+| 21/10 | B/E · #6, #15 cho nộp file CV và kết quả kiểm tra | Trích xuất kỹ năng, thông báo, email và quản lý Cloudinary ngoài luồng nộp |
+| 22/10 | B/C/E · #5, #10, #15 cho lưu/bỏ lưu | Lưu bộ lọc và thiết lập nhu cầu |
+| 23/10 | B · #5, PR #3 cho đếm và phân trang | — |
+| 24/10 | B/C/F · #6, #10, #14, #16 cho nộp và theo dõi trạng thái | Rút hồ sơ |
+| 28/10 | B/C/E/F · #7, #12, #14, #16 cho lọc hồ sơ, xem CV và đổi trạng thái | Cập nhật hàng loạt và phỏng vấn là ca riêng cần xác nhận phạm vi |
+| 03/11 | — | Diễn đàn, kiểm duyệt, cẩm nang và quản lý kỹ năng |
+| 05/11 | B/E · #6, #15 cho lỗi CV và phương án dùng CV TTJobs | Thay đổi nội dung thông báo cần minh chứng riêng |
+| 07/11 | — | Cẩm nang, lộ trình AI và bộ công cụ |
+| 09/11 | — | Nhắn tin, đính kèm và cuộc gọi phỏng vấn |
+| 12/11 | — | Kết nối Recruiter và theo dõi lượt xem hồ sơ |
+| 17/11 | — | Sàng lọc AI và xuất báo cáo tuyển dụng |
+| 18/11 | C/E · #12, #7 cho mở workspace và đăng nhập Recruiter | Cần minh chứng riêng cho lỗi nút điều hướng nếu dùng làm ca hồi quy |
+| 22/11 | — | Giám sát AI, xuất dữ liệu và xếp hạng ứng viên |
+| 26/11 | B · #5, PR #3 cho lưu việc đồng thời | — |
+| 28/11 | — | Gợi ý việc làm và lịch phỏng vấn của ứng viên |
+
+Đối chiếu cùng [Charter trên Drive](https://docs.google.com/document/d/16IyXVg62-AHKYDgDYM_G78jYpfIFhTcu/edit) và [WBS Dictionary trên Drive](https://docs.google.com/document/d/1BFCD3NVpXATxfGMB3ZtY_Q8lIOgyy7da/edit). Bản Charter trên Drive ghi chờ phê duyệt. Bản WBS trên Drive là đường cơ sở đề xuất, còn bảng CPM ở trên chờ xác nhận thời lượng và quan hệ phụ thuộc.
