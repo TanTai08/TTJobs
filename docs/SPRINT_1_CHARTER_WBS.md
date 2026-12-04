@@ -6,13 +6,13 @@ Bản rà soát ngày 04/12/2026 cho học phần Quản lý dự án phần m�
 
 | Mục | Nội dung |
 | --- | --- |
-| 1. Nhận diện | TTJobs. Project Key đề xuất: TTJOBS. Lớp học phần, mã nhóm và Project Key chính thức chờ xác nhận. |
+| 1. Nhận diện | TTJobs · Nhóm 10 — The Five. Người phụ trách: Hoàng Tấn Tài (`TanTai08`). Giảng viên: TS. Nguyễn Thanh Tuấn. Project Key đề xuất: TTJOBS. Lớp học phần và Project Key chính thức chờ xác nhận. |
 | 2. Lý do | Cung cấp nền tảng tìm việc, nộp hồ sơ và quản lý ứng viên, đồng thời lưu minh chứng quản lý dự án. |
 | 3. Mục tiêu | Demo được hai vai trò, có kết quả kiểm thử truy xuất theo SHA, có bản bàn giao chạy được và bộ hồ sơ nộp. |
 | 4. Trong phạm vi | Đăng nhập phân vai trò, tìm và lưu việc, nộp CV, recruiter xem CV và cập nhật trạng thái, triển khai demo, QA và hồ sơ dự án. |
 | 5. Ngoài phạm vi nghiệm thu cốt lõi | AI, diễn đàn và phỏng vấn trực tuyến là phần giới thiệu thêm nếu nhóm xác nhận phạm vi. |
 | 6. Nguồn mã | Có mã nguồn kế thừa và các phần nhóm bổ sung. Đối chiếu nguồn và SHA tại [timeline evidence](PROJECT_TIMELINE_EVIDENCE.md). Sourcing Pathway theo biểu mẫu lớp chờ xác nhận. |
-| 7. Stakeholder | Nhóm phát triển, đại diện ứng viên và nhà tuyển dụng, giảng viên. Danh tính người xác nhận nghiệm thu chờ chốt. |
+| 7. Stakeholder | Nhóm phát triển, đại diện ứng viên và nhà tuyển dụng, giảng viên TS. Nguyễn Thanh Tuấn. Danh tính người xác nhận nghiệm thu chờ chốt. |
 | 8. Vai trò | Ngô Nhật điều phối. Tấn Tài phụ trách kỹ thuật/triển khai. Quốc Thiên phụ trách backend. Hoàng Trọng phụ trách frontend. Trần Tiến phụ trách QA/UAT. Phần thông tin sinh viên và tỷ lệ theo bản Drive được đề cập tại #4. |
 | 9. Đầu ra | Charter, WBS/CPM, board và hồ sơ rủi ro/thay đổi/Retro, sản phẩm demo, biên bản QA/UAT, báo cáo và slide. |
 | 10. Mốc | Sprint 1 ổn định bản chạy. Sprint 2 nghiệm thu và bàn giao. Hạn nộp chính thức chờ đối chiếu. |
