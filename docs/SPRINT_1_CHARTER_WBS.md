@@ -6,7 +6,7 @@ Bản rà soát ngày 04/12/2026 cho học phần Quản lý dự án phần m�
 
 | Mục | Nội dung |
 | --- | --- |
-| 1. Nhận diện | TTJobs · Nhóm 10 — The Five. Người phụ trách: Hoàng Tấn Tài (`TanTai08`). Giảng viên: TS. Nguyễn Thanh Tuấn. Project Key đề xuất: TTJOBS. Lớp học phần và Project Key chính thức chờ xác nhận. |
+| 1. Nhận diện | TTJobs · Nhóm 10 — The Five. Người phụ trách: Hoàng Tấn Tài (`TanTai08`). Giảng viên: TS. Nguyễn Thanh Tuấn. Project Key đề xuất: TTJOBS. Lớp học phần: Quản lý dự án phần mềm (4). Project Key chính thức chờ xác nhận. |
 | 2. Lý do | Cung cấp nền tảng tìm việc, nộp hồ sơ và quản lý ứng viên, đồng thời lưu minh chứng quản lý dự án. |
 | 3. Mục tiêu | Demo được hai vai trò, có kết quả kiểm thử truy xuất theo SHA, có bản bàn giao chạy được và bộ hồ sơ nộp. |
 | 4. Trong phạm vi | Đăng nhập phân vai trò, tìm và lưu việc, nộp CV, recruiter xem CV và cập nhật trạng thái, triển khai demo, QA và hồ sơ dự án. |
@@ -15,7 +15,7 @@ Bản rà soát ngày 04/12/2026 cho học phần Quản lý dự án phần m�
 | 7. Stakeholder và PO | TS. Nguyễn Thanh Tuấn (giảng viên phụ trách học phần), Nhóm 10 — The Five (nhóm thực hiện), ứng viên và nhà tuyển dụng (hai nhóm người dùng mục tiêu). Đề xuất Hoàng Tấn Tài (`TanTai08`) làm PO nội bộ, phụ trách chốt phạm vi, ưu tiên tính năng và xác nhận đầu ra theo tiêu chí đã thống nhất. Chờ nhóm xác nhận phân công. |
 | 8. Vai trò | Ngô Nhật điều phối. Tấn Tài phụ trách kỹ thuật/triển khai. Quốc Thiên phụ trách backend. Hoàng Trọng phụ trách frontend. Trần Tiến phụ trách QA/UAT. Phần thông tin sinh viên và tỷ lệ theo bản Drive được đề cập tại #4. |
 | 9. Đầu ra | Charter, WBS/CPM, board và hồ sơ rủi ro/thay đổi/Retro, sản phẩm demo, biên bản QA/UAT, báo cáo và slide. |
-| 10. Mốc | Sprint 1 ổn định bản chạy. Sprint 2 nghiệm thu và bàn giao. Hạn nộp chính thức chờ đối chiếu. |
+| 10. Mốc | Sprint 1 ổn định bản chạy. Sprint 2 nghiệm thu và bàn giao, kết thúc ngày 13/12/2026. Ngày thi: 14/12/2026. Hạn nộp chính thức chờ đối chiếu. |
 | 11. Nghiệm thu | CI đạt trên SHA được công bố, minh chứng thao tác hai vai trò, URL HTTPS/SHA demo có kiểm tra thực tế, tài liệu có liên kết tới nguồn và người xác nhận. |
 | 12. Rủi ro và giới hạn | Quick Tunnel phụ thuộc máy triển khai, có phương án local. Upload CV phụ thuộc cấu hình Cloudinary. Evidence thiếu hoặc khác SHA được ghi rõ trong báo cáo. |
 | 13. Phê duyệt | Ngô Nhật trình nhóm rà soát. Phạm vi, stakeholder/PO, giảng viên và bản Charter đã ký trên Drive đang chờ xác nhận. |
