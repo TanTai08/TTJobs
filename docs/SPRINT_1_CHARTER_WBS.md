@@ -12,7 +12,7 @@ Bản rà soát ngày 04/12/2026 cho học phần Quản lý dự án phần m�
 | 4. Trong phạm vi | Đăng nhập phân vai trò, tìm và lưu việc, nộp CV, recruiter xem CV và cập nhật trạng thái, triển khai demo, QA và hồ sơ dự án. |
 | 5. Ngoài phạm vi nghiệm thu cốt lõi | AI, diễn đàn và phỏng vấn trực tuyến là phần giới thiệu thêm nếu nhóm xác nhận phạm vi. |
 | 6. Nguồn mã | Có mã nguồn kế thừa và các phần nhóm bổ sung. Đối chiếu nguồn và SHA tại [timeline evidence](PROJECT_TIMELINE_EVIDENCE.md). Sourcing Pathway theo biểu mẫu lớp chờ xác nhận. |
-| 7. Stakeholder | Nhóm phát triển, đại diện ứng viên và nhà tuyển dụng, giảng viên TS. Nguyễn Thanh Tuấn. Danh tính người xác nhận nghiệm thu chờ chốt. |
+| 7. Stakeholder và PO | TS. Nguyễn Thanh Tuấn (giảng viên phụ trách học phần), Nhóm 10 — The Five (nhóm thực hiện), ứng viên và nhà tuyển dụng (hai nhóm người dùng mục tiêu). Đề xuất Hoàng Tấn Tài (`TanTai08`) làm PO nội bộ, phụ trách chốt phạm vi, ưu tiên tính năng và xác nhận đầu ra theo tiêu chí đã thống nhất. Chờ nhóm xác nhận phân công. |
 | 8. Vai trò | Ngô Nhật điều phối. Tấn Tài phụ trách kỹ thuật/triển khai. Quốc Thiên phụ trách backend. Hoàng Trọng phụ trách frontend. Trần Tiến phụ trách QA/UAT. Phần thông tin sinh viên và tỷ lệ theo bản Drive được đề cập tại #4. |
 | 9. Đầu ra | Charter, WBS/CPM, board và hồ sơ rủi ro/thay đổi/Retro, sản phẩm demo, biên bản QA/UAT, báo cáo và slide. |
 | 10. Mốc | Sprint 1 ổn định bản chạy. Sprint 2 nghiệm thu và bàn giao. Hạn nộp chính thức chờ đối chiếu. |
