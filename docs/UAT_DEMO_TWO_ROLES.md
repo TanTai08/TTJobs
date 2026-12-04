@@ -1,10 +1,13 @@
 # Kế hoạch UAT và diễn tập demo hai vai trò — Issue #16
 
+> **Đối chiếu ngày 04/12/2026 — phiên UAT 03/12/2026.** Trần Tiến thực hiện kiểm thử, Hoàng Tấn Tài đồng bộ tài liệu. [Issue #16](https://github.com/TanTai08/TTJobs/issues/16) đã đóng và checklist của issue ghi nhận đã chạy đủ 13 ca, có xác nhận PM/stakeholder. Bảng kết quả từng ca và bản xác nhận có tên/ngày chưa được liên kết đầy đủ trong hồ sơ được đối chiếu. Trạng thái theo minh chứng ở các bảng dưới không thay thế ghi nhận tổng hợp của issue.
+
+
 - Người phụ trách: `Txtien-225`
 - Ngày lập kế hoạch: 29/11/2026 (UTC+7)
 - Hạn nội bộ: 30/11/2026 (UTC+7)
 - Phạm vi: luồng Ứng viên và Nhà tuyển dụng
-- Trạng thái tài liệu: **Đã có minh chứng cho một số ca Candidate và Recruiter trong Issue #16; các ca chưa có bằng chứng tương ứng vẫn được ghi NOT RUN. Chưa có xác nhận stakeholder.**
+- Trạng thái tài liệu: **Đã có minh chứng cho một số ca Candidate và Recruiter trong Issue #16; các ca thiếu minh chứng theo mã được ghi CHỜ ĐỐI CHIẾU. Issue #16 đã tích xác nhận nghiệm thu. Bản xác nhận riêng chờ được liên kết.**
 
 ## 1. Mục tiêu
 
@@ -47,7 +50,7 @@ UAT chỉ được xem là hoàn tất khi có người thử thực tế, kết
 
 | ID | Thao tác | Kết quả mong đợi | Kết quả thực tế | Trạng thái |
 |---|---|---|---|---|
-| UAT-C01 | Mở trang TTJobs và đăng nhập bằng tài khoản Ứng viên | Đăng nhập thành công, vào đúng giao diện ứng viên | Chưa có ảnh đăng nhập riêng | NOT RUN |
+| UAT-C01 | Mở trang TTJobs và đăng nhập bằng tài khoản Ứng viên | Đăng nhập thành công, vào đúng giao diện ứng viên | Chưa có ảnh đăng nhập riêng | CHỜ ĐỐI CHIẾU |
 | UAT-C02 | Mở trang tìm việc và tìm theo từ khóa/vị trí | Danh sách việc làm hiển thị phù hợp với điều kiện tìm kiếm | Ảnh tìm kiếm tại [Issue #10](https://github.com/TanTai08/TTJobs/issues/10#issuecomment-7264627914) | PASS* |
 | UAT-C03 | Mở một tin tuyển dụng đang hoạt động | Hiển thị thông tin chi tiết tin tuyển dụng | Ảnh xem chi tiết tại [Issue #10](https://github.com/TanTai08/TTJobs/issues/10#issuecomment-7264627914) | PASS* |
 | UAT-C04 | Nộp hồ sơ cho tin tuyển dụng bằng CV mẫu | Hệ thống tiếp nhận hồ sơ và hiển thị thông báo/trạng thái phù hợp | Ảnh ứng tuyển thành công tại [Issue #16](https://github.com/TanTai08/TTJobs/issues/16#issuecomment-7372675041) | PASS* |
@@ -57,19 +60,19 @@ UAT chỉ được xem là hoàn tất khi có người thử thực tế, kết
 
 | ID | Thao tác | Kết quả mong đợi | Kết quả thực tế | Trạng thái |
 |---|---|---|---|---|
-| UAT-R01 | Đăng nhập bằng tài khoản Nhà tuyển dụng | Đăng nhập thành công, vào đúng giao diện nhà tuyển dụng | Chưa chạy | NOT RUN |
-| UAT-R02 | Mở danh sách hồ sơ ứng tuyển của tin tuyển dụng đã dùng ở UAT-C04 | Thấy hồ sơ của ứng viên vừa nộp | Chưa chạy | NOT RUN |
+| UAT-R01 | Đăng nhập bằng tài khoản Nhà tuyển dụng | Đăng nhập thành công, vào đúng giao diện nhà tuyển dụng | Chưa chạy | CHỜ ĐỐI CHIẾU |
+| UAT-R02 | Mở danh sách hồ sơ ứng tuyển của tin tuyển dụng đã dùng ở UAT-C04 | Thấy hồ sơ của ứng viên vừa nộp | Chưa chạy | CHỜ ĐỐI CHIẾU |
 | UAT-R03 | Mở chi tiết hồ sơ ứng viên | Thông tin hồ sơ/CV hiển thị theo quyền được cấp | Ảnh chi tiết hồ sơ tại [Issue #16](https://github.com/TanTai08/TTJobs/issues/16#issuecomment-7372834556) | PASS* |
 | UAT-R04 | Cập nhật trạng thái hồ sơ sang trạng thái hợp lệ tiếp theo (ví dụ: Đang xem xét) | Hệ thống lưu trạng thái và hiển thị trạng thái mới | Ảnh cập nhật trạng thái tại [Issue #16](https://github.com/TanTai08/TTJobs/issues/16#issuecomment-7373120496) | PASS* |
-| UAT-R05 | Tải lại trang hoặc mở lại hồ sơ | Trạng thái mới vẫn được lưu, không bị mất sau khi tải lại | Chưa có ảnh/log xác nhận sau F5 | NOT RUN |
+| UAT-R05 | Tải lại trang hoặc mở lại hồ sơ | Trạng thái mới vẫn được lưu, không bị mất sau khi tải lại | Chưa có ảnh/log xác nhận sau F5 | CHỜ ĐỐI CHIẾU |
 
 ## 6. Kiểm tra phân quyền và tính nhất quán
 
 | ID | Thao tác | Kết quả mong đợi | Kết quả thực tế | Trạng thái |
 |---|---|---|---|---|
-| UAT-A01 | Dùng tài khoản Ứng viên truy cập URL/chức năng dành riêng cho Nhà tuyển dụng | Bị chặn hoặc chuyển hướng phù hợp; không xem/sửa dữ liệu trái quyền | Chưa chạy | NOT RUN |
-| UAT-A02 | Dùng tài khoản Nhà tuyển dụng kiểm tra hồ sơ ngoài phạm vi công ty được phép | Không truy cập được dữ liệu ngoài quyền | Chưa chạy | NOT RUN |
-| UAT-A03 | Đăng xuất vai trò thứ nhất rồi đăng nhập vai trò thứ hai trong session riêng | Không bị lẫn dữ liệu hoặc quyền giữa hai vai trò | Chưa chạy | NOT RUN |
+| UAT-A01 | Dùng tài khoản Ứng viên truy cập URL/chức năng dành riêng cho Nhà tuyển dụng | Bị chặn hoặc chuyển hướng phù hợp; không xem/sửa dữ liệu trái quyền | Chưa chạy | CHỜ ĐỐI CHIẾU |
+| UAT-A02 | Dùng tài khoản Nhà tuyển dụng kiểm tra hồ sơ ngoài phạm vi công ty được phép | Không truy cập được dữ liệu ngoài quyền | Chưa chạy | CHỜ ĐỐI CHIẾU |
+| UAT-A03 | Đăng xuất vai trò thứ nhất rồi đăng nhập vai trò thứ hai trong session riêng | Không bị lẫn dữ liệu hoặc quyền giữa hai vai trò | Chưa chạy | CHỜ ĐỐI CHIẾU |
 
 ## 7. Trình tự diễn tập demo đề xuất
 
@@ -98,25 +101,25 @@ Các ảnh hiện có đã được gắn vào đúng ca tương ứng. PASS* ch
 | Tổng số ca | 13 |
 | PASS / FAIL / BLOCKED / NOT RUN | Cập nhật sau khi chạy |
 | Lỗi còn mở | Ghi ID issue, mức độ, người phụ trách |
-| Kết luận | PENDING — chưa có biên bản UAT thực tế |
+| Kết luận | Issue đã đóng. Chờ liên kết biên bản xác nhận vào hồ sơ. |
 
 ### Nhật ký từng ca
 
 | Test ID | Người thử | Thời điểm | Kết quả thực tế / bằng chứng | Trạng thái | Issue lỗi |
 |---|---|---|---|---|---|
-| UAT-C01 | Chờ xác nhận | Chưa có ảnh đăng nhập riêng | NOT RUN | — |
+| UAT-C01 | Chờ xác nhận | Chưa có ảnh đăng nhập riêng | CHỜ ĐỐI CHIẾU | — |
 | UAT-C02 | Theo ảnh Issue #10 | Ảnh tìm kiếm việc làm | PASS* | — |
 | UAT-C03 | Theo ảnh Issue #10 | Ảnh xem chi tiết tin | PASS* | — |
 | UAT-C04 | Theo ảnh Issue #16 | Ảnh ứng tuyển thành công | PASS* | — |
 | UAT-C05 | Theo ảnh Issue #16 | Ảnh danh sách đã ứng tuyển | PASS* | — |
-| UAT-R01 | Chờ xác nhận | Chưa có ảnh đăng nhập Recruiter riêng | NOT RUN | — |
-| UAT-R02 | Chờ xác nhận | Chưa đối chiếu chắc chắn hồ sơ Candidate vừa nộp với danh sách Recruiter | NOT RUN | — |
+| UAT-R01 | Chờ xác nhận | Chưa có ảnh đăng nhập Recruiter riêng | CHỜ ĐỐI CHIẾU | — |
+| UAT-R02 | Chờ xác nhận | Chưa đối chiếu chắc chắn hồ sơ Candidate vừa nộp với danh sách Recruiter | CHỜ ĐỐI CHIẾU | — |
 | UAT-R03 | Theo ảnh Issue #16 | Ảnh mở chi tiết hồ sơ | PASS* | — |
 | UAT-R04 | Theo ảnh Issue #16 | Ảnh cập nhật trạng thái thành công | PASS* | — |
-| UAT-R05 | Chờ xác nhận | Chưa có ảnh/log xác nhận trạng thái sau F5 | NOT RUN | — |
-| UAT-A01 | Chờ xác nhận | Chưa có ảnh/log kiểm tra quyền Candidate | NOT RUN | — |
-| UAT-A02 | Chờ xác nhận | Chưa có ảnh/log kiểm tra truy cập chéo công ty | NOT RUN | — |
-| UAT-A03 | Chờ xác nhận | Chưa có ảnh/log kiểm tra đổi vai trò/session | NOT RUN | — |
+| UAT-R05 | Chờ xác nhận | Chưa có ảnh/log xác nhận trạng thái sau F5 | CHỜ ĐỐI CHIẾU | — |
+| UAT-A01 | Chờ xác nhận | Chưa có ảnh/log kiểm tra quyền Candidate | CHỜ ĐỐI CHIẾU | — |
+| UAT-A02 | Chờ xác nhận | Chưa có ảnh/log kiểm tra truy cập chéo công ty | CHỜ ĐỐI CHIẾU | — |
+| UAT-A03 | Chờ xác nhận | Chưa có ảnh/log kiểm tra đổi vai trò/session | CHỜ ĐỐI CHIẾU | — |
 
 **Ghi chú:** `PASS*` = có ảnh chứng minh đúng thao tác được mô tả; cần đối chiếu môi trường/SHA trước khi chốt biên bản UAT chính thức.
 
@@ -126,6 +129,7 @@ Các ảnh hiện có đã được gắn vào đúng ca tương ứng. PASS* ch
 - **FAIL:** đã thực hiện nhưng kết quả khác mong đợi; cần ghi bước tái hiện, kết quả mong đợi/thực tế, ảnh hoặc log và tạo issue.
 - **BLOCKED:** không thể thực hiện do môi trường, tài khoản, dữ liệu hoặc lỗi phụ thuộc.
 - **NOT RUN:** chưa thực hiện.
+- **CHỜ ĐỐI CHIẾU:** issue ghi đã thực hiện. Hồ sơ chưa có minh chứng tương ứng theo mã ca.
 - Lỗi mức Blocker/Critical ở luồng đăng nhập, nộp hồ sơ, xem hồ sơ hoặc cập nhật trạng thái phải được xử lý hoặc có quyết định chấp nhận rủi ro rõ ràng trước khi nghiệm thu.
 
 ## 10. Tiêu chí hoàn tất Issue #16
@@ -147,4 +151,4 @@ Các ảnh hiện có đã được gắn vào đúng ca tương ứng. PASS* ch
 | Đại diện Nhà tuyển dụng | Chờ xác nhận | PENDING | — |
 | Stakeholder/PM | Chờ xác nhận | PENDING | — |
 
-**Kết luận hiện tại:** Đã có bằng chứng cho các thao tác C02–C05 và R03–R04 như liên kết tại từng mã ca. `PASS*` chỉ xác nhận thao tác nhìn thấy trong ảnh. C01, R01–R02, R05 và A01–A03 vẫn NOT RUN do chưa có minh chứng tương ứng. Cần bổ sung người thử, thời điểm, đối chiếu SHA triển khai và xác nhận stakeholder trước khi nghiệm thu.
+**Kết luận đối chiếu:** #16 ghi nhận đã hoàn tất thực thi và xác nhận nghiệm thu. Các kết quả trong bảng chỉ áp dụng cho thao tác có minh chứng đối chiếu được. C01, R01–R02, R05 và A01–A03 chờ gắn kết quả theo từng mã. Bản xác nhận nghiệm thu chờ gắn link vào hồ sơ nộp.
