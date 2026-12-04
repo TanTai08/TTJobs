@@ -185,12 +185,18 @@ CI run #15: https://github.com/TanTai08/TTJobs/actions/runs/46259117250. Backend
 
 ## 10. Minh chứng Recruiter từ phiên 03/12/2026
 
-| Ca Recruiter | Kết quả đối chiếu | Nguồn |
-| --- | --- | --- |
-| REC-03 | Ảnh cho thấy danh sách hồ sơ và cột trạng thái. | [Ảnh danh sách](https://github.com/TanTai08/TTJobs/issues/16#issuecomment-7373120496) |
-| REC-05 | Có ảnh mở chi tiết hồ sơ của tin Product Designer Lead - 069-2. | [Ảnh chi tiết](https://github.com/TanTai08/TTJobs/issues/16#issuecomment-7372834556) |
-| REC-06 | Nhật ký Recruiter ghi nhận thao tác mở CV. | [Minh chứng #7](https://github.com/TanTai08/TTJobs/issues/7#issuecomment-7372910548) |
-| REC-07 | Có thông báo cập nhật và hồ sơ hiển thị ở trạng thái Đang xem. | [Ảnh đổi trạng thái](https://github.com/TanTai08/TTJobs/issues/16#issuecomment-7373120496) |
-| REC-01, REC-02, REC-04, REC-08–REC-11 | Chờ đối chiếu kết quả theo từng mã REC. Checklist 13 ca tại #16 thuộc kịch bản UAT hai vai trò. | [Bảng UAT hai vai trò](UAT_DEMO_TWO_ROLES.md) |
+| Mã | Kết quả đối chiếu |
+| --- | --- |
+| REC-01 | [Ảnh #7](https://github.com/TanTai08/TTJobs/issues/7#issuecomment-7372896781) cho thấy phiên Recruiter đã vào workspace. Chưa ghi lại thao tác đăng nhập. |
+| REC-02 | Chưa có ảnh dashboard tổng quan. Ảnh workspace thuộc ca danh sách. |
+| REC-03 | [Ảnh Recruiter](https://github.com/TanTai08/TTJobs/issues/16#issuecomment-7373120496) và [Ảnh ứng viên](https://github.com/TanTai08/TTJobs/issues/16#issuecomment-7373315162) cùng hiển thị tin Product Designer Lead - 069-2. C04 dùng tin Digital Marketing Specialist Senior - 087-3, nên chuỗi hiện có chưa đối chiếu được cùng hồ sơ C04. |
+| REC-04 | Ảnh danh sách có bộ lọc. Chưa thấy thao tác áp dụng rồi xóa lọc. |
+| REC-05 | [Ảnh chi tiết hồ sơ](https://github.com/TanTai08/TTJobs/issues/16#issuecomment-7372834556) và [Nhật ký mở CV](https://github.com/TanTai08/TTJobs/issues/7#issuecomment-7372910548) cùng nhắc tin Product Designer Lead - 069-2. |
+| REC-06 | [Nhật ký mở CV](https://github.com/TanTai08/TTJobs/issues/7#issuecomment-7372910548) ghi hành động mở CV. Chưa xác nhận nội dung file hoặc tải xuống. |
+| REC-07 | [Ảnh Recruiter đổi trạng thái](https://github.com/TanTai08/TTJobs/issues/16#issuecomment-7373120496) có thông báo cập nhật. [Ảnh phía ứng viên](https://github.com/TanTai08/TTJobs/issues/16#issuecomment-7373315162) hiển thị tin tương ứng ở Đang xem. |
+| REC-08 | [Ảnh phía ứng viên](https://github.com/TanTai08/TTJobs/issues/16#issuecomment-7373315162) xác nhận thấy trạng thái Đang xem. Chưa có ảnh/log tải lại phía Recruiter. |
+| REC-09 | [Test tích hợp PR #21](https://github.com/TanTai08/TTJobs/issues/7#issuecomment-7255388571) bao phủ Candidate bị từ chối HTTP 403 ở API Recruiter. [#14](https://github.com/TanTai08/TTJobs/issues/14) ghi ca đổi trạng thái bị từ chối ở c1715ee. Chưa có kết quả UI/API của phiên 03/12 cho mã này. |
+| REC-10 | [#14](https://github.com/TanTai08/TTJobs/issues/14) xác nhận Recruiter ngoài công ty đổi trạng thái bị từ chối HTTP 403 tại c1715ee. Chưa có kết quả truy cập hồ sơ ngoài công ty trong phiên 03/12. |
+| REC-11 | Chưa có kết quả mã hồ sơ không tồn tại trong phiên 03/12. |
 
-Bảng nhật ký trước phiên 03/12 phản ánh mốc chuẩn bị. [#7](https://github.com/TanTai08/TTJobs/issues/7) hiện đã đóng.
+Nhật ký trước phiên 03/12 phản ánh mốc chuẩn bị. [#7](https://github.com/TanTai08/TTJobs/issues/7) hiện đã đóng. [Bảng UAT hai vai trò](UAT_DEMO_TWO_ROLES.md) ghi riêng kết quả theo mã của #16.
