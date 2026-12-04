@@ -70,3 +70,20 @@ For every run, replace the relevant “Not run” actual result with observed be
 ## 5. Existing CI evidence (not a substitute for this matrix)
 
 The repository's latest recorded CI run referenced by issue #5 is [Actions run #46156350159](https://github.com/TanTai08/TTJobs/actions/runs/46156350159), completed successfully for commit `14ef236fe204e4e7062c1b555f81690c08678475`. The current `main` baseline is `c1715ee3823407ace18bc1e9cf9307cb872468aa`. CI success does not prove that the manual candidate scenarios in this matrix passed.
+
+## Evidence cross-reference — 03/12/2026
+
+Trần Tiến thực hiện kiểm thử. Các dòng NOT RUN ở bảng thiết kế phản ánh trạng thái khi lập Test Matrix. Bảng dưới ghi phạm vi xác nhận được từ ảnh và nhật ký. Nguồn ngày 30/11 và kết quả API c1715ee được ghi riêng với phiên ngày 03/12.
+
+| Mã | Minh chứng và phần cần đối chiếu |
+| --- | --- |
+| TC-01 | Ảnh trang chủ sau khi gửi form và hộp lưu mật khẩu [#15, ảnh 2](https://github.com/TanTai08/TTJobs/issues/15#issuecomment-7372973411). Ảnh trang lọc có Workspace ứng viên [#15, ảnh 1](https://github.com/TanTai08/TTJobs/issues/15#issuecomment-7372996399). Chưa ghi lại đầy đủ bước gửi form và xác nhận phiên. |
+| TC-02 | [#15, ảnh 1](https://github.com/TanTai08/TTJobs/issues/15#issuecomment-7372973411) cho thấy thông báo Invalid email or password. Ảnh không xác định riêng trường nào sai hay trạng thái token. |
+| TC-03 | Ảnh bộ lọc từ khóa IT và danh sách kết quả [#15, ảnh 1](https://github.com/TanTai08/TTJobs/issues/15#issuecomment-7372996399). [#10, ảnh tìm việc](https://github.com/TanTai08/TTJobs/issues/10#issuecomment-7264627914) là phiên đối chiếu trước. Chưa xác nhận riêng bộ lọc địa điểm. |
+| TC-04 | Ảnh bộ lọc cho thấy các trường cấu hình. Chưa xác nhận từng điều kiện loại việc, kinh nghiệm, lương và phân trang. |
+| TC-05 | Ảnh chi tiết tin Property Consultant Senior - 043-2 [#15, ảnh 2](https://github.com/TanTai08/TTJobs/issues/15#issuecomment-7372996399). Chưa có kết quả cho ID không tồn tại. |
+| TC-06 | [#10, bộ ảnh ngày 30/11](https://github.com/TanTai08/TTJobs/issues/10#issuecomment-7264627914) có tin trong danh sách đã lưu. Chưa có ảnh sau tải lại trong phiên 03/12. |
+| TC-07 | Chưa có ảnh bỏ lưu và tải lại tương ứng. |
+| TC-08 | [Ảnh chọn CV](https://github.com/TanTai08/TTJobs/issues/16#issuecomment-7372667229) và [Ảnh ứng tuyển thành công](https://github.com/TanTai08/TTJobs/issues/16#issuecomment-7372675041) cùng tin Digital Marketing Specialist Senior - 087-3. [Ảnh hồ sơ đã nộp](https://github.com/TanTai08/TTJobs/issues/16#issuecomment-7372735053) hiển thị tin Digital Marketing Specialist Senior - 087-3, khớp C04. Ca nộp trùng có kết quả API riêng ở [#14](https://github.com/TanTai08/TTJobs/issues/14) trên SHA c1715ee. |
+| TC-09 | [#10, bộ ảnh ngày 30/11](https://github.com/TanTai08/TTJobs/issues/10#issuecomment-7264627914) có cảnh báo thiếu CV. Các trường hợp jobId sai/thiếu và CV không hợp lệ cần đối chiếu riêng. |
+| TC-10 | Test Recruiter và kiểm thử phân quyền đổi trạng thái không bao phủ hai API dữ liệu riêng của Candidate trong tiêu chí này. Chưa có minh chứng đúng mã. |
