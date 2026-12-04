@@ -1,5 +1,8 @@
 # Issue #7 — Kiểm thử luồng nhà tuyển dụng và chuẩn bị minh chứng demo
 
+> **Đối chiếu ngày 04/12/2026 — phiên UAT 03/12/2026.** Trần Tiến thực hiện kiểm thử, Hoàng Tấn Tài đồng bộ tài liệu. [Issue #16](https://github.com/TanTai08/TTJobs/issues/16) đã đóng và checklist của issue ghi nhận đã chạy đủ 13 ca, có xác nhận PM/stakeholder. Bảng kết quả từng ca và bản xác nhận có tên/ngày chưa được liên kết đầy đủ trong hồ sơ được đối chiếu. Trạng thái theo minh chứng ở các bảng dưới không thay thế ghi nhận tổng hợp của issue.
+
+
 **Phụ trách:** `Txtien-225`  
 **Issue:** https://github.com/TanTai08/TTJobs/issues/7  
 **Baseline tham chiếu:** `main` — `c1715ee3823407ace18bc1e9cf9307cb872468aa`  
@@ -67,7 +70,7 @@ Các endpoint chính trong source hiện tại:
 
 Backend yêu cầu role Recruiter/Admin và kiểm tra quyền quản lý công ty khi đọc chi tiết/cập nhật hồ sơ. Ưu tiên thao tác trên UI; chỉ dùng DevTools/API để xác minh khi cần.
 
-## 5. Nhật ký thực thi
+## 5. Nhật ký ban đầu trước phiên 03/12
 
 | ID | Kết quả (PASS/FAIL/BLOCKED/NOT RUN) | Người thử | Bằng chứng (ảnh/video/log) | Bug/Issue |
 |---|---|---|---|---|
@@ -121,7 +124,7 @@ Nếu không phát hiện lỗi, chỉ ghi nhận điều đó đối với các
 - [ ] Có danh sách bug còn mở hoặc xác nhận không phát hiện lỗi trong phạm vi đã chạy.
 - [ ] Cập nhật URL, SHA, người thử và kết quả vào Issue #7; phối hợp QA/PM trước khi đóng.
 
-**Hiện trạng:** Tác vụ này chỉ chuẩn bị kịch bản và biểu mẫu. Chưa có tài khoản demo, phiên chạy thực tế hoặc ảnh/log được xác minh; toàn bộ ca vẫn là `NOT RUN`, Issue #7 chưa đủ điều kiện đóng.
+**Hiện trạng tại thời điểm lập kịch bản (29/11/2026):** Tác vụ này chỉ chuẩn bị kịch bản và biểu mẫu. Chưa có tài khoản demo, phiên chạy thực tế hoặc ảnh/log được xác minh; toàn bộ ca vẫn là `NOT RUN`, Issue #7 chưa đủ điều kiện đóng.
 
 ## 9. Kết quả xác minh kỹ thuật — 2026-11-29
 
@@ -178,3 +181,16 @@ Vì vậy:
 Đã bổ sung test trong `SecurityAuthorizationIntegrationTest` để Candidate token nhận HTTP 403 khi gọi dashboard, danh sách ứng tuyển, chi tiết hồ sơ và bulk status update của Recruiter Workspace. Đây là kiểm thử HTTP qua MockMvc với Spring Security được bật, khác với controller test dùng `addFilters = false`.
 
 CI run #15: https://github.com/TanTai08/TTJobs/actions/runs/46259117250. Backend `test` và `frontend-build` đã PASS; `core-smoke` đang chạy tại thời điểm cập nhật tài liệu. Chỉ kết luận toàn bộ CI PASS sau khi cả ba job hoàn tất.
+
+
+## 10. Minh chứng Recruiter từ phiên 03/12/2026
+
+| Ca Recruiter | Kết quả đối chiếu | Nguồn |
+| --- | --- | --- |
+| REC-03 | Ảnh cho thấy danh sách hồ sơ và cột trạng thái. | [Ảnh danh sách](https://github.com/TanTai08/TTJobs/issues/16#issuecomment-7373120496) |
+| REC-05 | Có ảnh mở chi tiết hồ sơ của tin Product Designer Lead - 069-2. | [Ảnh chi tiết](https://github.com/TanTai08/TTJobs/issues/16#issuecomment-7372834556) |
+| REC-06 | Nhật ký Recruiter ghi nhận thao tác mở CV. | [Minh chứng #7](https://github.com/TanTai08/TTJobs/issues/7#issuecomment-7372910548) |
+| REC-07 | Có thông báo cập nhật và hồ sơ hiển thị ở trạng thái Đang xem. | [Ảnh đổi trạng thái](https://github.com/TanTai08/TTJobs/issues/16#issuecomment-7373120496) |
+| REC-01, REC-02, REC-04, REC-08–REC-11 | Chờ đối chiếu kết quả theo từng mã REC. Checklist 13 ca tại #16 thuộc kịch bản UAT hai vai trò. | [Bảng UAT hai vai trò](UAT_DEMO_TWO_ROLES.md) |
+
+Bảng nhật ký trước phiên 03/12 phản ánh mốc chuẩn bị. [#7](https://github.com/TanTai08/TTJobs/issues/7) hiện đã đóng.
