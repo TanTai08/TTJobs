@@ -58,3 +58,7 @@ Commit `95ccea6` chỉnh vị trí và chiều rộng menu tài khoản để me
 ### 27/11 — Sửa banner mobile
 
 PR #24 đưa bản sửa lên `main` tại `7805b82`. CSS cho banner chiếm trọn hàng trên màn hình nhỏ và cho phép các nút ở tiêu đề xuống dòng, xử lý tình trạng banner chồng lên thẻ việc làm. Khi đối chiếu lịch sử `main`, dùng commit được merge này. [Bản sửa có trên main](https://github.com/TanTai08/TTJobs/commit/7805b8289cc3c4e82de73d04ee29c54310ed0e4e) · [PR sửa banner](https://github.com/TanTai08/TTJobs/pull/24)
+
+### 29/11 — Chốt kiểm thử, nghiệm thu
+
+Ngày 29/11/2026 là ngày chạy kiểm thử backend trên `c1715ee`. Bốn issue ghi kết quả lưu việc, nộp hồ sơ, dữ liệu mẫu và phân quyền. Luồng dùng CV tạo trong TTJobs đạt. Lần thử tải PDF trả `503` vì môi trường thử nghiệm thiếu cấu hình Cloudinary. [Bản backend đã kiểm thử](https://github.com/TanTai08/TTJobs/commit/c1715ee3823407ace18bc1e9cf9307cb872468aa) · [#5 Lưu việc](https://github.com/TanTai08/TTJobs/issues/5) · [#6 Nộp hồ sơ](https://github.com/TanTai08/TTJobs/issues/6) · [#13 Dữ liệu mẫu](https://github.com/TanTai08/TTJobs/issues/13) · [#14 Phân quyền](https://github.com/TanTai08/TTJobs/issues/14)
