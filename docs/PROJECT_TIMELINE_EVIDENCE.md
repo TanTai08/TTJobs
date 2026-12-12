@@ -54,3 +54,7 @@ PR #2 bổ sung quy trình CI và hướng dẫn chạy ứng dụng. Khi bàn g
 ### 25/11 — Sửa giao diện Recruiter mobile
 
 Commit `95ccea6` chỉnh vị trí và chiều rộng menu tài khoản để menu nằm trong khung nhìn trên màn hình nhỏ. PR #23 đưa thay đổi vào `main`. Các kiểm tra giao diện khác được ghi ở tài liệu nghiệm thu frontend. [Commit sửa menu tài khoản](https://github.com/TanTai08/TTJobs/commit/95ccea6) · [PR sửa giao diện mobile](https://github.com/TanTai08/TTJobs/pull/23) · [Minh chứng frontend](FRONTEND_ACCEPTANCE_EVIDENCE.md)
+
+### 27/11 — Sửa banner mobile
+
+PR #24 đưa bản sửa lên `main` tại `7805b82`. CSS cho banner chiếm trọn hàng trên màn hình nhỏ và cho phép các nút ở tiêu đề xuống dòng, xử lý tình trạng banner chồng lên thẻ việc làm. Khi đối chiếu lịch sử `main`, dùng commit được merge này. [Bản sửa có trên main](https://github.com/TanTai08/TTJobs/commit/7805b8289cc3c4e82de73d04ee29c54310ed0e4e) · [PR sửa banner](https://github.com/TanTai08/TTJobs/pull/24)
