@@ -38,3 +38,7 @@ PR #22 đưa commit `ed16ec5` vào `main` qua merge commit `28e466a`. Mốc này
 ### 08/11 — Kiểm thử hồi quy ứng viên
 
 PR #19 bổ sung ma trận kiểm thử cho issue #15. Khi trích kết quả, xem phần đối chiếu minh chứng theo từng ca. Chẳng hạn, ảnh báo sai thông tin đăng nhập xác nhận thông báo xuất hiện. Việc xác định riêng trường nào sai hoặc trạng thái token vẫn cần bằng chứng riêng. [PR ma trận kiểm thử](https://github.com/TanTai08/TTJobs/pull/19) · [Ma trận và minh chứng theo ca](TEST_MATRIX_CANDIDATE.md)
+
+### 12/11 — Tài liệu UAT
+
+PR #20 bổ sung kịch bản hai vai. Tài liệu hiện dẫn ảnh chọn CV, ảnh ứng tuyển thành công và ảnh hồ sơ đã nộp của cùng một tin. Kết quả API cho trường hợp nộp trùng được ghi riêng ở issue #14. [PR tài liệu UAT](https://github.com/TanTai08/TTJobs/pull/20) · [Kịch bản UAT và minh chứng](UAT_DEMO_TWO_ROLES.md) · [Kiểm tra nộp trùng](https://github.com/TanTai08/TTJobs/issues/14)
