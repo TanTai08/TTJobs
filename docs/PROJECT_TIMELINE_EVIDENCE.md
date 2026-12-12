@@ -30,3 +30,7 @@ Commit `ed16ec5` đưa mã nguồn React vào cùng repo với Spring Boot. Trê
 ### 30/10 — Sửa API, Flyway
 
 Phạm vi PR #3 gồm xử lý lưu trùng, cấu hình Flyway và API đếm tin công khai. Kiểm thử ghi nhận hai yêu cầu lưu cùng tin nhận `200` và `409`, chỉ một bản ghi được tạo. PostgreSQL mới áp dụng đủ 42 migration và Maven đạt 188/188 bài. [PR sửa backend](https://github.com/TanTai08/TTJobs/pull/3) · [Kết quả lưu đồng thời và Flyway](https://github.com/TanTai08/TTJobs/issues/5)
+
+### 03/11 — Tích hợp frontend vào main
+
+PR #22 đưa commit `ed16ec5` vào `main` qua merge commit `28e466a`. Mốc này ghi thời điểm thay đổi được nhập vào nhánh chung. Mốc 27/10 và mốc này cùng tham chiếu một thay đổi mã nguồn. [PR đưa frontend vào main](https://github.com/TanTai08/TTJobs/pull/22) · [Merge commit](https://github.com/TanTai08/TTJobs/commit/28e466aa68e456ac8eacca8db70130b24a0a673a)
