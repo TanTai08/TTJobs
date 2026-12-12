@@ -42,3 +42,7 @@ PR #19 bổ sung ma trận kiểm thử cho issue #15. Khi trích kết quả, x
 ### 12/11 — Tài liệu UAT
 
 PR #20 bổ sung kịch bản hai vai. Tài liệu hiện dẫn ảnh chọn CV, ảnh ứng tuyển thành công và ảnh hồ sơ đã nộp của cùng một tin. Kết quả API cho trường hợp nộp trùng được ghi riêng ở issue #14. [PR tài liệu UAT](https://github.com/TanTai08/TTJobs/pull/20) · [Kịch bản UAT và minh chứng](UAT_DEMO_TWO_ROLES.md) · [Kiểm tra nộp trùng](https://github.com/TanTai08/TTJobs/issues/14)
+
+### 17/11 — Kiểm thử Recruiter
+
+Commit `a982c0f` bổ sung bài kiểm tra chặn người chưa đăng nhập khi gọi API nhà tuyển dụng. Phần trình diễn giao diện và từng bước xử lý hồ sơ có nhật ký UAT riêng trong issue #7. [PR kiểm thử Recruiter](https://github.com/TanTai08/TTJobs/pull/21) · [Nhật ký UAT Recruiter](RECRUITER_UAT_EVIDENCE.md)
