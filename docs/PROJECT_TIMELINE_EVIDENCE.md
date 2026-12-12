@@ -50,3 +50,7 @@ Commit `a982c0f` bổ sung bài kiểm tra chặn người chưa đăng nhập k
 ### 21/11 — Bàn giao kỹ thuật
 
 PR #2 bổ sung quy trình CI và hướng dẫn chạy ứng dụng. Khi bàn giao, dùng hướng dẫn kỹ thuật để dựng môi trường. Dùng danh mục minh chứng bàn giao để tìm hồ sơ, rủi ro và tài liệu dự án. [PR bàn giao kỹ thuật](https://github.com/TanTai08/TTJobs/pull/2) · [Hướng dẫn chạy](TECHNICAL_HANDOFF.md) · [Danh mục minh chứng](PROJECT_HANDOFF_EVIDENCE.md)
+
+### 25/11 — Sửa giao diện Recruiter mobile
+
+Commit `95ccea6` chỉnh vị trí và chiều rộng menu tài khoản để menu nằm trong khung nhìn trên màn hình nhỏ. PR #23 đưa thay đổi vào `main`. Các kiểm tra giao diện khác được ghi ở tài liệu nghiệm thu frontend. [Commit sửa menu tài khoản](https://github.com/TanTai08/TTJobs/commit/95ccea6) · [PR sửa giao diện mobile](https://github.com/TanTai08/TTJobs/pull/23) · [Minh chứng frontend](FRONTEND_ACCEPTANCE_EVIDENCE.md)
