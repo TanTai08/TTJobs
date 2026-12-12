@@ -18,3 +18,11 @@ Mười mốc kế hoạch dưới đây được lấy từ [PR #25](https://gi
 | 2026-11-29 | Chốt kiểm thử, nghiệm thu | 2026-11-30 | [`e574c40`](https://github.com/TanTai08/TTJobs/commit/e574c403686eb35d543a08861c4a1262c979f7a0) · docs: ghi kết quả nghiệm thu backend TTJobs |
 
 Hai mốc tích hợp frontend cùng tham chiếu `ed16ec5`. Một commit nguồn có thể liên quan nhiều mốc, và được tính một lần khi thống kê lịch sử. Các mốc trước ngày commit nguồn cần bổ sung minh chứng độc lập nếu dùng để xác nhận hoạt động vào thời điểm đó.
+
+## Đối chiếu từng mốc
+
+Bổ sung ngày 13/12/2026. Các mục được sắp theo lịch phân công để dễ đối chiếu. Nội dung ghi phạm vi của bằng chứng và kết quả đã xác minh.
+
+### 27/10 — Tích hợp frontend/backend
+
+Commit `ed16ec5` đưa mã nguồn React vào cùng repo với Spring Boot. Trên `main`, hai phần nằm ở `frontend/` và `backend/`. Đây là bằng chứng về cấu trúc repo. Bằng chứng chạy ứng dụng và API nằm trong kiểm tra `core-smoke` của CI. [Thay đổi tích hợp](https://github.com/TanTai08/TTJobs/commit/ed16ec5fd42e70e17af0fcd6af929399756f62be) · [Lượt CI có core-smoke](https://github.com/TanTai08/TTJobs/actions/runs/46156350159)
