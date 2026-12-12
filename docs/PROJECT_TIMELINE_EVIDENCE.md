@@ -46,3 +46,7 @@ PR #20 bổ sung kịch bản hai vai. Tài liệu hiện dẫn ảnh chọn CV,
 ### 17/11 — Kiểm thử Recruiter
 
 Commit `a982c0f` bổ sung bài kiểm tra chặn người chưa đăng nhập khi gọi API nhà tuyển dụng. Phần trình diễn giao diện và từng bước xử lý hồ sơ có nhật ký UAT riêng trong issue #7. [PR kiểm thử Recruiter](https://github.com/TanTai08/TTJobs/pull/21) · [Nhật ký UAT Recruiter](RECRUITER_UAT_EVIDENCE.md)
+
+### 21/11 — Bàn giao kỹ thuật
+
+PR #2 bổ sung quy trình CI và hướng dẫn chạy ứng dụng. Khi bàn giao, dùng hướng dẫn kỹ thuật để dựng môi trường. Dùng danh mục minh chứng bàn giao để tìm hồ sơ, rủi ro và tài liệu dự án. [PR bàn giao kỹ thuật](https://github.com/TanTai08/TTJobs/pull/2) · [Hướng dẫn chạy](TECHNICAL_HANDOFF.md) · [Danh mục minh chứng](PROJECT_HANDOFF_EVIDENCE.md)
