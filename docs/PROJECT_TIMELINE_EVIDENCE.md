@@ -34,3 +34,7 @@ Phạm vi PR #3 gồm xử lý lưu trùng, cấu hình Flyway và API đếm ti
 ### 03/11 — Tích hợp frontend vào main
 
 PR #22 đưa commit `ed16ec5` vào `main` qua merge commit `28e466a`. Mốc này ghi thời điểm thay đổi được nhập vào nhánh chung. Mốc 27/10 và mốc này cùng tham chiếu một thay đổi mã nguồn. [PR đưa frontend vào main](https://github.com/TanTai08/TTJobs/pull/22) · [Merge commit](https://github.com/TanTai08/TTJobs/commit/28e466aa68e456ac8eacca8db70130b24a0a673a)
+
+### 08/11 — Kiểm thử hồi quy ứng viên
+
+PR #19 bổ sung ma trận kiểm thử cho issue #15. Khi trích kết quả, xem phần đối chiếu minh chứng theo từng ca. Chẳng hạn, ảnh báo sai thông tin đăng nhập xác nhận thông báo xuất hiện. Việc xác định riêng trường nào sai hoặc trạng thái token vẫn cần bằng chứng riêng. [PR ma trận kiểm thử](https://github.com/TanTai08/TTJobs/pull/19) · [Ma trận và minh chứng theo ca](TEST_MATRIX_CANDIDATE.md)
