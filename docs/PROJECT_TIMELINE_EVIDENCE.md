@@ -26,3 +26,7 @@ Bổ sung ngày 13/12/2026. Các mục được sắp theo lịch phân công đ
 ### 27/10 — Tích hợp frontend/backend
 
 Commit `ed16ec5` đưa mã nguồn React vào cùng repo với Spring Boot. Trên `main`, hai phần nằm ở `frontend/` và `backend/`. Đây là bằng chứng về cấu trúc repo. Bằng chứng chạy ứng dụng và API nằm trong kiểm tra `core-smoke` của CI. [Thay đổi tích hợp](https://github.com/TanTai08/TTJobs/commit/ed16ec5fd42e70e17af0fcd6af929399756f62be) · [Lượt CI có core-smoke](https://github.com/TanTai08/TTJobs/actions/runs/46156350159)
+
+### 30/10 — Sửa API, Flyway
+
+Phạm vi PR #3 gồm xử lý lưu trùng, cấu hình Flyway và API đếm tin công khai. Kiểm thử ghi nhận hai yêu cầu lưu cùng tin nhận `200` và `409`, chỉ một bản ghi được tạo. PostgreSQL mới áp dụng đủ 42 migration và Maven đạt 188/188 bài. [PR sửa backend](https://github.com/TanTai08/TTJobs/pull/3) · [Kết quả lưu đồng thời và Flyway](https://github.com/TanTai08/TTJobs/issues/5)
