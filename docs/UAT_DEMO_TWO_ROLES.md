@@ -47,13 +47,11 @@ UAT chỉ được xem là hoàn tất khi có người thử thực tế, kết
 | Hạng mục | Thông tin |
 |---|---|
 | Repo | `TanTai08/TTJobs` |
-| Nhánh baseline được ghi nhận trong Issue #1 | `main` |
-| SHA triển khai HTTPS được Issue #1 ghi nhận | `c1715ee3823407ace18bc1e9cf9307cb872468aa` |
-| URL HTTPS được ghi nhận | [TTJobs demo](https://furnishings-recreational-excitement-intensive.trycloudflare.com) |
-| Frontend local theo README | `http://localhost:5173` |
-| Backend health | `/actuator/health` |
-| API base | `/api` |
-| Trạng thái xác minh hiện tại | URL HTTPS là Quick Tunnel, phụ thuộc máy triển khai và tiến trình `cloudflared`; phải mở lại và xác nhận hoạt động ngay trước buổi UAT. Chưa xác minh được URL còn hoạt động tại thời điểm lập tài liệu. |
+| Môi trường chạy | Docker Compose + Cloudflare Tunnel |
+| URL demo HTTPS được cung cấp cho phiên UAT | [Mở trang đăng nhập TTJobs](https://dictionary-toolbox-hostel-registrar.trycloudflare.com/login) |
+| Địa chỉ local | `http://127.0.0.1:8088` |
+| Git SHA bản triển khai được cung cấp | `7805b8289cc3c4e82de73d04ee29c54310ed0e4e` |
+| Trạng thái xác minh | Đã ghi nhận môi trường, URL, local endpoint và SHA theo thông tin người thực hiện cung cấp. Tài liệu chưa tự kiểm tra khả năng truy cập URL hoặc đối chiếu SHA với tiến trình/container đang chạy; cần kiểm tra lại trước buổi demo nếu phiên UAT diễn ra ở thời điểm khác. |
 
 **Không đưa mật khẩu, JWT secret, token hoặc dữ liệu cá nhân thật vào tài liệu, commit hay ảnh chụp màn hình.** Tài khoản demo và mật khẩu phải được PM/QA cấp qua kênh riêng trước buổi thử.
 
@@ -110,9 +108,11 @@ UAT chỉ được xem là hoàn tất khi có người thử thực tế, kết
 | Người thử vai trò Ứng viên | Chưa xác nhận độc lập; ảnh được đăng bởi `Txtien-225` |
 | Người thử vai trò Nhà tuyển dụng | Chưa xác nhận độc lập; ảnh được đăng bởi `Txtien-225` |
 | Stakeholder nghiệm thu | Chờ PM xác nhận |
-| Môi trường | Chưa xác nhận HTTPS/local tại thời điểm chạy |
-| URL thực tế | Ghi URL đã mở thành công |
-| Git SHA thực tế | Ghi SHA của bản đang chạy |
+| Môi trường | Docker Compose + Cloudflare Tunnel (theo thông tin người thực hiện cung cấp) |
+| URL HTTPS | [https://dictionary-toolbox-hostel-registrar.trycloudflare.com/login](https://dictionary-toolbox-hostel-registrar.trycloudflare.com/login) |
+| Local | `http://127.0.0.1:8088` |
+| Git SHA được cung cấp | `7805b8289cc3c4e82de73d04ee29c54310ed0e4e` |
+| Ghi chú xác minh | Đã ghi nhận URL và SHA; chưa có kết quả kiểm tra độc lập tình trạng URL/container tại thời điểm hiện tại. |
 | Tổng số ca | 10 (10 PASS) |
 | PASS / FAIL / BLOCKED / NOT RUN | **10 / 0 / 0 / 0** |
 | Lỗi còn mở | Ghi ID issue, mức độ, người phụ trách |
@@ -135,10 +135,10 @@ UAT chỉ được xem là hoàn tất khi có người thử thực tế, kết
 
 ## 9. Tiêu chí hoàn tất Issue #16
 
-**Tiến độ hiện tại:** C01–C05 và R01–R05 đã có ảnh minh chứng và PASS (10/10 ca trong phạm vi UAT hai vai trò). URL/SHA thực tế của phiên UAT và stakeholder sign-off vẫn cần ghi nhận trước khi đóng Issue #16.
+**Tiến độ hiện tại:** C01–C05 và R01–R05 đã có ảnh minh chứng và PASS (10/10 ca trong phạm vi UAT hai vai trò). Môi trường Docker Compose + Cloudflare Tunnel, URL HTTPS, địa chỉ local và Git SHA đã được ghi nhận theo thông tin người thực hiện cung cấp. Việc kiểm tra URL/container tại thời điểm nghiệm thu và stakeholder sign-off vẫn cần hoàn tất trước khi đóng Issue #16.
 
 - [ ] Có tài khoản demo cho cả hai vai trò, được xác nhận hoạt động.
-- [ ] Có môi trường HTTPS hoặc local và SHA thực tế của bản chạy.
+- [x] Đã ghi nhận môi trường Docker Compose + Cloudflare Tunnel, URL HTTPS, địa chỉ local và Git SHA của bản triển khai (theo thông tin người thực hiện cung cấp).
 - [x] Các ca UAT trong phạm vi hai vai trò đã được thực hiện và ghi kết quả; 10/10 ca có trạng thái PASS.
 - [ ] Lỗi phát hiện được ghi nhận thành issue và liên kết tại đây.
 - [x] Đã đính kèm ảnh minh chứng cho 10/10 ca UAT tại Issue #16.
@@ -154,4 +154,4 @@ UAT chỉ được xem là hoàn tất khi có người thử thực tế, kết
 | Đại diện Nhà tuyển dụng | Chờ xác nhận | PENDING | — |
 | Stakeholder/PM | Chờ xác nhận | PENDING | — |
 
-**Kết luận cập nhật ngày 13/12/2026:** Cả 10/10 ca UAT trong phạm vi hai vai trò Candidate và Recruiter (UAT-C01–C05, UAT-R01–R05) đều PASS theo ảnh minh chứng được liên kết tại Issue #16. Kết quả này xác nhận các thao tác chức năng đã được ghi nhận; không thay thế việc xác nhận URL/SHA triển khai, thiết bị/trình duyệt và chữ ký nghiệm thu của stakeholder/PM. Tiếp tục mở Issue #16 cho đến khi hoàn thiện các thông tin và xác nhận nghiệm thu còn lại.
+**Kết luận cập nhật ngày 13/12/2026:** Cả 10/10 ca UAT trong phạm vi hai vai trò Candidate và Recruiter (UAT-C01–C05, UAT-R01–R05) đều PASS theo ảnh minh chứng được liên kết tại Issue #16. Môi trường Docker Compose + Cloudflare Tunnel, URL HTTPS, địa chỉ local và Git SHA `7805b8289cc3c4e82de73d04ee29c54310ed0e4e` đã được ghi nhận theo thông tin người thực hiện cung cấp. Việc kiểm tra URL/container tại thời điểm nghiệm thu, thiết bị/trình duyệt và chữ ký nghiệm thu của stakeholder/PM vẫn là các bước cần hoàn tất; tiếp tục mở Issue #16 cho đến khi có xác nhận nghiệm thu.
