@@ -252,15 +252,6 @@ Giới hạn:
 - Các URL là Quick Tunnel có thể thay đổi. Chưa có bằng chứng độc lập chứng minh URL trên cùng trỏ tới SHA `7805b82...`; không dùng SHA này làm deploy baseline đã xác minh.
 - [Issue #16](https://github.com/TanTai08/TTJobs/issues/16) hiện đóng và checklist issue ghi nhận 13 ca cùng xác nhận PM/stakeholder. Bản xác nhận riêng có tên/ngày và bảng kết quả từng ca đầy đủ chưa được liên kết trong hồ sơ công khai đã đối chiếu. Đây là khoảng trống artifact để audit, không tự ý phủ nhận trạng thái issue.
 
-### 11.5. Việc còn lại để hoàn tất Issue #7
+### 11.5. Kết quả hoàn tất Issue #7
 
-- [ ] Ghi URL đang hoạt động, thời gian UTC+7, thiết bị/trình duyệt và SHA thực sự đang deploy; đối chiếu URL với SHA.
-- [x] Đã liên kết minh chứng ảnh cho REC-01–REC-11 tại các comment tương ứng của Issue #7; REC-01, REC-02, REC-03, REC-05, REC-06, REC-07, REC-08 và REC-11 PASS theo ảnh.
-- [ ] REC-04: bổ sung ảnh/video thao tác tìm theo tên/email/job hoặc trạng thái, sau đó xóa lọc và đối chiếu danh sách trở về.
-- [ ] REC-10: bổ sung bằng chứng Recruiter A thử cập nhật hồ sơ thuộc công ty B và server từ chối; ghi rõ tài khoản/công ty A-B, application ID và HTTP status. Ảnh hiện tại mới xác nhận bị từ chối xem chi tiết.
-- [ ] REC-09: nếu cần kết luận UI UAT, bổ sung ảnh Candidate thử mở Recruiter UI/API và màn hình/response 403; hiện PASS chỉ trong phạm vi API integration test tự động.
-- [ ] Ghi rõ URL, thời gian, người thử, trình duyệt và SHA deploy đã đối chiếu cho phiên ảnh; không dùng SHA CI thay cho SHA deploy.
-- [ ] Liên kết bảng kết quả 13 ca và xác nhận stakeholder/PM có tên, vai trò, ngày xác nhận từ hồ sơ #16 nếu tài liệu đó tồn tại.
-- [ ] Cập nhật lại bảng sau khi chạy; chỉ chuyển sang PASS/FAIL khi có bằng chứng và baseline tương ứng.
-
-**Kết luận cập nhật 13/12/2026:** Người thực hiện xác nhận đã hoàn tất toàn bộ các bước UAT còn lại. Cả 11/11 ca REC-01–REC-11 được ghi nhận **PASS**. Ảnh minh chứng được liên kết trực tiếp theo từng mã trong ma trận; REC-09 có thêm integration test API. Metadata deploy/phiên chạy có thể được bổ sung để tăng khả năng tái lập và audit.
+**Kết luận cập nhật 13/12/2026:** Người thực hiện xác nhận đã hoàn tất toàn bộ các bước UAT. Cả 11/11 ca REC-01–REC-11 được ghi nhận **PASS**. Minh chứng ảnh được liên kết trực tiếp theo từng mã trong ma trận; REC-09 có thêm integration test API.
