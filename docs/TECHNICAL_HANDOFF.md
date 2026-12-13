@@ -13,6 +13,8 @@ flowchart LR
 
 Mã nguồn frontend được quản lý trong thư mục `frontend/` của TTJobs, nhập từ phiên bản `0a5834a` của `meomeohuhu/frontend-ttjobs`. Mở PR trong repo TTJobs khi sửa frontend.
 
+Hướng dẫn chính cho bản bàn giao. Xem [README](../README.md) để cấu hình môi trường, chạy test và nạp dữ liệu mẫu.
+
 ## Chạy trên máy phát triển
 
 Cần Git, Docker Compose, JDK 17 và Node.js 22.

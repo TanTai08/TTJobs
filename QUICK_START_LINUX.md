@@ -1,127 +1,38 @@
-# TTJobs Quick Start On Linux
+# TTJobs trên Linux · Bản core
 
-## 1. Prepare Server
-
-Install Docker and Docker Compose plugin:
+Cần Git, Docker Engine, Compose v2.24.4 trở lên và curl. Thực hiện bước sao chép cấu hình một lần khi clone mới.
 
 ```bash
-sudo apt update
-sudo apt install -y ca-certificates curl git
-curl -fsSL https://get.docker.com | sudo sh
-sudo usermod -aG docker "$USER"
-newgrp docker
-docker compose version
-```
-
-## 2. Clone And Configure
-
-```bash
-git clone <your-repo-url> ttjobs
-cd ttjobs
+git clone https://github.com/TanTai08/TTJobs.git
+cd TTJobs
 cp .env.example .env
-nano .env
 ```
 
-Replace at minimum:
-
-```env
-POSTGRES_PASSWORD=...
-JWT_SECRET=...
-TTJOBS_PUBLIC_URL=https://your-domain.com
-TTJOBS_APP_BASE_URL=https://your-domain.com
-TTJOBS_CORS_ALLOWED_ORIGINS=https://your-domain.com
-VITE_ENABLE_DEMO_FALLBACK=false
-```
-
-Keep email disabled until SMTP is ready:
-
-```env
-TTJOBS_EMAIL_ENABLED=false
-```
-
-## 3. Check AI Model Folders
-
-Expected paths:
-
-```text
-ai-service/models/cv-jd-matcher
-ai-service/cv-job-matcher
-```
-
-Optional category classifier:
-
-```text
-ai-service/models/category-classifier
-```
-
-If the optional category classifier is missing, `/ai/predict` degrades, but `/ai/predict-match` can still work if `cv-jd-matcher` exists.
-
-## 4. Start Production Stack
+Điền thông số trong [README](README.md) trước khi chạy. Dùng cùng hai tệp Compose khi khởi động, xem trạng thái và dừng.
 
 ```bash
-docker compose -f docker-compose.prod.yml --env-file .env up -d --build
-docker compose -f docker-compose.prod.yml ps
+docker compose -f docker-compose.prod.yml -f docker-compose.core.yml --env-file .env config --quiet
+docker compose -f docker-compose.prod.yml -f docker-compose.core.yml --env-file .env up -d --build --wait
+docker compose -f docker-compose.prod.yml -f docker-compose.core.yml --env-file .env ps
+curl -fsS http://127.0.0.1:8088/ > /dev/null
+curl -fsS 'http://127.0.0.1:8088/api/jobs?size=1'
 ```
 
-Check logs:
+Cổng mặc định chỉ mở trên loopback. Để dùng HTTPS và WebSocket, làm theo [hướng dẫn bàn giao](docs/TECHNICAL_HANDOFF.md). Kiểm tra health backend trong mạng Docker. Khi đổi HTTP_PORT, thay 8088 tương ứng trong các lệnh kiểm tra.
+
+## Vận hành
+
+Xem log và sao lưu trước khi thay đổi phiên bản. Kiểm tra tệp sao lưu và giữ ngoài repository.
 
 ```bash
-docker compose -f docker-compose.prod.yml logs -f backend
-docker compose -f docker-compose.prod.yml logs -f nginx
-docker compose -f docker-compose.prod.yml logs -f ai-service
+docker compose -f docker-compose.prod.yml -f docker-compose.core.yml --env-file .env logs --tail 100 backend nginx
+docker exec ttjobs-postgres sh -c 'pg_dump -U "$POSTGRES_USER" "$POSTGRES_DB"' > "../ttjobs-$(date +%Y%m%d-%H%M%S).sql"
 ```
 
-Health check:
+Dừng khi đã kết thúc demo. Lệnh giữ lại volume dữ liệu.
 
 ```bash
-curl -i http://localhost/actuator/health
-curl -i http://localhost/
+docker compose -f docker-compose.prod.yml -f docker-compose.core.yml --env-file .env down
 ```
 
-Nginx intentionally blocks public `/actuator/**`, `/openapi.yaml`, and Swagger routes. Container health checks call backend internally.
-
-## 5. HTTPS Requirement
-
-Interview camera/microphone requires HTTPS on production domains. Put this stack behind one of:
-
-- Cloudflare proxy with SSL
-- Nginx Proxy Manager
-- Caddy
-- A host-level Nginx with Let's Encrypt
-
-If using another reverse proxy in front of the included Nginx, forward:
-
-```text
-/      -> ttjobs-frontend:80
-/api   -> ttjobs-frontend:80
-/ws    -> ttjobs-frontend:80 with WebSocket upgrade
-```
-
-## 6. Useful Commands
-
-Restart:
-
-```bash
-docker compose -f docker-compose.prod.yml restart
-```
-
-Update:
-
-```bash
-git pull
-docker compose -f docker-compose.prod.yml --env-file .env up -d --build
-```
-
-Backup PostgreSQL:
-
-```bash
-docker exec ttjobs-postgres pg_dump -U "$POSTGRES_USER" "$POSTGRES_DB" > ttjobs-backup.sql
-```
-
-Stop:
-
-```bash
-docker compose -f docker-compose.prod.yml down
-```
-
-Do not run `down -v` unless you intentionally want to delete database volumes.
+Xem [mô hình Linux mở rộng](LINUX_DEPLOYMENT.md) khi có đủ mã nguồn AI và các model.
