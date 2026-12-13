@@ -23,8 +23,8 @@ Ghi chú: PASS chỉ áp dụng cho 10 thao tác có comment minh chứng gắn 
 |---|---:|---|
 | Ứng viên (UAT-C01–C05) | **5/5 PASS** | Ảnh thao tác thực tế được liên kết tại từng ca ở Issue #16 |
 | Nhà tuyển dụng (UAT-R01–R05) | **5/5 PASS** | Ảnh thao tác thực tế được liên kết tại từng ca ở Issue #16 |
-| Phân quyền (UAT-A01–A03) | **0/3 xác nhận; NOT RUN/PENDING** | Chưa thấy minh chứng riêng cho các bước kiểm tra phân quyền |
-| **Tổng cộng** | **10/13 PASS; 3/13 NOT RUN** | Chưa đủ cơ sở kết luận toàn bộ UAT đã hoàn tất |
+| Phân quyền (UAT-A01–A03) | **3/3 PENDING** | Chưa thấy minh chứng riêng cho các bước kiểm tra phân quyền |
+| **Tổng cộng** | **10/13 PASS; 3/13 PENDING** | 10 ca Candidate/Recruiter có ảnh gắn riêng từng mã; 3 ca phân quyền chờ minh chứng |
 
 > Các ca C01–C05 và R01–R05 được đánh dấu PASS theo ảnh có mô tả tương ứng trong Issue #16. Các ảnh chứng minh thao tác được hiển thị, không tự chứng minh những điều kiện ngoài khung hình. A01–A03 tiếp tục chờ bằng chứng kiểm tra phân quyền. Việc stakeholder ký xác nhận và đối chiếu URL/SHA triển khai vẫn là bước riêng.
 
@@ -166,4 +166,4 @@ UAT chỉ được xem là hoàn tất khi có người thử thực tế, kết
 | Đại diện Nhà tuyển dụng | Chờ xác nhận | PENDING | — |
 | Stakeholder/PM | Chờ xác nhận | PENDING | — |
 
-**Kết luận cập nhật ngày 13/12/2026:** Có minh chứng cho 10/13 ca UAT: UAT-C01–C05 và UAT-R01–R05 đều PASS theo ảnh đính kèm tại Issue #16. UAT-A01–A03 vẫn NOT RUN/PENDING vì chưa có minh chứng kiểm tra phân quyền. URL/SHA thực tế của phiên UAT và xác nhận stakeholder/PM vẫn chưa được ghi nhận đầy đủ. Giữ Issue #16 mở cho đến khi hoàn tất các phần còn lại.
+**Kết luận cập nhật ngày 13/12/2026:** Có minh chứng cho 10/13 ca UAT: UAT-C01–C05 và UAT-R01–R05 đều PASS theo ảnh đính kèm tại Issue #16. UAT-A01–A03 ở trạng thái PENDING (chưa có minh chứng kiểm tra phân quyền). URL/SHA thực tế của phiên UAT, thiết bị/trình duyệt và xác nhận stakeholder/PM vẫn chưa được ghi nhận đầy đủ. Giữ Issue #16 mở cho đến khi hoàn tất các phần còn lại.
