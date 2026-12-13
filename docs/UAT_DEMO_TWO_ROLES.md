@@ -67,7 +67,6 @@ Thông tin môi trường và SHA được ghi nhận theo thông tin người t
 
 ## 6. Kiểm tra phân quyền và tính nhất quán (UAT-A01–A03)
 
-> Ba ca dưới đây được bổ sung theo yêu cầu. Đây là nhóm kiểm tra bổ sung, tách khỏi 10 ca UAT luồng chính ở Mục 2–3. Bằng chứng kỹ thuật cũ không được xem là kết quả UI của phiên demo ngày 03/12/2026.
 
 | ID | Thao tác | Kết quả mong đợi | Kết quả thực tế / tham chiếu | Trạng thái |
 |---|---|---|---|---|
