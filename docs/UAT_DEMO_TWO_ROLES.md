@@ -20,7 +20,16 @@
 
 **Đối chiếu thanh địa chỉ trên ảnh #16 ngày 13/12/2026.** Cả 13 mã ca có ảnh hiển thị tên miền `dictionary-toolbox-hostel-registrar.trycloudflare.com`, khớp URL Tài cung cấp. C01–C05 hiển thị trang chủ, danh sách việc, tin 604 và lịch sử ứng tuyển. R01–R05 hiển thị trang chủ, danh sách hồ sơ và hồ sơ 10. A01 hiển thị đường dẫn `/recruiter/dashboard`, A02 hiển thị `/recruiter/applications/10`, A03 hiển thị trang chủ. Kết quả thao tác do QA báo cáo.
 
-[Biên bản triển khai ngày 04/12](https://github.com/TanTai08/TTJobs/issues/17#issuecomment-7398435468) đối chiếu image nginx `sha256:0fad6b09d7c67…` với bản `7805b82` trên tunnel khác. SHA checkout ngày 13/12 trùng với bản đó. Để xác nhận chính xác bản chạy ngày 13/12 cần đối chiếu ID image nginx và backend của phiên với nhật ký build hoặc nhãn revision.
+**Đối chiếu Docker ngày 13/12/2026.** Tấn Tài cung cấp kết quả `git rev-parse HEAD`, `docker compose ps` và `docker compose images` tại `D:\WebJob\TTJobs-https`. Cả bốn container đã chạy khoảng 3 giờ tại thời điểm kiểm tra.
+
+| Thành phần | Kết quả trên máy demo | Đối chiếu |
+|---|---|---|
+| Git | `7805b8289cc3c4e82de73d04ee29c54310ed0e4e` | Trùng SHA checkout trong [hồ sơ ngày 04/12](https://github.com/TanTai08/TTJobs/issues/17#issuecomment-7398435468). |
+| Nginx | `sha256:0fad6b09d7c67e84e41031f7fd29f5811d8977d049ea5194b58b88d1a629f4bf` | Khớp tiền tố `0fad6b09d7c67` ghi tại #17. Cổng local `127.0.0.1:8088` chuyển đến cổng 80. |
+| Backend | Image ID `326ba8b6ed00`, trạng thái `healthy` | Đã xác định image đang chạy. Chưa có nhật ký build hoặc nhãn revision liên kết ID này với Git SHA. |
+| PostgreSQL và Redis | `postgres:16.4` và `redis:7.4-alpine` | Cả hai đều báo `healthy`. |
+
+Kết quả trên mô tả thời điểm chạy lệnh. [Dockerfile backend tại 7805b82](https://github.com/TanTai08/TTJobs/blob/7805b8289cc3c4e82de73d04ee29c54310ed0e4e/backend/Dockerfile) không tự gắn Git SHA vào image. Vì vậy chưa thể suy ra commit build backend từ mã checkout.
 
 ## 2. Kết quả UAT — Candidate (5/5 PASS)
 
@@ -69,9 +78,9 @@
 
 | ID | Thao tác | Kết quả mong đợi | Kết quả QA ghi nhận | Minh chứng | Trạng thái |
 |---|---|---|---|---|---|
-| UAT-A01 | Dùng URL truy cập ứng dụng hoặc chức năng dành riêng cho Nhà tuyển dụng bằng tài khoản Candidate | Bị chặn/chuyển hướng phù hợp; Candidate không được xem hoặc sửa dữ liệu Recruiter | QA ghi nhận chuyển hướng phù hợp và Candidate không được xem/sửa dữ liệu Recruiter. | [Ảnh A01 và mô tả kết quả](https://github.com/TanTai08/TTJobs/issues/16#issuecomment-7669585233) | **PASS — QA báo cáo; đã khớp tên miền, chờ xác minh bản Docker** |
-| UAT-A02 | Dùng tài khoản Nhà tuyển dụng ngoài công ty để truy cập hoặc cập nhật hồ sơ ngoài phạm vi được phép | Không thể xem hoặc cập nhật dữ liệu ngoài công ty | QA ghi nhận không thể xem hoặc cập nhật dữ liệu ngoài phạm vi được phân quyền. | [Ảnh A02 và mô tả kết quả](https://github.com/TanTai08/TTJobs/issues/16#issuecomment-7669626162) | **PASS — QA báo cáo; đã khớp tên miền, chờ xác minh bản Docker** |
-| UAT-A03 | Kiểm tra dữ liệu/quyền của hai vai trò, không dùng chéo phiên hoặc dữ liệu trái quyền | Candidate và Recruiter được tách biệt về dữ liệu và quyền | QA báo cáo dữ liệu và quyền của hai vai trò được tách biệt, không dùng chéo phiên hoặc dữ liệu trái quyền. | [Ảnh A03 và mô tả kết quả](https://github.com/TanTai08/TTJobs/issues/16#issuecomment-7669648900) | **PASS — QA báo cáo; đã khớp tên miền, chờ xác minh bản Docker** |
+| UAT-A01 | Dùng URL truy cập ứng dụng hoặc chức năng dành riêng cho Nhà tuyển dụng bằng tài khoản Candidate | Bị chặn/chuyển hướng phù hợp; Candidate không được xem hoặc sửa dữ liệu Recruiter | QA ghi nhận chuyển hướng phù hợp và Candidate không được xem/sửa dữ liệu Recruiter. | [Ảnh A01 và mô tả kết quả](https://github.com/TanTai08/TTJobs/issues/16#issuecomment-7669585233) | **PASS — QA báo cáo; đã khớp tên miền, chờ xác minh commit build backend** |
+| UAT-A02 | Dùng tài khoản Nhà tuyển dụng ngoài công ty để truy cập hoặc cập nhật hồ sơ ngoài phạm vi được phép | Không thể xem hoặc cập nhật dữ liệu ngoài công ty | QA ghi nhận không thể xem hoặc cập nhật dữ liệu ngoài phạm vi được phân quyền. | [Ảnh A02 và mô tả kết quả](https://github.com/TanTai08/TTJobs/issues/16#issuecomment-7669626162) | **PASS — QA báo cáo; đã khớp tên miền, chờ xác minh commit build backend** |
+| UAT-A03 | Kiểm tra dữ liệu/quyền của hai vai trò, không dùng chéo phiên hoặc dữ liệu trái quyền | Candidate và Recruiter được tách biệt về dữ liệu và quyền | QA báo cáo dữ liệu và quyền của hai vai trò được tách biệt, không dùng chéo phiên hoặc dữ liệu trái quyền. | [Ảnh A03 và mô tả kết quả](https://github.com/TanTai08/TTJobs/issues/16#issuecomment-7669648900) | **PASS — QA báo cáo; đã khớp tên miền, chờ xác minh commit build backend** |
 
 ### Ghi chú phạm vi và xác nhận
 
@@ -89,9 +98,10 @@
 - [x] QA đã đăng ảnh và mô tả kết quả cho UAT-A01–A03.
 - [x] Cập nhật URL demo theo thông tin Technical Lead xác nhận ngày 13/12/2026: [https://dictionary-toolbox-hostel-registrar.trycloudflare.com/login](https://dictionary-toolbox-hostel-registrar.trycloudflare.com/login); thay URL Quick Tunnel cũ trong mô tả Issue #16.
 - [x] Đối chiếu tên miền trên ảnh của 13 ca và ghi nhận nghiệm thu nội bộ 13/13.
-- [ ] Xác minh phiên bản image Docker của phiên 13/12 theo mục 1.
+- [x] Ghi nhận SHA checkout, ID image backend và đối chiếu tiền tố image Nginx ngày 13/12 với #17.
+- [ ] Xác định commit build backend từ nhãn revision hoặc nhật ký build của image `326ba8b6ed00`.
 - [ ] Bổ sung xác nhận riêng của PM và đại diện người dùng (chưa thấy comment sign-off tương ứng trong Issue #16).
 
 ## 8. Kết luận
 
-Ngày 13/12/2026, Hoàng Tấn Tài đã nghiệm thu nội bộ **13/13 ca** theo báo cáo QA, gồm 10 ca chức năng và 3 ca phân quyền, tách biệt phiên. Xác nhận riêng của PM, đại diện người dùng và việc xác minh image Docker được theo dõi tại mục 7.
+Ngày 13/12/2026, Hoàng Tấn Tài đã nghiệm thu nội bộ **13/13 ca** theo báo cáo QA, gồm 10 ca chức năng và 3 ca phân quyền, tách biệt phiên. Xác nhận riêng của PM, đại diện người dùng và việc xác minh commit build backend được theo dõi tại mục 7.
