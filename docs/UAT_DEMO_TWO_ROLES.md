@@ -1,6 +1,8 @@
 # Kế hoạch UAT và diễn tập demo hai vai trò — Issue #16
 
-> **Kết quả UAT: 10/10 PASS (Candidate 5/5, Recruiter 5/5).** Đồng bộ ngày 13/12/2026 (UTC+7) theo các ảnh minh chứng gắn trực tiếp với từng mã ca tại Issue #16.
+> **Kết quả luồng chức năng:** 10/10 PASS (Candidate 5/5, Recruiter 5/5), có ảnh minh chứng theo từng mã ca và xác nhận nghiệm thu nội bộ của Technical Lead.
+>
+> **Phân quyền/tính nhất quán:** QA đã cập nhật ảnh và báo cáo kết quả cho UAT-A01–A03 ngày 13/12/2026. Ghi nhận kết quả QA báo cáo PASS; thông tin URL/SHA của phiên và xác nhận của PM/đại diện người dùng vẫn cần đối chiếu riêng.
 
 - **Người thực hiện:** `Txtien-225`
 - **Repository:** [TanTai08/TTJobs](https://github.com/TanTai08/TTJobs)
@@ -11,32 +13,33 @@
 
 | Hạng mục | Thông tin |
 |---|---|
-| Môi trường | Docker Compose + Cloudflare Tunnel |
-| URL demo HTTPS | [TTJobs — trang đăng nhập](https://dictionary-toolbox-hostel-registrar.trycloudflare.com/login) |
+| Môi trường | Docker Compose + Cloudflare Quick Tunnel |
+| URL được Technical Lead cung cấp ngày 13/12 | [TTJobs — trang đăng nhập](https://dictionary-toolbox-hostel-registrar.trycloudflare.com/login) |
+| URL đang ghi trong phần mô tả Issue #16 | [Quick Tunnel](https://terrorism-psi-pics-queue.trycloudflare.com/) |
 | Địa chỉ local | `http://127.0.0.1:8088` |
-| Git SHA triển khai được người thực hiện cung cấp | `7805b8289cc3c4e82de73d04ee29c54310ed0e4e` |
+| Git SHA tại máy chạy Docker do Technical Lead cung cấp | `7805b8289cc3c4e82de73d04ee29c54310ed0e4e` |
 
-Thông tin môi trường và SHA được ghi nhận theo thông tin người thực hiện cung cấp trong quá trình UAT; đây là metadata của phiên demo, không phải SHA CI.
+**Lưu ý cần đối chiếu:** Issue #16 đang chứa hai URL Quick Tunnel khác nhau. Technical Lead đã nhắc QA cập nhật đúng URL và thời điểm của từng phiên kiểm thử. Vì các comment ảnh chưa ghi URL riêng cho từng ca, tài liệu chưa khẳng định tất cả ảnh được chụp trên cùng một URL. SHA `7805b828...` là SHA tại máy chạy Docker do Technical Lead cung cấp; chưa có đối chiếu image/container thực tế để xác nhận chắc chắn đây là SHA của image đã triển khai trong từng phiên UAT. Không coi đây là SHA CI.
 
 ## 2. Kết quả UAT — Candidate (5/5 PASS)
 
 | ID | Thao tác | Kết quả ghi nhận | Minh chứng | Trạng thái |
 |---|---|---|---|---|
-| UAT-C01 | Đăng nhập bằng tài khoản Ứng viên | Đăng nhập và vào khu vực Ứng viên | [Ảnh C01](https://github.com/TanTai08/TTJobs/issues/16#issuecomment-7668609183) | **PASS** |
-| UAT-C02 | Tìm việc theo từ khóa/vị trí | Trang tìm việc hiển thị danh sách kết quả theo điều kiện tìm | [Ảnh C02](https://github.com/TanTai08/TTJobs/issues/16#issuecomment-7668618484) | **PASS** |
-| UAT-C03 | Mở tin tuyển dụng | Trang chi tiết tin tuyển dụng hiển thị | [Ảnh C03](https://github.com/TanTai08/TTJobs/issues/16#issuecomment-7668631273) | **PASS** |
-| UAT-C04 | Nộp hồ sơ bằng CV mẫu | Hệ thống tiếp nhận hồ sơ và hiển thị trạng thái phù hợp | [Ảnh C04](https://github.com/TanTai08/TTJobs/issues/16#issuecomment-7668640462) | **PASS** |
-| UAT-C05 | Kiểm tra danh sách hồ sơ đã nộp | Hồ sơ vừa nộp xuất hiện trong danh sách ứng tuyển | [Ảnh C05](https://github.com/TanTai08/TTJobs/issues/16#issuecomment-7668649254) | **PASS** |
+| UAT-C01 | Đăng nhập bằng tài khoản Ứng viên | Đăng nhập thành công, vào đúng giao diện Ứng viên | [Ảnh C01](https://github.com/TanTai08/TTJobs/issues/16#issuecomment-7668609183) | **PASS** |
+| UAT-C02 | Tìm việc theo từ khóa/vị trí | Mở trang tìm việc và tìm theo từ khóa/vị trí | [Ảnh C02](https://github.com/TanTai08/TTJobs/issues/16#issuecomment-7668618484) | **PASS** |
+| UAT-C03 | Mở tin tuyển dụng | Mở một tin tuyển dụng đang hoạt động | [Ảnh C03](https://github.com/TanTai08/TTJobs/issues/16#issuecomment-7668631273) | **PASS** |
+| UAT-C04 | Nộp hồ sơ bằng CV mẫu | Nộp hồ sơ cho tin tuyển dụng bằng CV mẫu | [Ảnh C04](https://github.com/TanTai08/TTJobs/issues/16#issuecomment-7668640462) | **PASS** |
+| UAT-C05 | Kiểm tra danh sách hồ sơ đã nộp | Kiểm tra lịch sử/danh sách hồ sơ đã nộp | [Ảnh C05](https://github.com/TanTai08/TTJobs/issues/16#issuecomment-7668649254) | **PASS** |
 
 ## 3. Kết quả UAT — Recruiter (5/5 PASS)
 
 | ID | Thao tác | Kết quả ghi nhận | Minh chứng | Trạng thái |
 |---|---|---|---|---|
-| UAT-R01 | Đăng nhập bằng tài khoản Nhà tuyển dụng | Đăng nhập và vào khu vực Recruiter | [Ảnh R01](https://github.com/TanTai08/TTJobs/issues/16#issuecomment-7668664566) | **PASS** |
-| UAT-R02 | Mở danh sách hồ sơ ứng tuyển | Recruiter nhìn thấy hồ sơ ứng viên đã nộp | [Ảnh R02](https://github.com/TanTai08/TTJobs/issues/16#issuecomment-7668832375) | **PASS** |
-| UAT-R03 | Mở chi tiết hồ sơ ứng viên | Chi tiết hồ sơ hiển thị trong khu vực Recruiter | [Ảnh R03](https://github.com/TanTai08/TTJobs/issues/16#issuecomment-7668839743) | **PASS** |
-| UAT-R04 | Cập nhật trạng thái hồ sơ | Trạng thái hồ sơ được cập nhật sang trạng thái mới | [Ảnh R04](https://github.com/TanTai08/TTJobs/issues/16#issuecomment-7668845757) | **PASS** |
-| UAT-R05 | Tải lại/mở lại hồ sơ | Trạng thái mới vẫn được hiển thị sau khi mở lại | [Ảnh R05](https://github.com/TanTai08/TTJobs/issues/16#issuecomment-7668852101) | **PASS** |
+| UAT-R01 | Đăng nhập bằng tài khoản Nhà tuyển dụng | Đăng nhập thành công, vào đúng giao diện Nhà tuyển dụng | [Ảnh R01](https://github.com/TanTai08/TTJobs/issues/16#issuecomment-7668664566) | **PASS** |
+| UAT-R02 | Mở danh sách hồ sơ ứng tuyển | Mở danh sách hồ sơ của tin đã dùng ở UAT-C04 | [Ảnh R02](https://github.com/TanTai08/TTJobs/issues/16#issuecomment-7668832375) | **PASS** |
+| UAT-R03 | Mở chi tiết hồ sơ ứng viên | Mở chi tiết hồ sơ ứng viên | [Ảnh R03](https://github.com/TanTai08/TTJobs/issues/16#issuecomment-7668839743) | **PASS** |
+| UAT-R04 | Cập nhật trạng thái hồ sơ | Cập nhật trạng thái sang trạng thái hợp lệ tiếp theo (ví dụ: Đang xem xét) | [Ảnh R04](https://github.com/TanTai08/TTJobs/issues/16#issuecomment-7668845757) | **PASS** |
+| UAT-R05 | Tải lại/mở lại hồ sơ | Tải lại trang hoặc mở lại hồ sơ sau cập nhật | [Ảnh R05](https://github.com/TanTai08/TTJobs/issues/16#issuecomment-7668852101) | **PASS** |
 
 ## 4. Trình tự demo hai vai trò
 
@@ -51,35 +54,46 @@ Thông tin môi trường và SHA được ghi nhận theo thông tin người t
 
 ## 5. Nhật ký kết quả
 
-| Nhóm ca | Người thực hiện | Ngày ghi nhận | Kết quả | Minh chứng |
+| Nhóm ca | Người thực hiện | Ngày/giờ ghi nhận | Kết quả | Minh chứng |
 |---|---|---|---|---|
-| UAT-C01–C05 | `Txtien-225` | 13/12/2026 | **5/5 PASS** | 5 comment ảnh tại Issue #16, liên kết ở Mục 2 |
-| UAT-R01–R05 | `Txtien-225` | 13/12/2026 | **5/5 PASS** | 5 comment ảnh tại Issue #16, liên kết ở Mục 3 |
+| UAT-C01–C05 | `Txtien-225` | 13/12/2026, khoảng 15:01–15:04 (UTC+7) | **5/5 PASS** | 5 comment ảnh tại Issue #16, liên kết ở Mục 2 |
+| UAT-R01–R05 | `Txtien-225` | 13/12/2026, khoảng 15:05–15:19 (UTC+7) | **5/5 PASS** | 5 comment ảnh tại Issue #16, liên kết ở Mục 3 |
+| UAT-A01 | `Txtien-225` | 13/12/2026, 15:49 (UTC+7) | QA báo cáo PASS; cần đối chiếu metadata phiên | [Ảnh A01](https://github.com/TanTai08/TTJobs/issues/16#issuecomment-7669585233) |
+| UAT-A02 | `Txtien-225` | 13/12/2026, 16:18 (UTC+7) | QA báo cáo PASS; cần đối chiếu metadata phiên | [Ảnh A02](https://github.com/TanTai08/TTJobs/issues/16#issuecomment-7669626162) |
+| UAT-A03 | `Txtien-225` | 13/12/2026, 16:20 (UTC+7) | QA báo cáo PASS; cần đối chiếu metadata phiên | [Ảnh A03](https://github.com/TanTai08/TTJobs/issues/16#issuecomment-7669648900) |
 
-## 6. Checklist kết quả
-
-- [x] Đã ghi nhận môi trường Docker Compose + Cloudflare Tunnel, URL HTTPS, địa chỉ local và SHA được cung cấp.
-- [x] Candidate UAT-C01–C05 đã có kết quả PASS.
-- [x] Recruiter UAT-R01–R05 đã có kết quả PASS.
-- [x] 10/10 ca có ảnh minh chứng gắn theo đúng mã tại Issue #16.
-- [x] Bảng tổng hợp, nhật ký và kết luận đã đồng bộ với 10 ca kiểm thử.
-
+*Thời gian trên được quy đổi từ timestamp comment GitHub (UTC) sang UTC+7; đây là thời điểm đăng comment minh chứng, không nhất thiết là thời điểm bắt đầu/kết thúc thao tác kiểm thử.*
 
 ## 6. Kiểm tra phân quyền và tính nhất quán (UAT-A01–A03)
 
+| ID | Thao tác | Kết quả mong đợi | Kết quả QA ghi nhận | Minh chứng | Trạng thái |
+|---|---|---|---|---|---|
+| UAT-A01 | Dùng URL truy cập ứng dụng hoặc chức năng dành riêng cho Nhà tuyển dụng bằng tài khoản Candidate | Bị chặn/chuyển hướng phù hợp; Candidate không được xem hoặc sửa dữ liệu Recruiter | QA ghi nhận chuyển hướng phù hợp và Candidate không được xem/sửa dữ liệu Recruiter. | [Ảnh A01 và mô tả kết quả](https://github.com/TanTai08/TTJobs/issues/16#issuecomment-7669585233) | **PASS — QA báo cáo; chờ đối chiếu URL/SHA phiên** |
+| UAT-A02 | Dùng tài khoản Nhà tuyển dụng ngoài công ty để truy cập hoặc cập nhật hồ sơ ngoài phạm vi được phép | Không thể xem hoặc cập nhật dữ liệu ngoài công ty | QA ghi nhận không thể xem hoặc cập nhật dữ liệu ngoài phạm vi được phân quyền. | [Ảnh A02 và mô tả kết quả](https://github.com/TanTai08/TTJobs/issues/16#issuecomment-7669626162) | **PASS — QA báo cáo; chờ đối chiếu URL/SHA phiên** |
+| UAT-A03 | Kiểm tra dữ liệu/quyền của hai vai trò, không dùng chéo phiên hoặc dữ liệu trái quyền | Candidate và Recruiter được tách biệt về dữ liệu và quyền | QA báo cáo dữ liệu và quyền của hai vai trò được tách biệt, không dùng chéo phiên hoặc dữ liệu trái quyền. | [Ảnh A03 và mô tả kết quả](https://github.com/TanTai08/TTJobs/issues/16#issuecomment-7669648900) | **PASS — QA báo cáo; chờ đối chiếu URL/SHA phiên** |
 
-| ID | Thao tác | Kết quả mong đợi | Kết quả thực tế / tham chiếu | Trạng thái |
-|---|---|---|---|---|
-| UAT-A01 | Dùng URL truy cập ứng dụng hoặc chức năng dành riêng cho Nhà tuyển dụng bằng tài khoản Candidate | Bị chặn hoặc chuyển hướng phù hợp; Candidate không được xem/sửa dữ liệu Recruiter | PR [#21](https://github.com/TanTai08/TTJobs/pull/21) bổ sung integration tests xác nhận Candidate token bị từ chối tại các API Recruiter (HTTP 403). Đây là bằng chứng ở API, không phải kết quả kiểm tra truy cập URL/giao diện của phiên demo 03/12. | **THAM CHIẾU KỸ THUẬT — CHƯA XÁC NHẬN UI** |
-| UAT-A02 | Dùng tài khoản Nhà tuyển dụng ngoài công ty để truy cập hoặc cập nhật hồ sơ không thuộc phạm vi được phép | Không thể xem hoặc cập nhật dữ liệu ngoài công ty được phân quyền | Issue [#14](https://github.com/TanTai08/TTJobs/issues/14) ghi nhận ngày 29/11/2026: Nhà tuyển dụng ngoài công ty thử đổi trạng thái hồ sơ nhận HTTP 403 tại SHA [c1715ee](https://github.com/TanTai08/TTJobs/commit/c1715ee3823407ace18bc1e9cf9307cb872468aa). Chưa có kết quả truy cập hồ sơ ngoài công ty trong phiên demo 03/12. | **THAM CHIẾU KỸ THUẬT — CHƯA XÁC NHẬN PHIÊN DEMO** |
-| UAT-A03 | Đăng nhập vai trò thứ nhất, đăng xuất; sau đó đăng nhập vai trò thứ hai trong phiên riêng biệt | Dữ liệu và quyền của hai vai trò được tách biệt; không dùng chéo phiên hoặc dữ liệu trái quyền | Issue [#16](https://github.com/TanTai08/TTJobs/issues/16) có ảnh minh chứng các màn hình Candidate và Recruiter. Tuy nhiên, ảnh hiện có chưa chứng minh riêng thao tác đăng xuất/đăng nhập ở hai phiên độc lập hoặc xác nhận không rò rỉ session. | **CHƯA ĐỦ BẰNG CHỨNG ĐỂ KẾT LUẬN** |
+### Ghi chú phạm vi và xác nhận
 
-### Ghi chú phạm vi
+- A01–A03 đã có comment ảnh mới ngày 13/12/2026 kèm mô tả kết quả QA; cập nhật này thay thế ghi chú cũ rằng cả ba ca chưa có bằng chứng.
+- Các trạng thái PASS ở A01–A03 phản ánh kết quả do QA ghi nhận trong comment. Cần đối chiếu ảnh, URL và SHA của đúng phiên trước khi coi hồ sơ kỹ thuật đã hoàn tất đối soát.
+- Technical Lead Hoàng Tấn Tài đã xác nhận nghiệm thu nội bộ **10 ca chức năng C01–C05 và R01–R05**, không mở rộng xác nhận đó thành sign-off cho A01–A03. Xem [xác nhận của Technical Lead ngày 13/12](https://github.com/TanTai08/TTJobs/issues/16#issuecomment-7669237777).
+- Chưa thấy xác nhận riêng của PM và đại diện người dùng trong các cập nhật đã rà soát. Không ghi nhận thay cho stakeholder khi chưa có comment xác nhận tương ứng.
+- Không đưa mật khẩu, token hoặc thông tin đăng nhập vào issue, tài liệu hay ảnh chụp.
 
-- UAT-A01 và UAT-A02 có bằng chứng kiểm thử API/integration test ở các mốc SHA được nêu; không gán các kết quả đó thành PASS cho kiểm thử giao diện của phiên demo 03/12.
-- UAT-A03 có ảnh của hai vai trò trong UAT hai vai trò, nhưng chưa có bằng chứng riêng cho tính độc lập của session.
-- Ba ca này không làm thay đổi kết quả 10/10 PASS của nhóm UAT luồng chính; cần đánh giá riêng nếu muốn kết luận toàn bộ nhóm phân quyền và tính nhất quán đã PASS.
+## 7. Checklist kết quả
 
-## 7. Kết luận
+- [x] Candidate UAT-C01–C05 có ảnh minh chứng và kết quả PASS.
+- [x] Recruiter UAT-R01–R05 có ảnh minh chứng và kết quả PASS.
+- [x] Technical Lead xác nhận nghiệm thu nội bộ trong phạm vi 10 ca chức năng.
+- [x] QA đã đăng ảnh và mô tả kết quả cho UAT-A01–A03.
+- [ ] Đối chiếu URL thực tế của từng phiên UAT do Issue #16 hiện ghi nhận hai URL Quick Tunnel khác nhau.
+- [ ] Đối chiếu SHA `7805b828...` với image/container thực tế đã chạy trong các phiên UAT.
+- [ ] Bổ sung xác nhận riêng của PM và đại diện người dùng (nếu đã nghiệm thu).
 
-**Issue #16 — UAT hai vai trò: 10/10 PASS.** Candidate đạt 5/5 và Recruiter đạt 5/5 theo ảnh minh chứng liên kết trực tiếp trong tài liệu. Môi trường demo và SHA được ghi nhận theo thông tin người thực hiện cung cấp.
+## 8. Kết luận
+
+**Luồng chức năng hai vai trò: 10/10 PASS**, đã có ảnh minh chứng và được Technical Lead xác nhận nghiệm thu nội bộ.
+
+**Nhóm phân quyền/tính nhất quán: QA báo cáo 3/3 PASS (A01–A03)**, có ảnh và mô tả kết quả tại Issue #16. Hồ sơ vẫn cần đối chiếu URL/SHA theo từng phiên; xác nhận của Technical Lead hiện chỉ bao phủ 10 ca chức năng, chưa thay thế xác nhận riêng của PM/đại diện người dùng.
+
+Vì vậy, không gộp thành kết luận “13/13 đã được stakeholder nghiệm thu” cho đến khi hoàn tất các mục đối chiếu và có xác nhận đúng thẩm quyền.
