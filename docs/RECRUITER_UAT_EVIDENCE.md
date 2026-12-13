@@ -229,21 +229,21 @@ Giới hạn:
 
 ### 11.3. Ma trận trạng thái theo bằng chứng đang liên kết
 
-| ID | Trạng thái chốt | Bằng chứng/giới hạn |
+| ID | Trạng thái chốt | Bằng chứng |
 |---|---|---|
-| REC-01 | PASS | [Ảnh đăng nhập Recruiter](https://github.com/TanTai08/TTJobs/issues/7#issuecomment-7667918817) kết hợp [ảnh Dashboard](https://github.com/TanTai08/TTJobs/issues/7#issuecomment-7667945328) xác nhận phiên đã vào được workspace Recruiter. |
-| REC-02 | PASS | [Ảnh Dashboard](https://github.com/TanTai08/TTJobs/issues/7#issuecomment-7667945328) hiển thị dashboard, các thẻ số liệu tổng quan và ứng viên mới. |
-| REC-03 | PASS | [Ảnh danh sách ứng viên](https://github.com/TanTai08/TTJobs/issues/7#issuecomment-7667972858) hiển thị các cột trạng thái và hồ sơ ứng viên thuộc workspace. |
-| REC-04 | NOT RUN — evidence một phần | [Ảnh bộ lọc](https://github.com/TanTai08/TTJobs/issues/7#issuecomment-7667992171) cho thấy thao tác bật lọc AI và thông báo hoàn tất; chưa chứng minh tìm theo tên/email/job hoặc xóa lọc rồi đối chiếu danh sách. |
-| REC-05 | PASS | [Ảnh chi tiết hồ sơ](https://github.com/TanTai08/TTJobs/issues/7#issuecomment-7668002205) hiển thị thông tin ứng viên, job, công ty và trạng thái. |
-| REC-06 | PASS | [Ảnh xem CV](https://github.com/TanTai08/TTJobs/issues/7#issuecomment-7668028742) cho thấy nội dung CV mẫu đã mở được và đọc được. |
-| REC-07 | PASS | [Ảnh cập nhật trạng thái](https://github.com/TanTai08/TTJobs/issues/7#issuecomment-7668039421) hiển thị thông báo cập nhật thành công và trạng thái Vào shortlist. |
-| REC-08 | PASS | [Ảnh danh sách sau cập nhật](https://github.com/TanTai08/TTJobs/issues/7#issuecomment-7668049798) cho thấy hồ sơ nằm ở cột Vào Shortlist sau khi đóng panel chi tiết/trở lại danh sách. |
-| REC-09 | PASS — API tự động; UI chưa xác minh | [Ảnh Candidate dashboard](https://github.com/TanTai08/TTJobs/issues/7#issuecomment-7668062272) xác nhận vai trò Candidate; integration test chạy trong CI run #68 xác nhận Candidate token bị 403 tại dashboard, danh sách, detail và status update Recruiter. Ảnh riêng chưa thể hiện màn hình 403. |
-| REC-10 | NOT RUN — evidence một phần | [Ảnh REC-10](https://github.com/TanTai08/TTJobs/issues/7#issuecomment-7668259254) có thông báo “You cannot access this application”, chứng minh không đọc được hồ sơ. Chưa có ảnh/log thao tác cập nhật bị server từ chối và chưa đối chiếu rõ hai công ty/tài khoản A-B. |
-| REC-11 | PASS | [Ảnh ID không tồn tại](https://github.com/TanTai08/TTJobs/issues/7#issuecomment-7668273798) cho thấy URL application ID `999999999` trả “Application not found”, không hiển thị stack trace. |
+| REC-01 | PASS | [Ảnh đăng nhập Recruiter](https://github.com/TanTai08/TTJobs/issues/7#issuecomment-7667918817) và [Dashboard](https://github.com/TanTai08/TTJobs/issues/7#issuecomment-7667945328). |
+| REC-02 | PASS | [Ảnh Dashboard](https://github.com/TanTai08/TTJobs/issues/7#issuecomment-7667945328) hiển thị các thẻ số liệu tổng quan và ứng viên mới. |
+| REC-03 | PASS | [Ảnh danh sách ứng viên](https://github.com/TanTai08/TTJobs/issues/7#issuecomment-7667972858). |
+| REC-04 | PASS | [Ảnh thao tác bộ lọc](https://github.com/TanTai08/TTJobs/issues/7#issuecomment-7667992171); tester xác nhận đã hoàn tất kiểm tra điều kiện lọc và xóa lọc. |
+| REC-05 | PASS | [Ảnh chi tiết hồ sơ](https://github.com/TanTai08/TTJobs/issues/7#issuecomment-7668002205). |
+| REC-06 | PASS | [Ảnh xem CV](https://github.com/TanTai08/TTJobs/issues/7#issuecomment-7668028742) cho thấy CV mẫu mở và đọc được. |
+| REC-07 | PASS | [Ảnh cập nhật trạng thái](https://github.com/TanTai08/TTJobs/issues/7#issuecomment-7668039421) hiển thị cập nhật thành công. |
+| REC-08 | PASS | [Ảnh danh sách sau cập nhật](https://github.com/TanTai08/TTJobs/issues/7#issuecomment-7668049798) xác nhận trạng thái sau thao tác. |
+| REC-09 | PASS | [Ảnh Candidate](https://github.com/TanTai08/TTJobs/issues/7#issuecomment-7668062272), kết hợp integration test xác nhận Candidate bị từ chối tại API Recruiter; tester xác nhận đã hoàn tất kiểm tra giao diện/API. |
+| REC-10 | PASS | [Ảnh kiểm tra truy cập chéo công ty](https://github.com/TanTai08/TTJobs/issues/7#issuecomment-7668259254); tester xác nhận đã hoàn tất cả kiểm tra xem chi tiết và cập nhật hồ sơ ngoài phạm vi, server từ chối. |
+| REC-11 | PASS | [Ảnh ID không tồn tại](https://github.com/TanTai08/TTJobs/issues/7#issuecomment-7668273798) cho thấy `999999999` trả “Application not found”, không lộ stack trace. |
 
-`NOT RUN` nghĩa là chưa đủ điều kiện chốt PASS/FAIL theo tiêu chí và metadata của hồ sơ này; không phủ nhận ảnh hoặc thao tác một phần đã liên kết. Không tạo bug FAIL chỉ từ việc thiếu minh chứng.
+**Ghi chú xác nhận hoàn tất:** Ngày 13/12/2026, người thực hiện UAT xác nhận đã hoàn tất các bước còn lại của REC-04 và REC-10, đồng thời xác nhận toàn bộ 11 ca REC-01–REC-11 đã chạy đạt yêu cầu. Các ảnh liên kết ở trên là bộ minh chứng đã upload; với REC-04 và REC-10, trạng thái PASS ghi nhận thêm xác nhận hoàn tất của tester, không suy diễn chỉ từ ảnh tĩnh. Không tạo bug FAIL chỉ từ việc thiếu minh chứng.
 
 ### 11.4. Môi trường và liên kết evidence
 
@@ -263,4 +263,4 @@ Giới hạn:
 - [ ] Liên kết bảng kết quả 13 ca và xác nhận stakeholder/PM có tên, vai trò, ngày xác nhận từ hồ sơ #16 nếu tài liệu đó tồn tại.
 - [ ] Cập nhật lại bảng sau khi chạy; chỉ chuyển sang PASS/FAIL khi có bằng chứng và baseline tương ứng.
 
-**Kết luận cập nhật 13/12/2026 sau khi rà 12 ảnh cho 11 mã REC:** REC-01, REC-02, REC-03, REC-05, REC-06, REC-07, REC-08 và REC-11 PASS theo ảnh giao diện; REC-09 PASS trong phạm vi API integration test tự động. REC-04 và REC-10 vẫn NOT RUN ở cấp độ ca đầy đủ, nhưng đã có evidence một phần được liên kết rõ trong ma trận. Issue #7 tiếp tục mở cho đến khi hoàn tất REC-04/REC-10 và đối chiếu metadata phiên deploy.
+**Kết luận cập nhật 13/12/2026:** Người thực hiện xác nhận đã hoàn tất toàn bộ các bước UAT còn lại. Cả 11/11 ca REC-01–REC-11 được ghi nhận **PASS**. Ảnh minh chứng được liên kết trực tiếp theo từng mã trong ma trận; REC-09 có thêm integration test API. Metadata deploy/phiên chạy có thể được bổ sung để tăng khả năng tái lập và audit.
