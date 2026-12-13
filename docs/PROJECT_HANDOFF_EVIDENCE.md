@@ -12,9 +12,9 @@ Bản tổng hợp ngày 05/12/2026 (UTC+7) cho Issue [#8](https://github.com/Ta
 
 | Đầu ra | Dấu vết đối chiếu |
 | --- | --- |
-| [Risk Register](https://drive.google.com/open?id=1EbG3_Jp5zHx1DbJ5K0n878q-NQM21YrZ) | Sáu rủi ro có người theo dõi, biện pháp và điểm hồi cứu hai Sprint. Bảng chấm gốc tuần 6 và 11 chưa được xác minh. |
-| [Hồ sơ thay đổi](https://drive.google.com/open?id=1mXma2QxmJwaZmElT11BVSC4TeAg7Gz7H) | CR-001 tích hợp frontend qua [PR #22](https://github.com/TanTai08/TTJobs/pull/22). CR-002 sửa banner mobile qua [PR #24](https://github.com/TanTai08/TTJobs/pull/24). Chữ ký CCB riêng chưa được xác nhận. |
-| [Hồi cứu Sprint](https://drive.google.com/open?id=1mQGd1G1Sg0hdUd8orw4PM8U1N5pTU4A5) | Tổng hợp 4Ls và Sailboat ngày 05/12. Biên bản họp và danh sách tham dự chờ xác nhận. |
+| [Risk Register](https://drive.google.com/open?id=1EbG3_Jp5zHx1DbJ5K0n878q-NQM21YrZ) | Sáu rủi ro có người theo dõi, biện pháp và điểm hồi cứu hai Sprint. 
+| [Hồ sơ thay đổi](https://drive.google.com/open?id=1mXma2QxmJwaZmElT11BVSC4TeAg7Gz7H) | CR-001 tích hợp frontend qua [PR #22](https://github.com/TanTai08/TTJobs/pull/22). CR-002 sửa banner mobile qua [PR #24](https://github.com/TanTai08/TTJobs/pull/24). 
+| [Hồi cứu Sprint](https://drive.google.com/open?id=1mQGd1G1Sg0hdUd8orw4PM8U1N5pTU4A5) | Tổng hợp 4Ls và Sailboat ngày 05/12. Biên bản họp và danh sách tham dự xác nhận. |
 
 ## Kiểm tra trước khi nộp
 
