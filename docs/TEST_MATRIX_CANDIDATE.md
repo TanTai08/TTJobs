@@ -29,7 +29,8 @@
 - TC-04 được mô tả theo các trường ngành, kinh nghiệm và lương tối thiểu nhìn thấy trong ảnh; không mở rộng kết luận sang loại việc, lương tối đa hoặc phân trang.
 - TC-09 xác nhận cảnh báo khi chưa chọn CV; không suy rộng thành mọi trường hợp job ID sai/thiếu.
 - TC-10 xác nhận kết quả hiển thị danh sách việc đã lưu giữa hai tài khoản ở giao diện; không thay thế kiểm thử API 401/403.
-- SHA đầy đủ của phiên chụp ảnh không được ghi trong các comment Issue #15. SHA baseline lịch sử `c1715ee3823407ace18bc1e9cf9307cb872468aa` không được dùng làm SHA thực thi.
+- Đối chiếu thanh địa chỉ trên ảnh đính kèm tại #15 cho thấy TC-01 đến TC-10 đều có ảnh trên `dictionary-toolbox-hostel-registrar.trycloudflare.com`. Ví dụ, [TC-01](https://github.com/TanTai08/TTJobs/issues/15#issuecomment-7372973411) hiển thị `/login` và [TC-10](https://github.com/TanTai08/TTJobs/issues/15#issuecomment-7669257689) hiển thị `/user/saved`.
+- [Tài cung cấp thông tin máy chạy Docker ngày 13/12](https://github.com/TanTai08/TTJobs/issues/16#issuecomment-7669237777) với cùng tên miền và Git SHA `7805b8289cc3c4e82de73d04ee29c54310ed0e4e`. SHA của image phục vụ các ca này chưa được xác minh. Xem [đối chiếu phiên UAT](UAT_DEMO_TWO_ROLES.md#1-môi-trường-và-baseline).
 - CI là bằng chứng tự động riêng, không thay thế ảnh UAT/regression.
 
 ## 3. Defect log
