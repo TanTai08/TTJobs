@@ -64,6 +64,23 @@ Thông tin môi trường và SHA được ghi nhận theo thông tin người t
 - [x] 10/10 ca có ảnh minh chứng gắn theo đúng mã tại Issue #16.
 - [x] Bảng tổng hợp, nhật ký và kết luận đã đồng bộ với 10 ca kiểm thử.
 
+
+## 6. Kiểm tra phân quyền và tính nhất quán (UAT-A01–A03)
+
+> Ba ca dưới đây được bổ sung theo yêu cầu. Đây là nhóm kiểm tra bổ sung, tách khỏi 10 ca UAT luồng chính ở Mục 2–3. Bằng chứng kỹ thuật cũ không được xem là kết quả UI của phiên demo ngày 03/12/2026.
+
+| ID | Thao tác | Kết quả mong đợi | Kết quả thực tế / tham chiếu | Trạng thái |
+|---|---|---|---|---|
+| UAT-A01 | Dùng URL truy cập ứng dụng hoặc chức năng dành riêng cho Nhà tuyển dụng bằng tài khoản Candidate | Bị chặn hoặc chuyển hướng phù hợp; Candidate không được xem/sửa dữ liệu Recruiter | PR [#21](https://github.com/TanTai08/TTJobs/pull/21) bổ sung integration tests xác nhận Candidate token bị từ chối tại các API Recruiter (HTTP 403). Đây là bằng chứng ở API, không phải kết quả kiểm tra truy cập URL/giao diện của phiên demo 03/12. | **THAM CHIẾU KỸ THUẬT — CHƯA XÁC NHẬN UI** |
+| UAT-A02 | Dùng tài khoản Nhà tuyển dụng ngoài công ty để truy cập hoặc cập nhật hồ sơ không thuộc phạm vi được phép | Không thể xem hoặc cập nhật dữ liệu ngoài công ty được phân quyền | Issue [#14](https://github.com/TanTai08/TTJobs/issues/14) ghi nhận ngày 29/11/2026: Nhà tuyển dụng ngoài công ty thử đổi trạng thái hồ sơ nhận HTTP 403 tại SHA [c1715ee](https://github.com/TanTai08/TTJobs/commit/c1715ee3823407ace18bc1e9cf9307cb872468aa). Chưa có kết quả truy cập hồ sơ ngoài công ty trong phiên demo 03/12. | **THAM CHIẾU KỸ THUẬT — CHƯA XÁC NHẬN PHIÊN DEMO** |
+| UAT-A03 | Đăng nhập vai trò thứ nhất, đăng xuất; sau đó đăng nhập vai trò thứ hai trong phiên riêng biệt | Dữ liệu và quyền của hai vai trò được tách biệt; không dùng chéo phiên hoặc dữ liệu trái quyền | Issue [#16](https://github.com/TanTai08/TTJobs/issues/16) có ảnh minh chứng các màn hình Candidate và Recruiter. Tuy nhiên, ảnh hiện có chưa chứng minh riêng thao tác đăng xuất/đăng nhập ở hai phiên độc lập hoặc xác nhận không rò rỉ session. | **CHƯA ĐỦ BẰNG CHỨNG ĐỂ KẾT LUẬN** |
+
+### Ghi chú phạm vi
+
+- UAT-A01 và UAT-A02 có bằng chứng kiểm thử API/integration test ở các mốc SHA được nêu; không gán các kết quả đó thành PASS cho kiểm thử giao diện của phiên demo 03/12.
+- UAT-A03 có ảnh của hai vai trò trong UAT hai vai trò, nhưng chưa có bằng chứng riêng cho tính độc lập của session.
+- Ba ca này không làm thay đổi kết quả 10/10 PASS của nhóm UAT luồng chính; cần đánh giá riêng nếu muốn kết luận toàn bộ nhóm phân quyền và tính nhất quán đã PASS.
+
 ## 7. Kết luận
 
 **Issue #16 — UAT hai vai trò: 10/10 PASS.** Candidate đạt 5/5 và Recruiter đạt 5/5 theo ảnh minh chứng liên kết trực tiếp trong tài liệu. Môi trường demo và SHA được ghi nhận theo thông tin người thực hiện cung cấp.
