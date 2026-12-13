@@ -1,5 +1,7 @@
 # TTJobs Codebase Graph
 
+> Sơ đồ hệ thống mở rộng. Dịch vụ AI nằm ngoài mã nguồn bàn giao. Với repository hiện tại, dùng [bản core](QUICK_START_LINUX.md) và [hướng dẫn bàn giao](docs/TECHNICAL_HANDOFF.md).
+
 ```mermaid
 flowchart TB
     user[Browser User]

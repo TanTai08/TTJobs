@@ -68,7 +68,7 @@ Kết quả trên mô tả thời điểm chạy lệnh. [Dockerfile backend t�
 |---|---|---|---|---|
 | UAT-C01–C05 | `Txtien-225` | 13/12/2026, khoảng 15:01–15:04 (UTC+7) | **5/5 PASS** | 5 comment ảnh tại Issue #16, liên kết ở Mục 2 |
 | UAT-R01–R05 | `Txtien-225` | 13/12/2026, khoảng 15:05–15:19 (UTC+7) | **5/5 PASS** | 5 comment ảnh tại Issue #16, liên kết ở Mục 3 |
-| UAT-A01 | `Txtien-225` | 13/12/2026, 15:49 (UTC+7) | QA báo cáo PASS; đã khớp tên miền | [Ảnh A01](https://github.com/TanTai08/TTJobs/issues/16#issuecomment-7669585233) |
+| UAT-A01 | `Txtien-225` | 13/12/2026, 16:15 (UTC+7) | QA báo cáo PASS; đã khớp tên miền | [Ảnh A01](https://github.com/TanTai08/TTJobs/issues/16#issuecomment-7669585233) |
 | UAT-A02 | `Txtien-225` | 13/12/2026, 16:18 (UTC+7) | QA báo cáo PASS; đã khớp tên miền | [Ảnh A02](https://github.com/TanTai08/TTJobs/issues/16#issuecomment-7669626162) |
 | UAT-A03 | `Txtien-225` | 13/12/2026, 16:20 (UTC+7) | QA báo cáo PASS; đã khớp tên miền | [Ảnh A03](https://github.com/TanTai08/TTJobs/issues/16#issuecomment-7669648900) |
 

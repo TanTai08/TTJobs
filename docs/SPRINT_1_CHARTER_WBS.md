@@ -54,7 +54,7 @@ Mốc 0 là lúc bắt đầu kế hoạch. ES/EF là thời điểm bắt đầ
 
 Hai đường găng **A → B → D → F → H** và **A → B → E → F → H**, tổng **27 ngày làm việc ước lượng**. Vì Ngô Nhật phụ trách cả A, G và H, lịch sớm đặt ba gói này nối tiếp theo các khoảng 0–5, 5–10 và 22–27. Các mốc kiểm soát dự kiến gồm chốt kế hoạch (ngày 5), sẵn sàng tích hợp (ngày 12), sẵn sàng UAT (ngày 17), kết quả nghiệm thu (ngày 22) và khóa hồ sơ (ngày 27).
 
-Nguồn đối chiếu: [Charter #4](https://github.com/TanTai08/TTJobs/issues/4), [WBS #9](https://github.com/TanTai08/TTJobs/issues/9), [bảng phân công](https://docs.google.com/spreadsheets/d/1LLgVDMrBhsA6G6C0bVWVMa891NLdicib/edit), [Kanban](https://github.com/users/TanTai08/projects/11/views/1). Cần ghi nhận lượt rà của Technical Lead.
+Nguồn đối chiếu: [Charter #4](https://github.com/TanTai08/TTJobs/issues/4), [WBS #9](https://github.com/TanTai08/TTJobs/issues/9), [bảng phân công](https://docs.google.com/spreadsheets/d/1LLgVDMrBhsA6G6C0bVWVMa891NLdicib/edit), [Kanban](https://github.com/users/TanTai08/projects/11/views/1). Rà soát kỹ thuật ngày 13/12/2026 tại [hồ sơ bàn giao](PROJECT_HANDOFF_EVIDENCE.md).
 
 ## Đối chiếu danh sách chức năng với WBS
 

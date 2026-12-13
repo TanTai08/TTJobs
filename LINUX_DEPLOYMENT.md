@@ -1,5 +1,7 @@
 # Hướng dẫn Triển khai Dự án TTJobs trên Linux
 
+> Tài liệu tham khảo cho môi trường Linux đầy đủ, bao gồm dịch vụ AI riêng. Với repository hiện tại, dùng [bản core](QUICK_START_LINUX.md) và [hướng dẫn bàn giao](docs/TECHNICAL_HANDOFF.md).
+
 ## 📋 Yêu cầu Hệ thống
 
 ### Phần cứng tối thiểu:

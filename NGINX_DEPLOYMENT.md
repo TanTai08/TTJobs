@@ -1,5 +1,7 @@
 # Triển khai TTJobs bằng Nginx (Linux)
 
+> Phương án Nginx riêng sử dụng docker-compose.nginx.yml và dịch vụ AI. Với repository hiện tại, dùng [bản core](QUICK_START_LINUX.md) và [hướng dẫn bàn giao](docs/TECHNICAL_HANDOFF.md).
+
 Mô hình triển khai:
 - Nginx serve frontend React build tĩnh.
 - Nginx reverse proxy API `/api/*` và websocket `/ws/*` sang backend Spring Boot.
