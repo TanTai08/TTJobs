@@ -139,9 +139,9 @@ UAT chỉ được xem là hoàn tất khi có người thử thực tế, kết
 
 - [ ] Có tài khoản demo cho cả hai vai trò, được xác nhận hoạt động.
 - [ ] Có môi trường HTTPS hoặc local và SHA thực tế của bản chạy.
-- [ ] Các ca UAT được thực hiện và ghi kết quả, không để trống trạng thái.
+- [x] Các ca UAT trong phạm vi hai vai trò đã được thực hiện và ghi kết quả; 10/10 ca có trạng thái PASS.
 - [ ] Lỗi phát hiện được ghi nhận thành issue và liên kết tại đây.
-- [ ] Có bằng chứng phù hợp (ảnh/video/log), đã che thông tin đăng nhập và dữ liệu cá nhân.
+- [x] Đã đính kèm ảnh minh chứng cho 10/10 ca UAT tại Issue #16.
 - [ ] PM phối hợp stakeholder xác nhận kết quả UAT.
 - [ ] Nếu không thể tổ chức trực tiếp, ghi rõ demo local/video là phương án thay thế và không mô tả đó là UAT trực tiếp.
 
