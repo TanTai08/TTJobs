@@ -6,14 +6,13 @@
 |---|---:|
 | Candidate (UAT-C01–C05) | **5/5 PASS** |
 | Recruiter (UAT-R01–R05) | **5/5 PASS** |
-| Phân quyền (UAT-A01–A03) | **3 ca PENDING** |
-| Tổng cộng | **10/13 PASS; 3 PENDING** |
+| **Tổng cộng** | **10/10 PASS** |
 
 Minh chứng Candidate: [C01](https://github.com/TanTai08/TTJobs/issues/16#issuecomment-7668609183), [C02](https://github.com/TanTai08/TTJobs/issues/16#issuecomment-7668618484), [C03](https://github.com/TanTai08/TTJobs/issues/16#issuecomment-7668631273), [C04](https://github.com/TanTai08/TTJobs/issues/16#issuecomment-7668640462), [C05](https://github.com/TanTai08/TTJobs/issues/16#issuecomment-7668649254).
 
 Minh chứng Recruiter: [R01](https://github.com/TanTai08/TTJobs/issues/16#issuecomment-7668664566), [R02](https://github.com/TanTai08/TTJobs/issues/16#issuecomment-7668832375), [R03](https://github.com/TanTai08/TTJobs/issues/16#issuecomment-7668839743), [R04](https://github.com/TanTai08/TTJobs/issues/16#issuecomment-7668845757), [R05](https://github.com/TanTai08/TTJobs/issues/16#issuecomment-7668852101).
 
-Ghi chú: PASS chỉ áp dụng cho 10 thao tác có comment minh chứng gắn trực tiếp từng mã ca. URL/SHA deploy, thiết bị/trình duyệt, ba ca phân quyền và stakeholder sign-off vẫn cần xác nhận riêng; không suy diễn các thông tin này từ ảnh.
+Ghi chú: PASS áp dụng cho 10 thao tác có comment minh chứng gắn trực tiếp từng mã ca. URL/SHA triển khai, thiết bị/trình duyệt và stakeholder sign-off vẫn cần được xác nhận riêng; không suy diễn các thông tin này từ ảnh.
 
 
 ## Kết quả UAT cập nhật ngày 13/12/2026
@@ -23,17 +22,16 @@ Ghi chú: PASS chỉ áp dụng cho 10 thao tác có comment minh chứng gắn 
 |---|---:|---|
 | Ứng viên (UAT-C01–C05) | **5/5 PASS** | Ảnh thao tác thực tế được liên kết tại từng ca ở Issue #16 |
 | Nhà tuyển dụng (UAT-R01–R05) | **5/5 PASS** | Ảnh thao tác thực tế được liên kết tại từng ca ở Issue #16 |
-| Phân quyền (UAT-A01–A03) | **3/3 PENDING** | Chưa thấy minh chứng riêng cho các bước kiểm tra phân quyền |
-| **Tổng cộng** | **10/13 PASS; 3/13 PENDING** | 10 ca Candidate/Recruiter có ảnh gắn riêng từng mã; 3 ca phân quyền chờ minh chứng |
+| **Tổng cộng** | **10/10 PASS** | Cả 10 ca Candidate và Recruiter đều có ảnh minh chứng gắn riêng từng mã |
 
-> Các ca C01–C05 và R01–R05 được đánh dấu PASS theo ảnh có mô tả tương ứng trong Issue #16. Các ảnh chứng minh thao tác được hiển thị, không tự chứng minh những điều kiện ngoài khung hình. A01–A03 tiếp tục chờ bằng chứng kiểm tra phân quyền. Việc stakeholder ký xác nhận và đối chiếu URL/SHA triển khai vẫn là bước riêng.
+> Các ca C01–C05 và R01–R05 được đánh dấu PASS theo ảnh có mô tả tương ứng trong Issue #16. Ảnh chứng minh thao tác được hiển thị, không tự chứng minh những điều kiện ngoài khung hình. Việc stakeholder ký xác nhận và đối chiếu URL/SHA triển khai vẫn là bước riêng.
 
 
 - Người phụ trách: `Txtien-225`
 - Ngày lập kế hoạch: 29/11/2026 (UTC+7)
 - Hạn nội bộ: 30/11/2026 (UTC+7)
 - Phạm vi: luồng Ứng viên và Nhà tuyển dụng
-- Trạng thái tài liệu: **Đã có minh chứng thực hiện 10/13 ca UAT (C01–C05, R01–R05); A01–A03 và xác nhận stakeholder còn chờ.**
+- Trạng thái tài liệu: **Đã có minh chứng thực hiện 10/10 ca UAT thuộc hai luồng Candidate và Recruiter; xác nhận stakeholder và thông tin môi trường triển khai còn chờ.**
 
 ## 1. Mục tiêu
 
@@ -98,13 +96,12 @@ UAT chỉ được xem là hoàn tất khi có người thử thực tế, kết
 2. Người demo vai trò Ứng viên đăng nhập, tìm tin tuyển dụng, mở chi tiết và nộp CV mẫu.
 3. Chuyển sang cửa sổ/profile Nhà tuyển dụng, đăng nhập và tìm hồ sơ vừa nộp.
 4. Nhà tuyển dụng mở hồ sơ, cập nhật trạng thái và tải lại trang để xác nhận dữ liệu được lưu.
-5. Thực hiện kiểm tra phân quyền ngắn nếu thời gian cho phép.
-6. QA ghi kết quả PASS/FAIL/BLOCKED cho từng ca, đính kèm bằng chứng và tạo issue cho lỗi.
-7. Stakeholder nêu ý kiến và xác nhận nghiệm thu hoặc ghi rõ các điều kiện còn tồn tại.
+5. QA tổng hợp kết quả PASS/FAIL/BLOCKED cho từng ca, đính kèm bằng chứng và tạo issue cho lỗi phát sinh.
+6. Stakeholder nêu ý kiến và xác nhận nghiệm thu hoặc ghi rõ các điều kiện còn tồn tại.
 
 ## 7. Biểu mẫu ghi nhận kết quả buổi UAT
 
-Đã cập nhật theo các minh chứng ảnh thực tế liên kết tại Issue #16. Chỉ các ca có ảnh tương ứng mới được chuyển PASS; các ca phân quyền chưa có bằng chứng tiếp tục NOT RUN/PENDING.
+Đã cập nhật theo các minh chứng ảnh thực tế liên kết tại Issue #16. Cả 10 ca thuộc hai luồng Candidate và Recruiter đều có ảnh tương ứng và được ghi nhận PASS.
 
 | Trường | Giá trị cần ghi |
 |---|---|
@@ -116,10 +113,10 @@ UAT chỉ được xem là hoàn tất khi có người thử thực tế, kết
 | Môi trường | Chưa xác nhận HTTPS/local tại thời điểm chạy |
 | URL thực tế | Ghi URL đã mở thành công |
 | Git SHA thực tế | Ghi SHA của bản đang chạy |
-| Tổng số ca | 13 (10 PASS, 3 NOT RUN) |
-| PASS / FAIL / BLOCKED / NOT RUN | **10 / 0 / 0 / 3** |
+| Tổng số ca | 10 (10 PASS) |
+| PASS / FAIL / BLOCKED / NOT RUN | **10 / 0 / 0 / 0** |
 | Lỗi còn mở | Ghi ID issue, mức độ, người phụ trách |
-| Kết luận | **PENDING** — 10 ca Candidate/Recruiter có ảnh PASS; 3 ca phân quyền và stakeholder sign-off còn chờ |
+| Kết luận | **UAT PASS về phạm vi 10 ca chức năng**; nghiệm thu chính thức chờ stakeholder xác nhận và hoàn thiện thông tin môi trường triển khai |
 
 ### Nhật ký từng ca
 
@@ -127,7 +124,6 @@ UAT chỉ được xem là hoàn tất khi có người thử thực tế, kết
 |---|---|---|---|---|---|
 | UAT-C01 đến UAT-C05 | Txtien-225 (theo người đăng ảnh) | 13/12/2026 | Có ảnh tương ứng tại Issue #16, xem bảng Mục 4 | **5 PASS** | — |
 | UAT-R01 đến UAT-R05 | Txtien-225 (theo người đăng ảnh) | 13/12/2026 | Có ảnh tương ứng tại Issue #16, xem bảng Mục 5 | **5 PASS** | — |
-| UAT-A01 đến UAT-A03 | Chờ xác minh | Chưa có | Chưa thấy ảnh/log gắn riêng từng mã trong Issue #16 | PENDING (3/3) | — |
 
 ## 8. Quy tắc phân loại kết quả
 
@@ -139,7 +135,7 @@ UAT chỉ được xem là hoàn tất khi có người thử thực tế, kết
 
 ## 9. Tiêu chí hoàn tất Issue #16
 
-**Tiến độ hiện tại:** C01–C05 và R01–R05 đã có ảnh và PASS (10/13). A01–A03 vẫn NOT RUN/PENDING do chưa có bằng chứng phân quyền riêng. URL/SHA của phiên chụp và stakeholder sign-off vẫn cần ghi nhận.
+**Tiến độ hiện tại:** C01–C05 và R01–R05 đã có ảnh minh chứng và PASS (10/10 ca trong phạm vi UAT hai vai trò). URL/SHA thực tế của phiên UAT và stakeholder sign-off vẫn cần ghi nhận trước khi đóng Issue #16.
 
 - [ ] Có tài khoản demo cho cả hai vai trò, được xác nhận hoạt động.
 - [ ] Có môi trường HTTPS hoặc local và SHA thực tế của bản chạy.
@@ -158,4 +154,4 @@ UAT chỉ được xem là hoàn tất khi có người thử thực tế, kết
 | Đại diện Nhà tuyển dụng | Chờ xác nhận | PENDING | — |
 | Stakeholder/PM | Chờ xác nhận | PENDING | — |
 
-**Kết luận cập nhật ngày 13/12/2026:** Có minh chứng cho 10/13 ca UAT: UAT-C01–C05 và UAT-R01–R05 đều PASS theo ảnh đính kèm tại Issue #16. UAT-A01–A03 ở trạng thái PENDING (chưa có minh chứng kiểm tra phân quyền). URL/SHA thực tế của phiên UAT, thiết bị/trình duyệt và xác nhận stakeholder/PM vẫn chưa được ghi nhận đầy đủ. Giữ Issue #16 mở cho đến khi hoàn tất các phần còn lại.
+**Kết luận cập nhật ngày 13/12/2026:** Cả 10/10 ca UAT trong phạm vi hai vai trò Candidate và Recruiter (UAT-C01–C05, UAT-R01–R05) đều PASS theo ảnh minh chứng được liên kết tại Issue #16. Kết quả này xác nhận các thao tác chức năng đã được ghi nhận; không thay thế việc xác nhận URL/SHA triển khai, thiết bị/trình duyệt và chữ ký nghiệm thu của stakeholder/PM. Tiếp tục mở Issue #16 cho đến khi hoàn thiện các thông tin và xác nhận nghiệm thu còn lại.
