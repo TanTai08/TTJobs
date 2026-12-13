@@ -1,5 +1,21 @@
 # Kế hoạch UAT và diễn tập demo hai vai trò — Issue #16
 
+## Tóm tắt kết quả cập nhật ngày 13/12/2026 (UTC+7)
+
+| Nhóm | Kết quả |
+|---|---:|
+| Candidate (UAT-C01–C05) | **5/5 PASS** |
+| Recruiter (UAT-R01–R05) | **5/5 PASS** |
+| Phân quyền (UAT-A01–A03) | **3 ca PENDING** |
+| Tổng cộng | **10/13 PASS; 3 PENDING** |
+
+Minh chứng Candidate: [C01](https://github.com/TanTai08/TTJobs/issues/16#issuecomment-7668609183), [C02](https://github.com/TanTai08/TTJobs/issues/16#issuecomment-7668618484), [C03](https://github.com/TanTai08/TTJobs/issues/16#issuecomment-7668631273), [C04](https://github.com/TanTai08/TTJobs/issues/16#issuecomment-7668640462), [C05](https://github.com/TanTai08/TTJobs/issues/16#issuecomment-7668649254).
+
+Minh chứng Recruiter: [R01](https://github.com/TanTai08/TTJobs/issues/16#issuecomment-7668664566), [R02](https://github.com/TanTai08/TTJobs/issues/16#issuecomment-7668832375), [R03](https://github.com/TanTai08/TTJobs/issues/16#issuecomment-7668839743), [R04](https://github.com/TanTai08/TTJobs/issues/16#issuecomment-7668845757), [R05](https://github.com/TanTai08/TTJobs/issues/16#issuecomment-7668852101).
+
+Ghi chú: PASS chỉ áp dụng cho 10 thao tác có comment minh chứng gắn trực tiếp từng mã ca. URL/SHA deploy, thiết bị/trình duyệt, ba ca phân quyền và stakeholder sign-off vẫn cần xác nhận riêng; không suy diễn các thông tin này từ ảnh.
+
+
 ## Kết quả UAT cập nhật ngày 13/12/2026
 
 
@@ -101,9 +117,9 @@ UAT chỉ được xem là hoàn tất khi có người thử thực tế, kết
 | Trường | Giá trị cần ghi |
 |---|---|
 | Ngày/giờ UAT | 13/12/2026 (UTC+7), theo thời điểm đăng các ảnh minh chứng; giờ thao tác cụ thể chưa được ghi riêng |
-| Người điều phối | Chờ PM xác nhận |
-| Người thử vai trò Ứng viên | Chờ xác nhận |
-| Người thử vai trò Nhà tuyển dụng | Chờ xác nhận |
+| Người đăng minh chứng | `Txtien-225` (theo tác giả comment; chưa xác nhận là người điều phối) |
+| Người thử vai trò Ứng viên | Chưa xác nhận độc lập; ảnh được đăng bởi `Txtien-225` |
+| Người thử vai trò Nhà tuyển dụng | Chưa xác nhận độc lập; ảnh được đăng bởi `Txtien-225` |
 | Stakeholder nghiệm thu | Chờ PM xác nhận |
 | Môi trường | Chưa xác nhận HTTPS/local tại thời điểm chạy |
 | URL thực tế | Ghi URL đã mở thành công |
@@ -119,7 +135,7 @@ UAT chỉ được xem là hoàn tất khi có người thử thực tế, kết
 |---|---|---|---|---|---|
 | UAT-C01 đến UAT-C05 | Txtien-225 (theo người đăng ảnh) | 13/12/2026 | Có ảnh tương ứng tại Issue #16, xem bảng Mục 4 | **5 PASS** | — |
 | UAT-R01 đến UAT-R05 | Txtien-225 (theo người đăng ảnh) | 13/12/2026 | Có ảnh tương ứng tại Issue #16, xem bảng Mục 5 | **5 PASS** | — |
-| UAT-A01 đến UAT-A03 | Chờ phân công | Chưa chạy | Chưa có | NOT RUN | — |
+| UAT-A01 đến UAT-A03 | Chờ xác minh | Chưa có | Chưa thấy ảnh/log gắn riêng từng mã trong Issue #16 | PENDING (3/3) | — |
 
 ## 9. Quy tắc phân loại kết quả
 
