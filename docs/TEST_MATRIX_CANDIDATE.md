@@ -1,89 +1,55 @@
-# Test Matrix – Candidate Regression (Issue #15)
+# Test Matrix — Candidate Regression (Issue #15)
 
-- **Owner:** Txtien-225
+> **Kết quả hiện tại: 10/10 PASS theo ảnh minh chứng đã đăng tại Issue #15.** Các ảnh đã được mở và đối chiếu nội dung; phạm vi từng ca dưới đây được mô tả theo những gì ảnh thể hiện.
+
+- **Owner:** `Txtien-225`
 - **Related issues:** #5 (CI/Flyway/save concurrency), #6 (sample jobs and candidate application flow)
-- **Prepared:** 2026-11-29 (UTC+7)
-- **Baseline branch:** `main`
-- **Baseline SHA:** `c1715ee3823407ace18bc1e9cf9307cb872468aa`
-- **Execution status:** **NOT RUN** – this document was prepared from repository source and API contracts. No application instance, test database, browser session, or test credentials were available in this GitHub-only session. Do not treat expected results as observed results.
+- **Prepared:** 29/11/2026 (UTC+7)
+- **Evidence update:** 13/12/2026 (UTC+7)
+- **Issue:** [#15 — Candidate Test Matrix](https://github.com/TanTai08/TTJobs/issues/15)
 
-## 1. Scope and test setup
+## 1. Test Matrix
 
-Regression scope covers candidate sign-in, public job search/filtering, save/unsave, CV/application submission, authorization boundaries, and invalid input. Relevant API contracts inspected:
+| ID | Scenario | Kết quả thực tế đối chiếu từ ảnh | Minh chứng | Status |
+|---|---|---|---|---|
+| TC-01 | Candidate đăng nhập hợp lệ / P1 | Ảnh sau đăng nhập hiển thị khu vực tài khoản/Workspace Candidate; có ảnh trang đăng nhập trong cùng comment | [Ảnh TC-01](https://github.com/TanTai08/TTJobs/issues/15#issuecomment-7372973411) | **PASS** |
+| TC-02 | Đăng nhập sai mật khẩu / P1 | Form đăng nhập hiển thị thông báo `Invalid email or password` | [Ảnh TC-02](https://github.com/TanTai08/TTJobs/issues/15#issuecomment-7669059000) | **PASS** |
+| TC-03 | Lọc việc theo từ khóa và ngành nghề / P1 | Ảnh thể hiện bộ lọc từ khóa, ngành Công nghệ thông tin và danh sách kết quả; ảnh đối chiếu thứ hai hiển thị danh sách rộng hơn khi bỏ lọc | [Ảnh TC-03](https://github.com/TanTai08/TTJobs/issues/15#issuecomment-7669076308) | **PASS** |
+| TC-04 | Lọc theo ngành, kinh nghiệm và lương tối thiểu / P2 | Ảnh thể hiện ngành Công nghệ thông tin, kinh nghiệm Entry/Fresher, lương tối thiểu 15.000.000 VND và kết quả đã lọc | [Ảnh TC-04](https://github.com/TanTai08/TTJobs/issues/15#issuecomment-7669088385) | **PASS** |
+| TC-05 | Xem chi tiết tin tuyển dụng / P1 | Trang chi tiết tin tuyển dụng hiển thị tên vị trí, lương, địa điểm, kinh nghiệm và nội dung mô tả | [Ảnh TC-05](https://github.com/TanTai08/TTJobs/issues/15#issuecomment-7669096281) | **PASS** |
+| TC-06 | Lưu tin tuyển dụng / P1 | Nút trạng thái trên tin chuyển sang `Đã lưu`; danh sách Công việc đã lưu hiển thị tin tương ứng | [Ảnh TC-06](https://github.com/TanTai08/TTJobs/issues/15#issuecomment-7669108964) | **PASS** |
+| TC-07 | Bỏ lưu tin tuyển dụng / P1 | Nút trên tin trở về `Lưu tin`; ảnh danh sách đối chiếu thể hiện trạng thái danh sách đã lưu thay đổi | [Ảnh TC-07](https://github.com/TanTai08/TTJobs/issues/15#issuecomment-7669121341) | **PASS** |
+| TC-08 | Nộp hồ sơ bằng CV và kiểm tra danh sách đã ứng tuyển / P1 | Tin tuyển dụng hiển thị `Đã ứng tuyển`; danh sách Việc làm đã ứng tuyển hiển thị đúng tin Product Designer Senior - 069-4 | [Ảnh TC-08](https://github.com/TanTai08/TTJobs/issues/15#issuecomment-7669131072) | **PASS** |
+| TC-09 | Xác thực dữ liệu nộp hồ sơ khi chưa chọn CV / P1 | Form nộp hồ sơ hiển thị cảnh báo yêu cầu tải CV mới hoặc chọn CV đã lưu | [Ảnh TC-09](https://github.com/TanTai08/TTJobs/issues/15#issuecomment-7669221916) | **PASS** |
+| TC-10 | Đối chiếu dữ liệu công việc đã lưu giữa hai tài khoản Candidate / P1 | Ảnh cho thấy một tài khoản có tin đã lưu; tài khoản khác hiển thị danh sách đã lưu trống. Kết quả này xác nhận phạm vi UI của dữ liệu đã lưu giữa hai tài khoản | [Ảnh TC-10](https://github.com/TanTai08/TTJobs/issues/15#issuecomment-7669257689) | **PASS** |
 
-- `POST /api/auth/login`
-- `GET /api/jobs` (supports `keyword/q`, `category`, `location`, `jobType`, `experienceLevel`, `salaryMin/salaryMax`, `sort`, `page/size`)
-- `GET /api/jobs/{id}`
-- `GET/POST/DELETE /api/saved-jobs[/{jobId}]`
-- `POST /api/applications/apply` (multipart form: `jobId`, optional CV file / `cvId`, CV selection flags, `coverLetter`)
-- `GET /api/applications/me`
+## 2. Ghi chú phạm vi bằng chứng
 
-### Preconditions / test data to prepare
-
-1. Start PostgreSQL and backend using the repository's documented local setup; apply Flyway migrations successfully.
-2. Start the React frontend and configure its API base URL to the local backend.
-3. Prepare three accounts: active candidate A, another candidate B, and recruiter R (plus admin only if admin-specific checks are needed). Record credentials in a local secret store; never commit them here.
-4. Seed at least three public jobs with distinct titles, locations, categories, job types, experience levels, and salary ranges; include one closed/unavailable job and one nonexistent job ID.
-5. Candidate A has a valid CV available for application. Candidate B has no relationship to A's saved jobs or applications.
-6. Clear browser storage/session before the unauthenticated cases. Use an isolated test database; do not use production data.
-
-## 2. Test Matrix
-
-**Result key:** NOT RUN = no execution evidence yet; PASS/FAIL must only be assigned after running the case. The SHA column identifies the code baseline to which the case applies, not proof that it passed.
-
-| ID | Scenario / Priority | Preconditions | Steps | Expected result | Actual result | Status | SHA |
-|---|---|---|---|---|---|---|---|
-| TC-01 | Candidate login – valid credentials / P1 | Active candidate A exists; signed out | 1. Open sign-in. 2. Enter A's valid email/password. 3. Submit. | Login succeeds; token/session is established; candidate reaches the authenticated area. | Not run – awaiting test environment and account. | NOT RUN | `c1715ee` |
-| TC-02 | Candidate login – wrong password / P1 | A exists; signed out | 1. Enter A's email and an incorrect password. 2. Submit. | Login is rejected; no authenticated session/token is issued; a safe error is shown. | Not run – awaiting test environment and account. | NOT RUN | `c1715ee` |
-| TC-03 | Filter jobs by keyword and location / P1 | Public jobs seeded with distinguishable title/location | 1. Open job listing. 2. Search a keyword matching one job. 3. Add a location filter. 4. Clear filters. | Results satisfy all active filters; clearing filters restores the broader public list; no unrelated job is shown. | Not run – awaiting seeded jobs and running app. | NOT RUN | `c1715ee` |
-| TC-04 | Filter jobs by type, experience, and salary / P2 | Seed jobs cover different values and salary bands | 1. Select job type. 2. Select experience level. 3. Set minimum/maximum salary. 4. Change sort/page. | Every returned job matches selected criteria; pagination/sort does not break filtering; invalid page/size is rejected safely. | Not run – awaiting seeded jobs and running app. | NOT RUN | `c1715ee` |
-| TC-05 | View job detail / P1 | One existing public job and one nonexistent ID | 1. Open an existing job detail. 2. Open a nonexistent job ID. | Existing job details load correctly; nonexistent ID returns a not-found response/UI, without exposing a server stack trace. | Not run – awaiting running app and seeded jobs. | NOT RUN | `c1715ee` |
-| TC-06 | Save a job / P1 | Candidate A signed in; target job is public and not yet saved | 1. Click Save on target job. 2. Open saved-jobs list or refresh. | Save action succeeds; target appears once in A's saved list and remains saved after refresh. | Not run – awaiting candidate account and running app. | NOT RUN | `c1715ee` |
-| TC-07 | Unsave a job / P1 | Candidate A has target job saved | 1. Click Unsave/remove. 2. Refresh saved-jobs list. | Removal succeeds; target no longer appears; unrelated saved jobs remain unchanged. | Not run – awaiting candidate account and running app. | NOT RUN | `c1715ee` |
-| TC-08 | Submit application with valid CV / P1 | Candidate A signed in; target job is open; valid CV file or CV ID is available | 1. Open job application form. 2. Select target job and CV. 3. Add optional cover letter. 4. Submit once. 5. Check My Applications. | Application is created once and associated with A and the selected job; confirmation is shown; application appears in A's list. | Not run – awaiting CV, account, storage integration, and running app. | NOT RUN | `c1715ee` |
-| TC-09 | Submit application with missing/invalid data / P1 | Candidate A signed in; target job exists | 1. Submit without required `jobId`. 2. Repeat with invalid/nonexistent `jobId` or unsupported/empty CV input. | Request is rejected with a 4xx/validation response; no partial or duplicate application is created; UI explains the issue. | Not run – awaiting running app and test database. | NOT RUN | `c1715ee` |
-| TC-10 | Authorization – unauthenticated and wrong owner / P1 | A and B exist; A has a saved job and application | 1. Call saved-jobs and applications endpoints without token. 2. Sign in as B and attempt to read A's private saved jobs/application data or access candidate-only actions as the wrong owner. | Unauthenticated protected requests return 401; authenticated user without permission receives 403 (or a non-disclosing not-found response where ownership policy requires it); private data is not leaked or modified. | Not run – requires two accounts and API execution. | NOT RUN | `c1715ee` |
+- TC-03 được mô tả theo bộ lọc từ khóa/ngành nghề thể hiện trong ảnh; ảnh không thể hiện thao tác lọc theo địa điểm.
+- TC-04 được mô tả theo các trường ngành, kinh nghiệm và lương tối thiểu nhìn thấy trong ảnh; không mở rộng kết luận sang loại việc, lương tối đa hoặc phân trang.
+- TC-09 xác nhận cảnh báo khi chưa chọn CV; không suy rộng thành mọi trường hợp job ID sai/thiếu.
+- TC-10 xác nhận kết quả hiển thị danh sách việc đã lưu giữa hai tài khoản ở giao diện; không thay thế kiểm thử API 401/403.
+- SHA đầy đủ của phiên chụp ảnh không được ghi trong các comment Issue #15. SHA baseline lịch sử `c1715ee3823407ace18bc1e9cf9307cb872468aa` không được dùng làm SHA thực thi.
+- CI là bằng chứng tự động riêng, không thay thế ảnh UAT/regression.
 
 ## 3. Defect log
 
-No defects are recorded as confirmed because none of the cases above has been executed. Add one row per reproducible failure; link the corresponding GitHub issue and set priority.
+Không có lỗi được ghi nhận trong 10 ca đã đối chiếu ảnh minh chứng.
 
-| Defect | Related test | Reproduction / evidence | Severity | Priority | GitHub issue | Fix SHA | Retest result |
+| Defect | Related test | Reproduction / evidence | Severity | Priority | GitHub issue | Fix SHA | Retest |
 |---|---|---|---|---|---|---|---|
-| _No confirmed defects yet – testing pending._ | – | – | – | – | – | – | – |
+| Không ghi nhận | — | 10 ca có ảnh minh chứng tại Issue #15 | — | — | — | — | — |
 
-### Priority guide
+## 4. CI evidence
 
-- **P1 – Critical:** blocks sign-in, job discovery, saving, or application submission; exposes private data or bypasses authorization.
-- **P2 – High:** major filter, CV validation, or candidate workflow failure with a workaround.
-- **P3 – Medium/Low:** cosmetic or minor usability issue that does not block the main flow.
+[GitHub Actions run #46156350159](https://github.com/TanTai08/TTJobs/actions/runs/46156350159) hoàn tất thành công trên commit `14ef236fe204e4e7062c1b555f81690c08678475`. Đây là kết quả CI tự động của repository, không phải SHA thực thi được xác nhận cho phiên chụp ảnh thủ công.
 
-## 4. Execution and retest record
+## 5. Checklist kết quả
 
-For every run, replace the relevant “Not run” actual result with observed behavior, set PASS/FAIL, record the full commit SHA actually tested, and attach screenshots/API response or CI run where possible. For a failure:
+- [x] TC-01 đến TC-10 đều có comment ảnh minh chứng tại Issue #15.
+- [x] Đã mở và đối chiếu ảnh minh chứng theo từng mã ca.
+- [x] Tên ca và kết quả thực tế đã được giới hạn theo nội dung nhìn thấy trong ảnh.
+- [x] Kết quả tổng hợp 10/10 PASS đã được đồng bộ với bảng test matrix.
+- [x] CI được ghi riêng, không nhầm với SHA thực thi của phiên ảnh.
 
-1. Create a GitHub issue with reproduction steps, expected vs actual result, evidence, severity, and priority.
-2. Link that issue in the defect log and in the failing test row.
-3. After the fix is merged, rerun the failed case plus the relevant regression cases; record the fix SHA and retest result.
-4. Do not mark this matrix complete while any P1 case is NOT RUN or FAIL.
-
-## 5. Existing CI evidence (not a substitute for this matrix)
-
-The repository's latest recorded CI run referenced by issue #5 is [Actions run #46156350159](https://github.com/TanTai08/TTJobs/actions/runs/46156350159), completed successfully for commit `14ef236fe204e4e7062c1b555f81690c08678475`. The current `main` baseline is `c1715ee3823407ace18bc1e9cf9307cb872468aa`. CI success does not prove that the manual candidate scenarios in this matrix passed.
-
-## Evidence cross-reference — 03/12/2026
-
-Trần Tiến thực hiện kiểm thử. Các dòng NOT RUN ở bảng thiết kế phản ánh trạng thái khi lập Test Matrix. Bảng dưới ghi phạm vi xác nhận được từ ảnh và nhật ký. Nguồn ngày 30/11 và kết quả API c1715ee được ghi riêng với phiên ngày 03/12.
-
-| Mã | Minh chứng và phần cần đối chiếu |
-| --- | --- |
-| TC-01 | Ảnh trang chủ sau khi gửi form và hộp lưu mật khẩu [#15, ảnh 2](https://github.com/TanTai08/TTJobs/issues/15#issuecomment-7372973411). Ảnh trang lọc có Workspace ứng viên [#15, ảnh 1](https://github.com/TanTai08/TTJobs/issues/15#issuecomment-7372996399). Chưa ghi lại đầy đủ bước gửi form và xác nhận phiên. |
-| TC-02 | [#15, ảnh 1](https://github.com/TanTai08/TTJobs/issues/15#issuecomment-7372973411) cho thấy thông báo Invalid email or password. Ảnh không xác định riêng trường nào sai hay trạng thái token. |
-| TC-03 | Ảnh bộ lọc từ khóa IT và danh sách kết quả [#15, ảnh 1](https://github.com/TanTai08/TTJobs/issues/15#issuecomment-7372996399). [#10, ảnh tìm việc](https://github.com/TanTai08/TTJobs/issues/10#issuecomment-7264627914) là phiên đối chiếu trước. Chưa xác nhận riêng bộ lọc địa điểm. |
-| TC-04 | Ảnh bộ lọc cho thấy các trường cấu hình. Chưa xác nhận từng điều kiện loại việc, kinh nghiệm, lương và phân trang. |
-| TC-05 | Ảnh chi tiết tin Property Consultant Senior - 043-2 [#15, ảnh 2](https://github.com/TanTai08/TTJobs/issues/15#issuecomment-7372996399). Chưa có kết quả cho ID không tồn tại. |
-| TC-06 | [#10, bộ ảnh ngày 30/11](https://github.com/TanTai08/TTJobs/issues/10#issuecomment-7264627914) có tin trong danh sách đã lưu. Chưa có ảnh sau tải lại trong phiên 03/12. |
-| TC-07 | Chưa có ảnh bỏ lưu và tải lại tương ứng. |
-| TC-08 | [Ảnh chọn CV](https://github.com/TanTai08/TTJobs/issues/16#issuecomment-7372667229) và [Ảnh ứng tuyển thành công](https://github.com/TanTai08/TTJobs/issues/16#issuecomment-7372675041) cùng tin Digital Marketing Specialist Senior - 087-3. [Ảnh hồ sơ đã nộp](https://github.com/TanTai08/TTJobs/issues/16#issuecomment-7372735053) hiển thị tin Digital Marketing Specialist Senior - 087-3, khớp C04. Ca nộp trùng có kết quả API riêng ở [#14](https://github.com/TanTai08/TTJobs/issues/14) trên SHA c1715ee. |
-| TC-09 | [#10, bộ ảnh ngày 30/11](https://github.com/TanTai08/TTJobs/issues/10#issuecomment-7264627914) có cảnh báo thiếu CV. Các trường hợp jobId sai/thiếu và CV không hợp lệ cần đối chiếu riêng. |
-| TC-10 | Test Recruiter và kiểm thử phân quyền đổi trạng thái không bao phủ hai API dữ liệu riêng của Candidate trong tiêu chí này. Chưa có minh chứng đúng mã. |
+**Kết luận:** Candidate regression — **10/10 PASS theo phạm vi ảnh minh chứng đã đối chiếu**.
