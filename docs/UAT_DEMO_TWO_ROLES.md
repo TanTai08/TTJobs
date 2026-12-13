@@ -2,7 +2,6 @@
 
 ## Kết quả UAT cập nhật ngày 13/12/2026
 
-<badge>Không áp dụng</badge>
 
 | Nhóm | Kết quả | Minh chứng |
 |---|---:|---|
@@ -61,21 +60,21 @@ UAT chỉ được xem là hoàn tất khi có người thử thực tế, kết
 
 | ID | Thao tác | Kết quả mong đợi | Kết quả thực tế | Trạng thái |
 |---|---|---|---|---|
-| UAT-C01 | Mở trang TTJobs và đăng nhập bằng tài khoản Ứng viên | Đăng nhập thành công, vào đúng giao diện ứng viên ([minh chứng](https://github.com/TanTai08/TTJobs/issues/16#issuecomment-7668609183)) | PASS | NOT RUN |
-| UAT-C02 | Mở trang tìm việc và tìm theo từ khóa/vị trí ([minh chứng](https://github.com/TanTai08/TTJobs/issues/16#issuecomment-7668618484)) | Danh sách việc làm hiển thị phù hợp với điều kiện tìm kiếm | PASS | NOT RUN |
-| UAT-C03 | Mở một tin tuyển dụng đang hoạt động ([minh chứng](https://github.com/TanTai08/TTJobs/issues/16#issuecomment-7668631273)) | Hiển thị thông tin chi tiết tin tuyển dụng | PASS | NOT RUN |
-| UAT-C04 | Nộp hồ sơ cho tin tuyển dụng bằng CV mẫu ([minh chứng](https://github.com/TanTai08/TTJobs/issues/16#issuecomment-7668640462)) | Hệ thống tiếp nhận hồ sơ và hiển thị thông báo/trạng thái phù hợp | PASS | NOT RUN |
-| UAT-C05 | Kiểm tra lịch sử/ danh sách hồ sơ đã nộp nếu giao diện hỗ trợ ([minh chứng](https://github.com/TanTai08/TTJobs/issues/16#issuecomment-7668649254)) | Hồ sơ vừa nộp được ghi nhận, không tạo bản ghi trùng ngoài ý muốn | PASS | NOT RUN |
+| UAT-C01 | Mở trang TTJobs và đăng nhập bằng tài khoản Ứng viên | Đăng nhập thành công, vào đúng giao diện ứng viên ([minh chứng](https://github.com/TanTai08/TTJobs/issues/16#issuecomment-7668609183)) | Đã thực hiện; [ảnh minh chứng](https://github.com/TanTai08/TTJobs/issues/16#issuecomment-7668609183) | PASS |
+| UAT-C02 | Mở trang tìm việc và tìm theo từ khóa/vị trí ([minh chứng](https://github.com/TanTai08/TTJobs/issues/16#issuecomment-7668618484)) | Danh sách việc làm hiển thị phù hợp với điều kiện tìm kiếm | Đã thực hiện; [ảnh minh chứng](https://github.com/TanTai08/TTJobs/issues/16#issuecomment-7668618484) | PASS |
+| UAT-C03 | Mở một tin tuyển dụng đang hoạt động ([minh chứng](https://github.com/TanTai08/TTJobs/issues/16#issuecomment-7668631273)) | Hiển thị thông tin chi tiết tin tuyển dụng | Đã thực hiện; [ảnh minh chứng](https://github.com/TanTai08/TTJobs/issues/16#issuecomment-7668631273) | PASS |
+| UAT-C04 | Nộp hồ sơ cho tin tuyển dụng bằng CV mẫu ([minh chứng](https://github.com/TanTai08/TTJobs/issues/16#issuecomment-7668640462)) | Hệ thống tiếp nhận hồ sơ và hiển thị thông báo/trạng thái phù hợp | Đã thực hiện; [ảnh minh chứng](https://github.com/TanTai08/TTJobs/issues/16#issuecomment-7668640462) | PASS |
+| UAT-C05 | Kiểm tra lịch sử/ danh sách hồ sơ đã nộp nếu giao diện hỗ trợ ([minh chứng](https://github.com/TanTai08/TTJobs/issues/16#issuecomment-7668649254)) | Hồ sơ vừa nộp được ghi nhận, không tạo bản ghi trùng ngoài ý muốn | Đã thực hiện; [ảnh minh chứng](https://github.com/TanTai08/TTJobs/issues/16#issuecomment-7668649254) | PASS |
 
 ## 5. Kịch bản UAT — vai trò Nhà tuyển dụng (5/5 PASS)
 
 | ID | Thao tác | Kết quả mong đợi | Kết quả thực tế | Trạng thái |
 |---|---|---|---|---|
-| UAT-R01 | Đăng nhập bằng tài khoản Nhà tuyển dụng ([minh chứng](https://github.com/TanTai08/TTJobs/issues/16#issuecomment-7668664566)) | Đăng nhập thành công, vào đúng giao diện nhà tuyển dụng | PASS | NOT RUN |
-| UAT-R02 | Mở danh sách hồ sơ ứng tuyển của tin tuyển dụng đã dùng ở UAT-C04 ([minh chứng](https://github.com/TanTai08/TTJobs/issues/16#issuecomment-7668832375)) | Thấy hồ sơ của ứng viên vừa nộp | PASS | NOT RUN |
-| UAT-R03 | Mở chi tiết hồ sơ ứng viên ([minh chứng](https://github.com/TanTai08/TTJobs/issues/16#issuecomment-7668839743)) | Thông tin hồ sơ/CV hiển thị theo quyền được cấp | PASS | NOT RUN |
-| UAT-R04 | Cập nhật trạng thái hồ sơ sang trạng thái hợp lệ tiếp theo (ví dụ: Đang xem xét) ([minh chứng](https://github.com/TanTai08/TTJobs/issues/16#issuecomment-7668845757)) | Hệ thống lưu trạng thái và hiển thị trạng thái mới | PASS | NOT RUN |
-| UAT-R05 | Tải lại trang hoặc mở lại hồ sơ ([minh chứng](https://github.com/TanTai08/TTJobs/issues/16#issuecomment-7668852101)) | Trạng thái mới vẫn được lưu, không bị mất sau khi tải lại | PASS | NOT RUN |
+| UAT-R01 | Đăng nhập bằng tài khoản Nhà tuyển dụng ([minh chứng](https://github.com/TanTai08/TTJobs/issues/16#issuecomment-7668664566)) | Đăng nhập thành công, vào đúng giao diện nhà tuyển dụng | Đã thực hiện; [ảnh minh chứng](https://github.com/TanTai08/TTJobs/issues/16#issuecomment-7668664566) | PASS |
+| UAT-R02 | Mở danh sách hồ sơ ứng tuyển của tin tuyển dụng đã dùng ở UAT-C04 ([minh chứng](https://github.com/TanTai08/TTJobs/issues/16#issuecomment-7668832375)) | Thấy hồ sơ của ứng viên vừa nộp | Đã thực hiện; [ảnh minh chứng](https://github.com/TanTai08/TTJobs/issues/16#issuecomment-7668832375) | PASS |
+| UAT-R03 | Mở chi tiết hồ sơ ứng viên ([minh chứng](https://github.com/TanTai08/TTJobs/issues/16#issuecomment-7668839743)) | Thông tin hồ sơ/CV hiển thị theo quyền được cấp | Đã thực hiện; [ảnh minh chứng](https://github.com/TanTai08/TTJobs/issues/16#issuecomment-7668839743) | PASS |
+| UAT-R04 | Cập nhật trạng thái hồ sơ sang trạng thái hợp lệ tiếp theo (ví dụ: Đang xem xét) ([minh chứng](https://github.com/TanTai08/TTJobs/issues/16#issuecomment-7668845757)) | Hệ thống lưu trạng thái và hiển thị trạng thái mới | Đã thực hiện; [ảnh minh chứng](https://github.com/TanTai08/TTJobs/issues/16#issuecomment-7668845757) | PASS |
+| UAT-R05 | Tải lại trang hoặc mở lại hồ sơ ([minh chứng](https://github.com/TanTai08/TTJobs/issues/16#issuecomment-7668852101)) | Trạng thái mới vẫn được lưu, không bị mất sau khi tải lại | Đã thực hiện; [ảnh minh chứng](https://github.com/TanTai08/TTJobs/issues/16#issuecomment-7668852101) | PASS |
 
 ## 6. Kiểm tra phân quyền và tính nhất quán
 
