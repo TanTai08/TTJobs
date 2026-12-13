@@ -1,12 +1,12 @@
 # Issue #7 — Kiểm thử luồng nhà tuyển dụng và chuẩn bị minh chứng demo
 
-> **Đối chiếu ngày 04/12/2026 — phiên UAT 03/12/2026.** Trần Tiến thực hiện kiểm thử, Hoàng Tấn Tài đồng bộ tài liệu. [Issue #16](https://github.com/TanTai08/TTJobs/issues/16) đã đóng và checklist của issue ghi nhận đã chạy đủ 13 ca, có xác nhận PM/stakeholder. Bảng kết quả từng ca và bản xác nhận có tên/ngày chưa được liên kết đầy đủ trong hồ sơ được đối chiếu. Trạng thái theo minh chứng ở các bảng dưới không thay thế ghi nhận tổng hợp của issue.
+> **Đối chiếu cập nhật ngày 13/12/2026.** Phiên có ảnh Recruiter được ghi nhận ngày 03/12; [Issue #16](https://github.com/TanTai08/TTJobs/issues/16) đã đóng và checklist ghi nhận hoàn tất 13 ca, có xác nhận PM/stakeholder. Hồ sơ công khai đang đối chiếu chưa liên kết đầy đủ bảng kết quả từng ca, bản sign-off có tên/ngày và SHA deploy với ảnh phiên. Tài liệu này phân biệt minh chứng quan sát được với kết luận UAT chính thức; không suy rộng ảnh hoặc CI thành PASS.
 
 
 **Phụ trách:** `Txtien-225`  
 **Issue:** https://github.com/TanTai08/TTJobs/issues/7  
-**Baseline tham chiếu:** `main` — `c1715ee3823407ace18bc1e9cf9307cb872468aa`  
-**Trạng thái:** Đã chuẩn bị kịch bản; kiểm thử thủ công chưa được thực hiện.
+**Baseline CI mới nhất đã xác minh:** `main` — `4ffd618fcd4032ba78b2c913d3ab77cd0ba88d0f` (13/12/2026). Đây là SHA CI hiện tại, **không phải SHA deploy đã được chứng minh cho phiên UAT 03/12**.  
+**Trạng thái:** Có minh chứng một phần từ phiên 03/12 và kiểm thử API tự động; UAT thủ công theo đủ điều kiện ghi nhận/SHA cho REC-01–REC-08 chưa được chốt.
 
 ## 1. Mục tiêu
 
@@ -164,15 +164,11 @@ Các test bổ sung nên có trước khi tuyên bố luồng Recruiter đã đ�
 
 ### 9.4. Trạng thái UAT trên website
 
-**BLOCKED — chưa thực hiện được UAT thủ công.** Đã thử truy cập URL Quick Tunnel được cung cấp trước đó (`https://decorating-simply-approved-complexity.trycloudflare.com/`), nhưng môi trường truy cập hiện tại trả về `Cache miss`. Không có phiên trình duyệt tương tác hoặc tài khoản demo Recruiter/Candidate để đăng nhập và thao tác.
+**BLOCKED tại lần kiểm tra 29/11/2026; sau đó có ảnh thao tác Recruiter ngày 03/12/2026.** Kết quả `Cache miss` và việc thiếu phiên/tài khoản ở lần kiểm tra 29/11 chỉ mô tả đúng thời điểm đó, không phủ nhận ảnh được bổ sung sau này. URL Quick Tunnel xuất hiện trong hồ sơ 03/12 chưa được xác minh còn hoạt động tại ngày 13/12; SHA deploy tương ứng cũng chưa được chứng minh độc lập.
 
-Vì vậy:
-- REC-01 đến REC-11 vẫn giữ `NOT RUN`; không chuyển thành PASS/FAIL.
-- Không có ảnh/video/log giao diện được tạo hoặc xác minh.
-- CI PASS chỉ xác nhận các job tự động nêu ở mục 9.1.
-- Cần có URL demo đang hoạt động và tài khoản demo gửi qua kênh riêng (không commit mật khẩu/token vào Git) để tiếp tục REC-01 đến REC-11.
+Phần này là kết luận lịch sử của lần kiểm tra 29/11. Ảnh Recruiter được bổ sung ngày 03/12 được đối chiếu tại mục 10 và 11; các ca chưa đủ bằng chứng vẫn không chuyển thành PASS. CI PASS chỉ xác nhận các job tự động, không thay thế UAT trên giao diện.
 
-**Kết luận:** Đã xác minh CI thành công và rà soát tĩnh các luồng Recruiter; Issue #7 **chưa hoàn tất UAT thủ công**. Không đóng Issue #7 cho đến khi các ca manual được chạy và có bằng chứng.
+**Kết luận cập nhật 13/12:** đã có một phần minh chứng Recruiter và CI mới nhất PASS; vẫn còn thiếu đối chiếu SHA deploy, một số bước UI/persistence, phân quyền liên công ty và hồ sơ sign-off để đóng Issue #7.
 
 
 
@@ -199,4 +195,70 @@ CI run #15: https://github.com/TanTai08/TTJobs/actions/runs/46259117250. Backend
 | REC-10 | [#14](https://github.com/TanTai08/TTJobs/issues/14) xác nhận Recruiter ngoài công ty đổi trạng thái bị từ chối HTTP 403 tại c1715ee. Chưa có kết quả truy cập hồ sơ ngoài công ty trong phiên 03/12. |
 | REC-11 | Chưa có kết quả mã hồ sơ không tồn tại trong phiên 03/12. |
 
-Nhật ký trước phiên 03/12 phản ánh mốc chuẩn bị. [#7](https://github.com/TanTai08/TTJobs/issues/7) hiện đã đóng. [Bảng UAT hai vai trò](UAT_DEMO_TWO_ROLES.md) ghi riêng kết quả theo mã của #16.
+Nhật ký trước phiên 03/12 phản ánh mốc chuẩn bị. **Issue #7 đang mở lại tại ngày 13/12/2026.** [Bảng UAT hai vai trò](UAT_DEMO_TWO_ROLES.md) ghi riêng kết quả theo mã của #16.
+
+
+## 11. Đối chiếu bổ sung — 2026-12-13
+
+### 11.1. Baseline và CI mới nhất
+
+- Branch: `main`.
+- SHA được workflow CI mới nhất kiểm tra: [`4ffd618fcd4032ba78b2c913d3ab77cd0ba88d0f`](https://github.com/TanTai08/TTJobs/commit/4ffd618fcd4032ba78b2c913d3ab77cd0ba88d0f).
+- Workflow [CI run #68](https://github.com/TanTai08/TTJobs/actions/runs/49072431186) hoàn tất ngày 13/12/2026 với conclusion `success`.
+- Cả ba job đều `success`: `test` (backend Maven tests), `frontend-build` (npm ci + npm run build), `core-smoke` (khởi động dịch vụ và kiểm tra frontend/API).
+- Đây là xác minh build/test/smoke của repository trên SHA nêu trên, không phải phiên đăng nhập Recruiter trên trình duyệt và không chứng minh SHA của bản demo ngày 03/12.
+
+### 11.2. Đối chiếu test phân quyền trong source hiện tại
+
+File [`SecurityAuthorizationIntegrationTest.java`](../backend/src/test/java/com/ttjobs/backend/integration/SecurityAuthorizationIntegrationTest.java) trên `main` có `@SpringBootTest` và `@AutoConfigureMockMvc`, do đó request đi qua Spring Security. Các test hiện có xác minh:
+
+| Kiểm tra tự động | Assertion |
+|---|---:|
+| Candidate token gọi `GET /api/recruiter/dashboard` | 403 |
+| Candidate token gọi `GET /api/recruiter/applications` | 403 |
+| Candidate token gọi `GET /api/recruiter/applications/999999` | 403 |
+| Candidate token gọi `PUT /api/recruiter/applications/status` | 403 |
+| Không có token gọi dashboard/danh sách/detail/status | 401 |
+
+Các assertion trên nằm trong source được chạy ở job backend `test` của CI run #68. **REC-09: PASS trong phạm vi API integration test tự động**; không tính là UI UAT.
+
+Giới hạn:
+- Candidate gọi application ID giả vẫn bị chặn bởi role; test đó không chứng minh REC-11 (ID không tồn tại với Recruiter hợp lệ trả 404).
+- Test hiện tại không chứng minh Recruiter A bị từ chối khi đọc/cập nhật application của công ty B. REC-10 cần test/API evidence riêng cho truy cập chéo công ty.
+- Test này không chứng minh endpoint tải CV riêng đã bảo vệ dữ liệu ngoài phạm vi.
+
+### 11.3. Ma trận trạng thái theo bằng chứng đang liên kết
+
+| ID | Trạng thái chốt | Bằng chứng/giới hạn |
+|---|---|---|
+| REC-01 | NOT RUN | [Ảnh workspace Recruiter](https://github.com/TanTai08/TTJobs/issues/7#issuecomment-7372896781) chứng minh đã vào khu vực Recruiter; không ghi lại thao tác đăng nhập. |
+| REC-02 | NOT RUN | Chưa có ảnh dashboard tổng quan/số liệu dashboard. |
+| REC-03 | NOT RUN | Có ảnh workspace/danh sách liên quan; chưa có chuỗi đối chiếu đủ job, công ty và phạm vi hồ sơ của tài khoản thử. |
+| REC-04 | NOT RUN | Ảnh có bộ lọc nhưng chưa chứng minh thao tác áp dụng điều kiện rồi xóa lọc và đối chiếu kết quả. |
+| REC-05 | NOT RUN | Có [ảnh chi tiết hồ sơ](https://github.com/TanTai08/TTJobs/issues/16#issuecomment-7372834556); cần gắn ảnh với môi trường/SHA của phiên và hồ sơ test xác định trước khi chốt. |
+| REC-06 | NOT RUN | [Nhật ký mở CV](https://github.com/TanTai08/TTJobs/issues/7#issuecomment-7372910548) ghi nhận hành động mở; chưa xác minh nội dung file hoặc thao tác tải xuống. |
+| REC-07 | NOT RUN | [Ảnh Recruiter đổi trạng thái](https://github.com/TanTai08/TTJobs/issues/16#issuecomment-7373120496) có thông báo cập nhật và hồ sơ ở cột Đang xem; bằng chứng phiên chưa gắn với SHA deploy đã xác minh. |
+| REC-08 | NOT RUN | Ảnh phía Candidate hiển thị Đang xem ([comment](https://github.com/TanTai08/TTJobs/issues/16#issuecomment-7373315162)); chưa có ảnh/log Recruiter reload hoặc mở lại hồ sơ để xác nhận persistence phía Recruiter. |
+| REC-09 | PASS — API tự động | CI run #68 PASS; integration test assert Candidate nhận 403 ở dashboard, danh sách, detail và status update. Không tính là UI UAT. |
+| REC-10 | NOT RUN | [Issue #14](https://github.com/TanTai08/TTJobs/issues/14) có kết quả Recruiter ngoài công ty bị 403 khi đổi trạng thái trên SHA cũ `c1715ee`; chưa có bằng chứng truy cập chéo đọc/ghi trên baseline hiện tại hoặc SHA deploy phiên 03/12. |
+| REC-11 | NOT RUN | Chưa có test/API evidence riêng xác nhận application ID không tồn tại trả 404/thông báo phù hợp cho Recruiter hợp lệ. |
+
+`NOT RUN` nghĩa là chưa đủ điều kiện chốt PASS/FAIL theo tiêu chí và metadata của hồ sơ này; không phủ nhận ảnh hoặc thao tác một phần đã liên kết. Không tạo bug FAIL chỉ từ việc thiếu minh chứng.
+
+### 11.4. Môi trường và liên kết evidence
+
+- Issue #16 ghi nhận URL Quick Tunnel `https://flu-gap-passed-dried.trycloudflare.com` và SHA được cung cấp `7805b8289cc3c4e82de73d04ee29c54310ed0e4e` trong hồ sơ phiên 03/12.
+- Comment ảnh Recruiter tại [Issue #7](https://github.com/TanTai08/TTJobs/issues/7#issuecomment-7372896781) có URL `https://terrorism-psi-pics-queue.trycloudflare.com/recruiter/applications/7`.
+- Các URL là Quick Tunnel có thể thay đổi. Chưa có bằng chứng độc lập chứng minh URL trên cùng trỏ tới SHA `7805b82...`; không dùng SHA này làm deploy baseline đã xác minh.
+- [Issue #16](https://github.com/TanTai08/TTJobs/issues/16) hiện đóng và checklist issue ghi nhận 13 ca cùng xác nhận PM/stakeholder. Bản xác nhận riêng có tên/ngày và bảng kết quả từng ca đầy đủ chưa được liên kết trong hồ sơ công khai đã đối chiếu. Đây là khoảng trống artifact để audit, không tự ý phủ nhận trạng thái issue.
+
+### 11.5. Việc còn lại để hoàn tất Issue #7
+
+- [ ] Ghi URL đang hoạt động, thời gian UTC+7, thiết bị/trình duyệt và SHA thực sự đang deploy; đối chiếu URL với SHA.
+- [ ] Hoàn thiện REC-01–REC-08 bằng phiên UI có thể tái lập; bổ sung ảnh dashboard, thao tác filter, CV, reload Recruiter và thông tin job/application.
+- [ ] Bổ sung test/API evidence REC-10 cho Recruiter ngoài công ty khi đọc chi tiết và cập nhật trạng thái; kiểm tra endpoint CV nếu có.
+- [ ] Bổ sung REC-11 với Recruiter hợp lệ và application ID không tồn tại; ghi HTTP/response thực tế.
+- [ ] Liên kết bảng kết quả 13 ca và xác nhận stakeholder/PM có tên, vai trò, ngày xác nhận từ hồ sơ #16 nếu tài liệu đó tồn tại.
+- [ ] Cập nhật lại bảng sau khi chạy; chỉ chuyển sang PASS/FAIL khi có bằng chứng và baseline tương ứng.
+
+**Kết luận 13/12/2026:** CI run #68 PASS toàn bộ ba job; REC-09 PASS ở phạm vi API integration test. Hồ sơ Recruiter ngày 03/12 có minh chứng một phần cho workspace, chi tiết và cập nhật trạng thái. REC-01–REC-08, REC-10 và REC-11 chưa đủ điều kiện chốt theo tiêu chí audit của tài liệu. Issue #7 tiếp tục mở; không đóng chỉ dựa trên CI hoặc checklist tổng hợp của Issue #16.
