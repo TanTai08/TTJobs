@@ -10,6 +10,27 @@
 
 ## 1. Test Matrix
 
+### Thiết kế gốc và phạm vi thực hiện
+
+[Thiết kế trước PR #43](https://github.com/TanTai08/TTJobs/blob/705e560/docs/TEST_MATRIX_CANDIDATE.md) là chuẩn đối chiếu. Bảng đầu giữ tiêu chí gốc. Bảng sau ghi kết quả theo ảnh cho cùng mã ca. PASS chỉ áp dụng cho thao tác quan sát được. Mục 2 ghi rõ các giới hạn, đặc biệt với TC-03, TC-04, TC-09 và TC-10.
+
+| Mã | Phạm vi | Điều kiện | Bước thực hiện | Mong đợi |
+|---|---|---|---|---|
+| TC-01 | Candidate login – valid credentials / P1 | Active candidate A exists; signed out | 1. Open sign-in. 2. Enter A's valid email/password. 3. Submit. | Login succeeds; token/session is established; candidate reaches the authenticated area. |
+| TC-02 | Candidate login – wrong password / P1 | A exists; signed out | 1. Enter A's email and an incorrect password. 2. Submit. | Login is rejected; no authenticated session/token is issued; a safe error is shown. |
+| TC-03 | Filter jobs by keyword and location / P1 | Public jobs seeded with distinguishable title/location | 1. Open job listing. 2. Search a keyword matching one job. 3. Add a location filter. 4. Clear filters. | Results satisfy all active filters; clearing filters restores the broader public list; no unrelated job is shown. |
+| TC-04 | Filter jobs by type, experience, and salary / P2 | Seed jobs cover different values and salary bands | 1. Select job type. 2. Select experience level. 3. Set minimum/maximum salary. 4. Change sort/page. | Every returned job matches selected criteria; pagination/sort does not break filtering; invalid page/size is rejected safely. |
+| TC-05 | View job detail / P1 | One existing public job and one nonexistent ID | 1. Open an existing job detail. 2. Open a nonexistent job ID. | Existing job details load correctly; nonexistent ID returns a not-found response/UI, without exposing a server stack trace. |
+| TC-06 | Save a job / P1 | Candidate A signed in; target job is public and not yet saved | 1. Click Save on target job. 2. Open saved-jobs list or refresh. | Save action succeeds; target appears once in A's saved list and remains saved after refresh. |
+| TC-07 | Unsave a job / P1 | Candidate A has target job saved | 1. Click Unsave/remove. 2. Refresh saved-jobs list. | Removal succeeds; target no longer appears; unrelated saved jobs remain unchanged. |
+| TC-08 | Submit application with valid CV / P1 | Candidate A signed in; target job is open; valid CV file or CV ID is available | 1. Open job application form. 2. Select target job and CV. 3. Add optional cover letter. 4. Submit once. 5. Check My Applications. | Application is created once and associated with A and the selected job; confirmation is shown; application appears in A's list. |
+| TC-09 | Submit application with missing/invalid data / P1 | Candidate A signed in; target job exists | 1. Submit without required `jobId`. 2. Repeat with invalid/nonexistent `jobId` or unsupported/empty CV input. | Request is rejected with a 4xx/validation response; no partial or duplicate application is created; UI explains the issue. |
+| TC-10 | Authorization – unauthenticated and wrong owner / P1 | A and B exist; A has a saved job and application | 1. Call saved-jobs and applications endpoints without token. 2. Sign in as B and attempt to read A's private saved jobs/application data or access candidate-only actions as the wrong owner. | Unauthenticated protected requests return 401; authenticated user without permission receives 403 (or a non-disclosing not-found response where ownership policy requires it); private data is not leaked or modified. |
+
+### Kết quả theo ảnh và phiên bản
+
+Áp dụng cho TC-01 đến TC-10 theo thông tin máy demo ngày 13/12. Git checkout `7805b8289cc3c4e82de73d04ee29c54310ed0e4e`, backend image `326ba8b6ed00`. Chưa xác định commit build backend từ image. Xem mục 2.
+
 | ID | Scenario | Kết quả thực tế đối chiếu từ ảnh | Minh chứng | Status |
 |---|---|---|---|---|
 | TC-01 | Candidate đăng nhập hợp lệ / P1 | Ảnh sau đăng nhập hiển thị khu vực tài khoản/Workspace Candidate; có ảnh trang đăng nhập trong cùng comment | [Ảnh TC-01](https://github.com/TanTai08/TTJobs/issues/15#issuecomment-7372973411) | **PASS** |
