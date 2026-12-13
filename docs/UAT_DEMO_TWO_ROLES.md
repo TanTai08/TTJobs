@@ -85,9 +85,9 @@
 - [x] Recruiter UAT-R01–R05 có ảnh minh chứng và kết quả PASS.
 - [x] Technical Lead xác nhận nghiệm thu nội bộ trong phạm vi 10 ca chức năng.
 - [x] QA đã đăng ảnh và mô tả kết quả cho UAT-A01–A03.
-- [ ] Đối chiếu URL thực tế của từng phiên UAT do Issue #16 hiện ghi nhận hai URL Quick Tunnel khác nhau.
-- [ ] Đối chiếu SHA `7805b828...` với image/container thực tế đã chạy trong các phiên UAT.
-- [ ] Bổ sung xác nhận riêng của PM và đại diện người dùng (nếu đã nghiệm thu).
+- [x] Cập nhật URL demo theo thông tin Technical Lead xác nhận ngày 13/12/2026: [https://dictionary-toolbox-hostel-registrar.trycloudflare.com/login](https://dictionary-toolbox-hostel-registrar.trycloudflare.com/login); thay URL Quick Tunnel cũ trong mô tả Issue #16.
+- [ ] Đối chiếu SHA `7805b8289cc3c4e82de73d04ee29c54310ed0e4e` với image/container thực tế đã chạy trong các phiên UAT (hiện mới có SHA tại máy chạy Docker do Technical Lead cung cấp).
+- [ ] Bổ sung xác nhận riêng của PM và đại diện người dùng (chưa thấy comment sign-off tương ứng trong Issue #16).
 
 ## 8. Kết luận
 
