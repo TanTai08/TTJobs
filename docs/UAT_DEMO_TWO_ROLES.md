@@ -13,13 +13,12 @@
 
 | Hạng mục | Thông tin |
 |---|---|
-| Môi trường | Docker Compose + Cloudflare Quick Tunnel |
-| URL được Technical Lead cung cấp ngày 13/12 | [TTJobs — trang đăng nhập](https://dictionary-toolbox-hostel-registrar.trycloudflare.com/login) |
-| URL đang ghi trong phần mô tả Issue #16 | [Quick Tunnel](https://terrorism-psi-pics-queue.trycloudflare.com/) |
+| Môi trường | Docker Compose + Cloudflare Tunnel |
+| URL demo được Technical Lead cung cấp ngày 13/12 | [TTJobs — trang đăng nhập](https://dictionary-toolbox-hostel-registrar.trycloudflare.com/login) |
 | Địa chỉ local | `http://127.0.0.1:8088` |
 | Git SHA tại máy chạy Docker do Technical Lead cung cấp | `7805b8289cc3c4e82de73d04ee29c54310ed0e4e` |
 
-**Lưu ý cần đối chiếu:** Issue #16 đang chứa hai URL Quick Tunnel khác nhau. Technical Lead đã nhắc QA cập nhật đúng URL và thời điểm của từng phiên kiểm thử. Vì các comment ảnh chưa ghi URL riêng cho từng ca, tài liệu chưa khẳng định tất cả ảnh được chụp trên cùng một URL. SHA `7805b828...` là SHA tại máy chạy Docker do Technical Lead cung cấp; chưa có đối chiếu image/container thực tế để xác nhận chắc chắn đây là SHA của image đã triển khai trong từng phiên UAT. Không coi đây là SHA CI.
+**Ghi chú đối soát môi trường:** Thông tin trên thay thế URL Quick Tunnel cũ `https://terrorism-psi-pics-queue.trycloudflare.com/` từng được ghi trong phần mô tả Issue #16. URL hiện tại và SHA được Technical Lead cung cấp trong comment ngày 13/12/2026. Các comment ảnh UAT-C01–C05, UAT-R01–R05 và UAT-A01–A03 không ghi URL riêng bên cạnh từng ảnh, vì vậy tài liệu ghi nhận đây là thông tin môi trường do Technical Lead bàn giao cho phiên UAT ngày 13/12, không tự khẳng định độc lập từng ảnh được chụp trên URL này. SHA trên là SHA tại máy chạy Docker do Technical Lead cung cấp; chưa có dữ liệu đối chiếu image/container thực tế nên chưa xác nhận độc lập SHA image đã triển khai. Đây không phải SHA CI.
 
 ## 2. Kết quả UAT — Candidate (5/5 PASS)
 
@@ -62,7 +61,7 @@
 | UAT-A02 | `Txtien-225` | 13/12/2026, 16:18 (UTC+7) | QA báo cáo PASS; cần đối chiếu metadata phiên | [Ảnh A02](https://github.com/TanTai08/TTJobs/issues/16#issuecomment-7669626162) |
 | UAT-A03 | `Txtien-225` | 13/12/2026, 16:20 (UTC+7) | QA báo cáo PASS; cần đối chiếu metadata phiên | [Ảnh A03](https://github.com/TanTai08/TTJobs/issues/16#issuecomment-7669648900) |
 
-*Thời gian trên được quy đổi từ timestamp comment GitHub (UTC) sang UTC+7; đây là thời điểm đăng comment minh chứng, không nhất thiết là thời điểm bắt đầu/kết thúc thao tác kiểm thử.*
+*Thời gian trên được quy đổi từ timestamp comment GitHub (UTC) sang UTC+7; đây là thời điểm đăng comment minh chứng, không nhất thiết là thời điểm bắt đầu/kết thúc thao tác kiểm thử. Môi trường được ghi nhận cho phiên UAT ngày 13/12 theo thông tin Technical Lead cung cấp tại Mục 1; comment ảnh không gắn metadata URL/SHA riêng cho từng ca.*
 
 ## 6. Kiểm tra phân quyền và tính nhất quán (UAT-A01–A03)
 
