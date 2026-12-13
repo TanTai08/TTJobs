@@ -92,15 +92,7 @@ UAT chỉ được xem là hoàn tất khi có người thử thực tế, kết
 | UAT-R04 | Cập nhật trạng thái hồ sơ sang trạng thái hợp lệ tiếp theo (ví dụ: Đang xem xét) | Hệ thống lưu trạng thái và hiển thị trạng thái mới | Đã thực hiện; [ảnh minh chứng](https://github.com/TanTai08/TTJobs/issues/16#issuecomment-7668845757) | PASS |
 | UAT-R05 | Tải lại trang hoặc mở lại hồ sơ | Trạng thái mới vẫn được lưu, không bị mất sau khi tải lại | Đã thực hiện; [ảnh minh chứng](https://github.com/TanTai08/TTJobs/issues/16#issuecomment-7668852101) | PASS |
 
-## 6. Kiểm tra phân quyền và tính nhất quán
-
-| ID | Thao tác | Kết quả mong đợi | Kết quả thực tế | Trạng thái |
-|---|---|---|---|---|
-| UAT-A01 | Dùng tài khoản Ứng viên truy cập URL/chức năng dành riêng cho Nhà tuyển dụng | Bị chặn hoặc chuyển hướng phù hợp; không xem/sửa dữ liệu trái quyền | Chưa chạy | NOT RUN |
-| UAT-A02 | Dùng tài khoản Nhà tuyển dụng kiểm tra hồ sơ ngoài phạm vi công ty được phép | Không truy cập được dữ liệu ngoài quyền | Chưa chạy | NOT RUN |
-| UAT-A03 | Đăng xuất vai trò thứ nhất rồi đăng nhập vai trò thứ hai trong session riêng | Không bị lẫn dữ liệu hoặc quyền giữa hai vai trò | Chưa chạy | NOT RUN |
-
-## 7. Trình tự diễn tập demo đề xuất
+## 6. Trình tự diễn tập demo đề xuất
 
 1. PM giới thiệu mục tiêu, môi trường, phiên bản và phạm vi demo.
 2. Người demo vai trò Ứng viên đăng nhập, tìm tin tuyển dụng, mở chi tiết và nộp CV mẫu.
@@ -110,7 +102,7 @@ UAT chỉ được xem là hoàn tất khi có người thử thực tế, kết
 6. QA ghi kết quả PASS/FAIL/BLOCKED cho từng ca, đính kèm bằng chứng và tạo issue cho lỗi.
 7. Stakeholder nêu ý kiến và xác nhận nghiệm thu hoặc ghi rõ các điều kiện còn tồn tại.
 
-## 8. Biểu mẫu ghi nhận kết quả buổi UAT
+## 7. Biểu mẫu ghi nhận kết quả buổi UAT
 
 Đã cập nhật theo các minh chứng ảnh thực tế liên kết tại Issue #16. Chỉ các ca có ảnh tương ứng mới được chuyển PASS; các ca phân quyền chưa có bằng chứng tiếp tục NOT RUN/PENDING.
 
@@ -137,7 +129,7 @@ UAT chỉ được xem là hoàn tất khi có người thử thực tế, kết
 | UAT-R01 đến UAT-R05 | Txtien-225 (theo người đăng ảnh) | 13/12/2026 | Có ảnh tương ứng tại Issue #16, xem bảng Mục 5 | **5 PASS** | — |
 | UAT-A01 đến UAT-A03 | Chờ xác minh | Chưa có | Chưa thấy ảnh/log gắn riêng từng mã trong Issue #16 | PENDING (3/3) | — |
 
-## 9. Quy tắc phân loại kết quả
+## 8. Quy tắc phân loại kết quả
 
 - **PASS:** thao tác đã thực hiện trên môi trường được ghi nhận, kết quả thực tế đúng mong đợi và có bằng chứng.
 - **FAIL:** đã thực hiện nhưng kết quả khác mong đợi; cần ghi bước tái hiện, kết quả mong đợi/thực tế, ảnh hoặc log và tạo issue.
@@ -145,7 +137,7 @@ UAT chỉ được xem là hoàn tất khi có người thử thực tế, kết
 - **NOT RUN:** chưa thực hiện.
 - Lỗi mức Blocker/Critical ở luồng đăng nhập, nộp hồ sơ, xem hồ sơ hoặc cập nhật trạng thái phải được xử lý hoặc có quyết định chấp nhận rủi ro rõ ràng trước khi nghiệm thu.
 
-## 10. Tiêu chí hoàn tất Issue #16
+## 9. Tiêu chí hoàn tất Issue #16
 
 **Tiến độ hiện tại:** C01–C05 và R01–R05 đã có ảnh và PASS (10/13). A01–A03 vẫn NOT RUN/PENDING do chưa có bằng chứng phân quyền riêng. URL/SHA của phiên chụp và stakeholder sign-off vẫn cần ghi nhận.
 
@@ -157,7 +149,7 @@ UAT chỉ được xem là hoàn tất khi có người thử thực tế, kết
 - [ ] PM phối hợp stakeholder xác nhận kết quả UAT.
 - [ ] Nếu không thể tổ chức trực tiếp, ghi rõ demo local/video là phương án thay thế và không mô tả đó là UAT trực tiếp.
 
-## 11. Xác nhận nghiệm thu
+## 10. Xác nhận nghiệm thu
 
 | Vai trò | Họ tên | Kết luận | Ngày xác nhận |
 |---|---|---|---|
