@@ -2,7 +2,7 @@
 
 > **Kết quả luồng chức năng:** 10/10 PASS (Candidate 5/5, Recruiter 5/5), có ảnh minh chứng theo từng mã ca và xác nhận nghiệm thu nội bộ của Technical Lead.
 >
-> **Phân quyền/tính nhất quán:** QA đã cập nhật ảnh và báo cáo kết quả cho UAT-A01–A03 ngày 13/12/2026. Ghi nhận kết quả QA báo cáo PASS; thông tin URL/SHA của phiên và xác nhận của PM/đại diện người dùng vẫn cần đối chiếu riêng.
+> **Nghiệm thu nội bộ ngày 13/12/2026.** QA báo cáo thêm 3/3 ca A01–A03 PASS. Cả 13 ca đã có [xác nhận của Hoàng Tấn Tài với tư cách stakeholder nội bộ](https://github.com/TanTai08/TTJobs/issues/16#issuecomment-7669785537).
 
 - **Người thực hiện:** `Txtien-225`
 - **Repository:** [TanTai08/TTJobs](https://github.com/TanTai08/TTJobs)
@@ -18,7 +18,9 @@
 | Địa chỉ local | `http://127.0.0.1:8088` |
 | Git SHA tại máy chạy Docker do Technical Lead cung cấp | `7805b8289cc3c4e82de73d04ee29c54310ed0e4e` |
 
-**Ghi chú đối soát môi trường:** Thông tin trên thay thế URL Quick Tunnel cũ `https://terrorism-psi-pics-queue.trycloudflare.com/` từng được ghi trong phần mô tả Issue #16. URL hiện tại và SHA được Technical Lead cung cấp trong comment ngày 13/12/2026. Các comment ảnh UAT-C01–C05, UAT-R01–R05 và UAT-A01–A03 không ghi URL riêng bên cạnh từng ảnh, vì vậy tài liệu ghi nhận đây là thông tin môi trường do Technical Lead bàn giao cho phiên UAT ngày 13/12, không tự khẳng định độc lập từng ảnh được chụp trên URL này. SHA trên là SHA tại máy chạy Docker do Technical Lead cung cấp; chưa có dữ liệu đối chiếu image/container thực tế nên chưa xác nhận độc lập SHA image đã triển khai. Đây không phải SHA CI.
+**Đối chiếu thanh địa chỉ trên ảnh #16 ngày 13/12/2026.** Cả 13 mã ca có ảnh hiển thị tên miền `dictionary-toolbox-hostel-registrar.trycloudflare.com`, khớp URL Tài cung cấp. C01–C05 hiển thị trang chủ, danh sách việc, tin 604 và lịch sử ứng tuyển. R01–R05 hiển thị trang chủ, danh sách hồ sơ và hồ sơ 10. A01 hiển thị đường dẫn `/recruiter/dashboard`, A02 hiển thị `/recruiter/applications/10`, A03 hiển thị trang chủ. Kết quả thao tác do QA báo cáo.
+
+[Biên bản triển khai ngày 04/12](https://github.com/TanTai08/TTJobs/issues/17#issuecomment-7398435468) đối chiếu image nginx `sha256:0fad6b09d7c67…` với bản `7805b82` trên tunnel khác. SHA checkout ngày 13/12 trùng với bản đó. Để xác nhận chính xác bản chạy ngày 13/12 cần đối chiếu ID image nginx và backend của phiên với nhật ký build hoặc nhãn revision.
 
 ## 2. Kết quả UAT — Candidate (5/5 PASS)
 
@@ -57,9 +59,9 @@
 |---|---|---|---|---|
 | UAT-C01–C05 | `Txtien-225` | 13/12/2026, khoảng 15:01–15:04 (UTC+7) | **5/5 PASS** | 5 comment ảnh tại Issue #16, liên kết ở Mục 2 |
 | UAT-R01–R05 | `Txtien-225` | 13/12/2026, khoảng 15:05–15:19 (UTC+7) | **5/5 PASS** | 5 comment ảnh tại Issue #16, liên kết ở Mục 3 |
-| UAT-A01 | `Txtien-225` | 13/12/2026, 15:49 (UTC+7) | QA báo cáo PASS; cần đối chiếu metadata phiên | [Ảnh A01](https://github.com/TanTai08/TTJobs/issues/16#issuecomment-7669585233) |
-| UAT-A02 | `Txtien-225` | 13/12/2026, 16:18 (UTC+7) | QA báo cáo PASS; cần đối chiếu metadata phiên | [Ảnh A02](https://github.com/TanTai08/TTJobs/issues/16#issuecomment-7669626162) |
-| UAT-A03 | `Txtien-225` | 13/12/2026, 16:20 (UTC+7) | QA báo cáo PASS; cần đối chiếu metadata phiên | [Ảnh A03](https://github.com/TanTai08/TTJobs/issues/16#issuecomment-7669648900) |
+| UAT-A01 | `Txtien-225` | 13/12/2026, 15:49 (UTC+7) | QA báo cáo PASS; đã khớp tên miền | [Ảnh A01](https://github.com/TanTai08/TTJobs/issues/16#issuecomment-7669585233) |
+| UAT-A02 | `Txtien-225` | 13/12/2026, 16:18 (UTC+7) | QA báo cáo PASS; đã khớp tên miền | [Ảnh A02](https://github.com/TanTai08/TTJobs/issues/16#issuecomment-7669626162) |
+| UAT-A03 | `Txtien-225` | 13/12/2026, 16:20 (UTC+7) | QA báo cáo PASS; đã khớp tên miền | [Ảnh A03](https://github.com/TanTai08/TTJobs/issues/16#issuecomment-7669648900) |
 
 *Thời gian trên được quy đổi từ timestamp comment GitHub (UTC) sang UTC+7; đây là thời điểm đăng comment minh chứng, không nhất thiết là thời điểm bắt đầu/kết thúc thao tác kiểm thử. Môi trường được ghi nhận cho phiên UAT ngày 13/12 theo thông tin Technical Lead cung cấp tại Mục 1; comment ảnh không gắn metadata URL/SHA riêng cho từng ca.*
 
@@ -67,15 +69,15 @@
 
 | ID | Thao tác | Kết quả mong đợi | Kết quả QA ghi nhận | Minh chứng | Trạng thái |
 |---|---|---|---|---|---|
-| UAT-A01 | Dùng URL truy cập ứng dụng hoặc chức năng dành riêng cho Nhà tuyển dụng bằng tài khoản Candidate | Bị chặn/chuyển hướng phù hợp; Candidate không được xem hoặc sửa dữ liệu Recruiter | QA ghi nhận chuyển hướng phù hợp và Candidate không được xem/sửa dữ liệu Recruiter. | [Ảnh A01 và mô tả kết quả](https://github.com/TanTai08/TTJobs/issues/16#issuecomment-7669585233) | **PASS — QA báo cáo; chờ đối chiếu URL/SHA phiên** |
-| UAT-A02 | Dùng tài khoản Nhà tuyển dụng ngoài công ty để truy cập hoặc cập nhật hồ sơ ngoài phạm vi được phép | Không thể xem hoặc cập nhật dữ liệu ngoài công ty | QA ghi nhận không thể xem hoặc cập nhật dữ liệu ngoài phạm vi được phân quyền. | [Ảnh A02 và mô tả kết quả](https://github.com/TanTai08/TTJobs/issues/16#issuecomment-7669626162) | **PASS — QA báo cáo; chờ đối chiếu URL/SHA phiên** |
-| UAT-A03 | Kiểm tra dữ liệu/quyền của hai vai trò, không dùng chéo phiên hoặc dữ liệu trái quyền | Candidate và Recruiter được tách biệt về dữ liệu và quyền | QA báo cáo dữ liệu và quyền của hai vai trò được tách biệt, không dùng chéo phiên hoặc dữ liệu trái quyền. | [Ảnh A03 và mô tả kết quả](https://github.com/TanTai08/TTJobs/issues/16#issuecomment-7669648900) | **PASS — QA báo cáo; chờ đối chiếu URL/SHA phiên** |
+| UAT-A01 | Dùng URL truy cập ứng dụng hoặc chức năng dành riêng cho Nhà tuyển dụng bằng tài khoản Candidate | Bị chặn/chuyển hướng phù hợp; Candidate không được xem hoặc sửa dữ liệu Recruiter | QA ghi nhận chuyển hướng phù hợp và Candidate không được xem/sửa dữ liệu Recruiter. | [Ảnh A01 và mô tả kết quả](https://github.com/TanTai08/TTJobs/issues/16#issuecomment-7669585233) | **PASS — QA báo cáo; đã khớp tên miền, chờ xác minh bản Docker** |
+| UAT-A02 | Dùng tài khoản Nhà tuyển dụng ngoài công ty để truy cập hoặc cập nhật hồ sơ ngoài phạm vi được phép | Không thể xem hoặc cập nhật dữ liệu ngoài công ty | QA ghi nhận không thể xem hoặc cập nhật dữ liệu ngoài phạm vi được phân quyền. | [Ảnh A02 và mô tả kết quả](https://github.com/TanTai08/TTJobs/issues/16#issuecomment-7669626162) | **PASS — QA báo cáo; đã khớp tên miền, chờ xác minh bản Docker** |
+| UAT-A03 | Kiểm tra dữ liệu/quyền của hai vai trò, không dùng chéo phiên hoặc dữ liệu trái quyền | Candidate và Recruiter được tách biệt về dữ liệu và quyền | QA báo cáo dữ liệu và quyền của hai vai trò được tách biệt, không dùng chéo phiên hoặc dữ liệu trái quyền. | [Ảnh A03 và mô tả kết quả](https://github.com/TanTai08/TTJobs/issues/16#issuecomment-7669648900) | **PASS — QA báo cáo; đã khớp tên miền, chờ xác minh bản Docker** |
 
 ### Ghi chú phạm vi và xác nhận
 
 - A01–A03 đã có comment ảnh mới ngày 13/12/2026 kèm mô tả kết quả QA; cập nhật này thay thế ghi chú cũ rằng cả ba ca chưa có bằng chứng.
-- Các trạng thái PASS ở A01–A03 phản ánh kết quả do QA ghi nhận trong comment. Cần đối chiếu ảnh, URL và SHA của đúng phiên trước khi coi hồ sơ kỹ thuật đã hoàn tất đối soát.
-- Technical Lead Hoàng Tấn Tài đã xác nhận nghiệm thu nội bộ **10 ca chức năng C01–C05 và R01–R05**, không mở rộng xác nhận đó thành sign-off cho A01–A03. Xem [xác nhận của Technical Lead ngày 13/12](https://github.com/TanTai08/TTJobs/issues/16#issuecomment-7669237777).
+- QA ghi nhận kết quả A01–A03 tại các liên kết trên.
+- Sau [xác nhận ban đầu cho 10 ca](https://github.com/TanTai08/TTJobs/issues/16#issuecomment-7669237777), cả 13 ca đã có [xác nhận của Hoàng Tấn Tài với tư cách stakeholder nội bộ](https://github.com/TanTai08/TTJobs/issues/16#issuecomment-7669785537).
 - Chưa thấy xác nhận riêng của PM và đại diện người dùng trong các cập nhật đã rà soát. Không ghi nhận thay cho stakeholder khi chưa có comment xác nhận tương ứng.
 - Không đưa mật khẩu, token hoặc thông tin đăng nhập vào issue, tài liệu hay ảnh chụp.
 
@@ -86,13 +88,10 @@
 - [x] Technical Lead xác nhận nghiệm thu nội bộ trong phạm vi 10 ca chức năng.
 - [x] QA đã đăng ảnh và mô tả kết quả cho UAT-A01–A03.
 - [x] Cập nhật URL demo theo thông tin Technical Lead xác nhận ngày 13/12/2026: [https://dictionary-toolbox-hostel-registrar.trycloudflare.com/login](https://dictionary-toolbox-hostel-registrar.trycloudflare.com/login); thay URL Quick Tunnel cũ trong mô tả Issue #16.
-- [x] Đối chiếu SHA `7805b8289cc3c4e82de73d04ee29c54310ed0e4e` với image/container thực tế đã chạy trong các phiên UAT (hiện mới có SHA tại máy chạy Docker do Technical Lead cung cấp).
-- [x] Bổ sung xác nhận riêng của PM và đại diện người dùng (chưa thấy comment sign-off tương ứng trong Issue #16).
+- [x] Đối chiếu tên miền trên ảnh của 13 ca và ghi nhận nghiệm thu nội bộ 13/13.
+- [ ] Xác minh phiên bản image Docker của phiên 13/12 theo mục 1.
+- [ ] Bổ sung xác nhận riêng của PM và đại diện người dùng (chưa thấy comment sign-off tương ứng trong Issue #16).
 
 ## 8. Kết luận
 
-**Luồng chức năng hai vai trò: 10/10 PASS**, đã có ảnh minh chứng và được Technical Lead xác nhận nghiệm thu nội bộ.
-
-**Nhóm phân quyền/tính nhất quán: QA báo cáo 3/3 PASS (A01–A03)**, có ảnh và mô tả kết quả tại Issue #16. Hồ sơ vẫn cần đối chiếu URL/SHA theo từng phiên; xác nhận của Technical Lead hiện chỉ bao phủ 10 ca chức năng, chưa thay thế xác nhận riêng của PM/đại diện người dùng.
-
-Vì vậy, không gộp thành kết luận “13/13 đã được stakeholder nghiệm thu” cho đến khi hoàn tất các mục đối chiếu và có xác nhận đúng thẩm quyền.
+Ngày 13/12/2026, Hoàng Tấn Tài đã nghiệm thu nội bộ **13/13 ca** theo báo cáo QA, gồm 10 ca chức năng và 3 ca phân quyền, tách biệt phiên. Xác nhận riêng của PM, đại diện người dùng và việc xác minh image Docker được theo dõi tại mục 7.
