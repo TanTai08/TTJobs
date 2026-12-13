@@ -26,10 +26,10 @@
 |---|---|---|
 | Git | `7805b8289cc3c4e82de73d04ee29c54310ed0e4e` | Trùng SHA checkout trong [hồ sơ ngày 04/12](https://github.com/TanTai08/TTJobs/issues/17#issuecomment-7398435468). |
 | Nginx | `sha256:0fad6b09d7c67e84e41031f7fd29f5811d8977d049ea5194b58b88d1a629f4bf` | Khớp tiền tố `0fad6b09d7c67` ghi tại #17. Cổng local `127.0.0.1:8088` chuyển đến cổng 80. |
-| Backend | Image ID `326ba8b6ed00`, trạng thái `healthy` | Đã xác định image đang chạy. Chưa có nhật ký build hoặc nhãn revision liên kết ID này với Git SHA. |
+| Backend | Image ID `326ba8b6ed00`, trạng thái `healthy` | Nhãn Compose xác nhận dự án `ttjobs-https`, dịch vụ `backend`. Image không có nhãn `org.opencontainers.image.revision`. |
 | PostgreSQL và Redis | `postgres:16.4` và `redis:7.4-alpine` | Cả hai đều báo `healthy`. |
 
-Kết quả trên mô tả thời điểm chạy lệnh. [Dockerfile backend tại 7805b82](https://github.com/TanTai08/TTJobs/blob/7805b8289cc3c4e82de73d04ee29c54310ed0e4e/backend/Dockerfile) không tự gắn Git SHA vào image. Vì vậy chưa thể suy ra commit build backend từ mã checkout.
+Kết quả trên mô tả thời điểm chạy lệnh. [Dockerfile backend tại 7805b82](https://github.com/TanTai08/TTJobs/blob/7805b8289cc3c4e82de73d04ee29c54310ed0e4e/backend/Dockerfile) không tự gắn Git SHA vào image. Kết quả `docker image inspect 326ba8b6ed00 --format '{{json .Config.Labels}}'` cho thấy các nhãn Ubuntu 26.04 và Docker Compose 5.7.1. Trường `org.opencontainers.image.created` đi kèm thông tin Ubuntu không xác định ngày build TTJobs. Chưa có bằng chứng liên kết image backend với commit checkout.
 
 ## 2. Kết quả UAT — Candidate (5/5 PASS)
 
@@ -99,7 +99,8 @@ Kết quả trên mô tả thời điểm chạy lệnh. [Dockerfile backend t�
 - [x] Cập nhật URL demo theo thông tin Technical Lead xác nhận ngày 13/12/2026: [https://dictionary-toolbox-hostel-registrar.trycloudflare.com/login](https://dictionary-toolbox-hostel-registrar.trycloudflare.com/login); thay URL Quick Tunnel cũ trong mô tả Issue #16.
 - [x] Đối chiếu tên miền trên ảnh của 13 ca và ghi nhận nghiệm thu nội bộ 13/13.
 - [x] Ghi nhận SHA checkout, ID image backend và đối chiếu tiền tố image Nginx ngày 13/12 với #17.
-- [ ] Xác định commit build backend từ nhãn revision hoặc nhật ký build của image `326ba8b6ed00`.
+- [x] Kiểm tra nhãn của image `326ba8b6ed00` ngày 13/12. Image không ghi Git SHA.
+- [ ] Đối chiếu nhật ký build gốc hoặc bản ghi nguồn gốc của image `326ba8b6ed00` để xác định commit backend.
 - [ ] Bổ sung xác nhận riêng của PM và đại diện người dùng (chưa thấy comment sign-off tương ứng trong Issue #16).
 
 ## 8. Kết luận
